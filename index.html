@@ -524,16 +524,37 @@
         .ac-chip.on { background: var(--cor-primaria); border-color: var(--cor-primaria); color: #fff; text-decoration: none; font-weight: 600; }
         .ac-chip.preset { background: #fff; color: #555; text-decoration: none; border-style: dashed; }
         .ac-chip.preset:hover { border-color: var(--cor-primaria); color: var(--cor-primaria); }
-        .ac-chips.desativado .ac-chip:not(.preset) { opacity: .45; pointer-events: none; }
+        .ac-chip:not(.preset):not(.on):hover { border-color: var(--cor-primaria); color: var(--cor-primaria); }
         .ac-chips .ac-sep { width: 1px; height: 18px; background: #ddd; margin: 0 3px; }
         .ac-fonte { display: flex; align-items: center; gap: 6px; }
         .ac-fonte span { min-width: 44px; text-align: center; font-size: 13px; font-weight: 600; color: #555; }
+        /* Relatório compacto: largura ajustada ao conteúdo, cabeçalho fixo, números alinhados */
+        .ac-descricao { font-size: 11.5px; color: #999; margin: -4px 0 10px; line-height: 1.4; }
+        .ac-tabela-wrap { overflow: auto; max-height: 72vh; border: 1px solid #f0e2d8; border-radius: 8px; display: inline-block; max-width: 100%; vertical-align: top; }
+        table.ac-tabela { width: auto; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+        .ac-tabela th, .ac-tabela td { padding: .42em .9em; line-height: 1.25; }
+        .ac-tabela td { border-bottom: 1px solid #f3e6dc; }
+        .ac-tabela thead th { position: sticky; top: 0; z-index: 2; background: var(--cor-primaria); color: #fff; white-space: nowrap; font-size: .92em; letter-spacing: .2px; }
+        .ac-tabela tfoot td { position: sticky; bottom: 0; z-index: 1; background: #fff3ea !important; border-top: 2px solid var(--cor-primaria); border-bottom: none; font-weight: 700; white-space: nowrap; }
+        .ac-tabela .ac-cat { max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: #2b2b2b; }
+        .ac-tabela .ac-cat .ac-lupa { color: #c9c9c9; font-size: .8em; margin-left: 4px; }
+        .ac-tabela tr:hover .ac-cat .ac-lupa { color: var(--cor-primaria); }
+        .ac-tabela .ac-grupo { white-space: nowrap; }
+        .ac-tabela .ac-grupo span { display: inline-block; padding: 1px 8px; border-radius: 10px; background: #f3f3f3; color: #666; font-size: .82em; }
+        .ac-tabela .ac-num { text-align: right; white-space: nowrap; }
+        .ac-tabela .ac-num .ac-zero { color: #d0d0d0; }
+        .ac-tabela .ac-tot { font-weight: 700; border-left: 2px solid #f6d3bd; }
+        .ac-tabela .ac-pct { text-align: right; white-space: nowrap; color: #888; font-size: .88em; min-width: 52px; }
+        .ac-tabela thead th.ac-num, .ac-tabela thead th.ac-pct { text-align: right; }
         /* Linhas alternadas (zebrado) */
         .ac-tabela tbody tr:nth-child(odd) td { background: #ffffff; }
-        .ac-tabela tbody tr:nth-child(even) td { background: #fdeee4; }
-        .ac-tabela tbody tr:hover td { background: #ffd9c2; }
-        .ac-tabela td, .ac-tabela th { padding-top: .55em; padding-bottom: .55em; }
-        .ac-tabela td:nth-child(n+3) { white-space: nowrap; }
+        .ac-tabela tbody tr:nth-child(even) td { background: #fdf2ea; }
+        .ac-tabela tbody tr:hover td { background: #ffe1cf; }
+        html[data-tema="escuro"] .ac-tabela-wrap { border-color: #3a3f47; }
+        html[data-tema="escuro"] .ac-tabela td { border-bottom-color: #2f333a; }
+        html[data-tema="escuro"] .ac-tabela .ac-cat { color: #e6e6e6; }
+        html[data-tema="escuro"] .ac-tabela .ac-grupo span { background: #2a2e35; color: #aaa; }
+        html[data-tema="escuro"] .ac-tabela tfoot td { background: #2a2420 !important; color: #eee; }
         html[data-tema="escuro"] .ac-tabela tbody tr:nth-child(odd) td { background: transparent; }
         html[data-tema="escuro"] .ac-tabela tbody tr:nth-child(even) td { background: rgba(255, 122, 66, 0.09); }
         html[data-tema="escuro"] .ac-tabela tbody tr:hover td { background: rgba(255, 122, 66, 0.2); }
@@ -3601,18 +3622,6 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                         <label>Ano</label>
                         <select id="filtroAnoAnaliseCat" onchange="renderizarAnaliseCategorias()"></select>
                     </div>
-                    <div class="form-group">
-                        <label>Mês</label>
-                        <select id="filtroMesAnaliseCat" onchange="renderizarAnaliseCategorias()">
-                            <option value="">Todos (Jan-Dez)</option>
-                            <option value="01">Janeiro</option><option value="02">Fevereiro</option>
-                            <option value="03">Março</option><option value="04">Abril</option>
-                            <option value="05">Maio</option><option value="06">Junho</option>
-                            <option value="07">Julho</option><option value="08">Agosto</option>
-                            <option value="09">Setembro</option><option value="10">Outubro</option>
-                            <option value="11">Novembro</option><option value="12">Dezembro</option>
-                        </select>
-                    </div>
                 </div>
                 <div class="ac-toolbar">
                     <div class="ac-bloco">
@@ -3623,7 +3632,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                         </div>
                     </div>
                     <div class="ac-bloco ac-bloco-meses">
-                        <span class="ac-rotulo">Meses exibidos <small>(clique para mostrar/ocultar)</small></span>
+                        <span class="ac-rotulo">Meses exibidos <small id="infoMesesAnaliseCat">(clique em cada mês para mostrar/ocultar)</small></span>
                         <div id="chipsMesesAnaliseCat" class="ac-chips"></div>
                     </div>
                     <div class="ac-bloco">
@@ -3650,9 +3659,9 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                         </div>
                     </div>
                 </div>
-                <div style="font-size:12px;color:#888;margin-bottom:10px;" id="analiseCatDescricao">Somatório de contas a pagar por categoria e mês, com base na Data de Competência. Categorias sem movimento no período selecionado não aparecem na lista.</div>
-                <div style="overflow-x:auto;">
-                    <table id="tabelaAnaliseCategorias" class="ac-tabela" style="font-size:12.5px;min-width:600px;">
+                <div class="ac-descricao" id="analiseCatDescricao">Somatório de contas a pagar por categoria e mês, com base na Data de Competência. Categorias sem movimento no período selecionado não aparecem na lista.</div>
+                <div class="ac-tabela-wrap">
+                    <table id="tabelaAnaliseCategorias" class="ac-tabela" style="font-size:12.5px;">
                         <thead><tr id="analiseCategoriasCabecalho"></tr></thead>
                         <tbody id="analiseCategoriasCorpo"></tbody>
                         <tfoot id="analiseCategoriasRodape"></tfoot>
@@ -14186,15 +14195,18 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         if (!box) return;
         let vis;
         try { vis = _ctlMesesAnaliseCat.visiveis(); } catch (e) { return; }
-        const selMes = document.getElementById('filtroMesAnaliseCat');
-        box.classList.toggle('desativado', !!(selMes && selMes.value));
-        box.title = (selMes && selMes.value) ? 'Para escolher vários meses, deixe o filtro "Mês" em "Todos (Jan-Dez)".' : '';
+        const info = document.getElementById('infoMesesAnaliseCat');
+        if (info) info.textContent = vis.length === 12
+            ? '(todos — clique em "Nenhum" e marque só os que quiser)'
+            : '(' + vis.length + ' de 12 — clique em cada mês para mostrar/ocultar)';
         let html = '';
         _COLMESES_CURTOS.forEach((nome, i) => {
             html += '<button type="button" class="ac-chip' + (vis.includes(i) ? ' on' : '') + '" onclick="_ctlMesesAnaliseCat.setMes(' + (i + 1) + ',' + (!vis.includes(i)) + ')">' + nome + '</button>';
         });
         html += '<span class="ac-sep"></span>' +
             '<button type="button" class="ac-chip preset" onclick="_presetMesesAnaliseCat(\'todos\')">Todos</button>' +
+            '<button type="button" class="ac-chip preset" onclick="_presetMesesAnaliseCat(\'nenhum\')">Nenhum</button>' +
+            '<button type="button" class="ac-chip preset" onclick="_presetMesesAnaliseCat(\'atual\')">Mês atual</button>' +
             '<button type="button" class="ac-chip preset" onclick="_presetMesesAnaliseCat(\'s1\')">1º sem</button>' +
             '<button type="button" class="ac-chip preset" onclick="_presetMesesAnaliseCat(\'s2\')">2º sem</button>' +
             '<button type="button" class="ac-chip preset" onclick="_presetMesesAnaliseCat(\'ate\')">Até mês atual</button>' +
@@ -14204,7 +14216,9 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
     function _presetMesesAnaliseCat(tipo) {
         const mesAtual = new Date().getMonth() + 1;
         let meses = [1,2,3,4,5,6,7,8,9,10,11,12];
-        if (tipo === 's1') meses = [1,2,3,4,5,6];
+        if (tipo === 'nenhum') meses = [];
+        else if (tipo === 'atual') meses = [mesAtual];
+        else if (tipo === 's1') meses = [1,2,3,4,5,6];
         else if (tipo === 's2') meses = [7,8,9,10,11,12];
         else if (tipo === 'ate') meses = meses.filter(m => m <= mesAtual);
         else if (tipo === 'ult3') meses = meses.filter(m => m <= mesAtual && m > mesAtual - 3);
@@ -14269,10 +14283,12 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         const fmt = v => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
         // Cabeçalho — colunas ordenáveis (clique para classificar)
-        let headHtml = '<th class="th-ordenavel" data-campo-ordenar="categoria" onclick="ordenarAnaliseCategoriaPor(\'categoria\')" style="text-align:left;min-width:200px;">Categoria</th>' +
-            '<th class="th-ordenavel" data-campo-ordenar="grupo" onclick="ordenarAnaliseCategoriaPor(\'grupo\')" style="min-width:150px;">Grupo DRE</th>';
-        mesesExibir.forEach(m => headHtml += '<th class="th-ordenavel" data-campo-ordenar="m' + m + '" onclick="ordenarAnaliseCategoriaPor(\'m' + m + '\')" style="text-align:right;min-width:100px;">' + _MESES_ABREV_ANALISE[m] + '/' + anoSel.slice(2) + '</th>');
-        if (!totalOculto) headHtml += '<th class="th-ordenavel" data-campo-ordenar="total" onclick="ordenarAnaliseCategoriaPor(\'total\')" style="text-align:right;min-width:110px;">' + rotuloTotal + '</th>';
+        let headHtml = '<th class="th-ordenavel" data-campo-ordenar="categoria" onclick="ordenarAnaliseCategoriaPor(\'categoria\')" style="text-align:left;">Categoria</th>' +
+            '<th class="th-ordenavel" data-campo-ordenar="grupo" onclick="ordenarAnaliseCategoriaPor(\'grupo\')">Grupo DRE</th>';
+        mesesExibir.forEach(m => headHtml += '<th class="th-ordenavel ac-num" data-campo-ordenar="m' + m + '" onclick="ordenarAnaliseCategoriaPor(\'m' + m + '\')">' + _MESES_ABREV_ANALISE[m] + '/' + anoSel.slice(2) + '</th>');
+        // Com vários meses o rótulo do total fica curto ("Total") e os meses aparecem no título da coluna (tooltip)
+        if (!totalOculto) headHtml += '<th class="th-ordenavel ac-num ac-tot" data-campo-ordenar="total" onclick="ordenarAnaliseCategoriaPor(\'total\')" title="' + rotuloTotal + '">Total</th>' +
+            '<th class="th-ordenavel ac-pct" data-campo-ordenar="total" onclick="ordenarAnaliseCategoriaPor(\'total\')" title="Participação no total do período">%</th>';
         cabecalho.innerHTML = headHtml;
         _atualizarIconesOrdenacao('tabelaAnaliseCategorias');
 
@@ -14337,18 +14353,20 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         let corpoHtml = '';
         linhas.forEach(linha => {
             const nomeEsc = (linha.nome || '').replace(/'/g, "\\'");
-            corpoHtml += '<tr style="cursor:pointer;" onclick="abrirLancamentosAnaliseCat(' + linha.catId + ',\'' + nomeEsc + '\')" title="Ver lançamentos"><td><b>' + linha.nome + '</b> <span style="color:#bbb;font-size:0.85em;">🔍</span></td><td style="font-size:0.88em;color:#666;">' + linha.grupoLabel + '</td>';
+            corpoHtml += '<tr style="cursor:pointer;" onclick="abrirLancamentosAnaliseCat(' + linha.catId + ',\'' + nomeEsc + '\')" title="' + (linha.nome || '').replace(/"/g, '&quot;') + ' — clique para ver os lançamentos"><td class="ac-cat">' + linha.nome + '<span class="ac-lupa">🔍</span></td><td class="ac-grupo"><span>' + linha.grupoLabel + '</span></td>';
             mesesExibir.forEach(m => {
-                corpoHtml += '<td style="text-align:right;">' + (linha.valoresPorMes[m] ? fmt(linha.valoresPorMes[m]) : '<span style="color:#ccc;">-</span>') + '</td>';
+                corpoHtml += '<td class="ac-num">' + (linha.valoresPorMes[m] ? fmt(linha.valoresPorMes[m]) : '<span class="ac-zero">-</span>') + '</td>';
             });
-            corpoHtml += (totalOculto ? '' : '<td style="text-align:right;font-weight:600;">' + fmt(linha.totalCategoria) + '</td>') + '</tr>';
+            const pct = totalGeral ? (linha.totalCategoria / totalGeral * 100) : 0;
+            corpoHtml += (totalOculto ? '' : '<td class="ac-num ac-tot">' + fmt(linha.totalCategoria) + '</td><td class="ac-pct">' + pct.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%</td>') + '</tr>';
         });
 
-        corpo.innerHTML = corpoHtml || ('<tr><td colspan="' + (mesesExibir.length + (totalOculto ? 2 : 3)) + '" style="text-align:center;color:#999;padding:24px;">Nenhum lançamento encontrado para os filtros selecionados.</td></tr>');
+        const msgVazio = mesesExibir.length ? 'Nenhum lançamento encontrado para os filtros selecionados.' : 'Nenhum mês selecionado — marque ao menos um mês acima.';
+        corpo.innerHTML = corpoHtml || ('<tr><td colspan="' + (mesesExibir.length + (totalOculto ? 2 : 4)) + '" style="text-align:center;color:#999;padding:24px;min-width:420px;">' + msgVazio + '</td></tr>');
 
-        let rodapeHtml = '<tr style="background:#fafafa;font-weight:700;border-top:2px solid #eee;"><td>Total</td><td></td>';
-        mesesExibir.forEach(m => rodapeHtml += '<td style="text-align:right;">' + fmt(totalPorMes[m]) + '</td>');
-        rodapeHtml += (totalOculto ? '' : '<td style="text-align:right;">' + fmt(totalGeral) + '</td>') + '</tr>';
+        let rodapeHtml = '<tr><td>Total (' + linhas.length + ' categorias)</td><td></td>';
+        mesesExibir.forEach(m => rodapeHtml += '<td class="ac-num">' + fmt(totalPorMes[m]) + '</td>');
+        rodapeHtml += (totalOculto ? '' : '<td class="ac-num ac-tot">' + fmt(totalGeral) + '</td><td class="ac-pct">100%</td>') + '</tr>';
         rodape.innerHTML = rodapeHtml;
     }
 
