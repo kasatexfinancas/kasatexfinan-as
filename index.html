@@ -1216,6 +1216,26 @@
         .ss-item-vazio:hover { background: transparent; }
         .ss-item-todos { border-bottom: 1px solid var(--cor-borda); font-style: italic; color: #666; }
 
+        /* Seleção múltipla (filtro de Empresa: marcar uma ou várias) */
+        .ms-wrapper { position: relative; width: 100%; }
+        .ms-display {
+            width: 100%; min-height: 40px; box-sizing: border-box;
+            padding: 10px 28px 10px 10px;
+            border: 1px solid var(--cor-borda); border-radius: 5px;
+            font-size: 14px; background: #fff; cursor: pointer; user-select: none;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; position: relative;
+        }
+        .ms-display::after { content: '▾'; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: #777; }
+        .ms-display:focus, .ms-wrapper.ms-open .ms-display { outline: none; border-color: var(--cor-primaria); box-shadow: 0 0 5px rgba(255, 122, 66, 0.3); }
+        .ms-display.ms-ativo { border-color: var(--cor-primaria); background: #fff4ed; color: #c4521e; font-weight: 600; }
+        .ms-dropdown { z-index: 1000; }
+        .ms-item { display: flex; align-items: center; gap: 8px; }
+        .form-group .ms-item input[type="checkbox"], .ms-item input[type="checkbox"] {
+            width: 16px !important; height: 16px; padding: 0; margin: 0; flex: 0 0 auto;
+            pointer-events: none; accent-color: var(--cor-primaria);
+        }
+        .ms-dica { padding: 6px 12px; font-size: 11px; color: #999; border-top: 1px solid var(--cor-borda); cursor: default; }
+
         /* ================================================================
            TEMA CLARO / ESCURO
            O tema vale para o sistema inteiro, inclusive o menu lateral.
@@ -1298,6 +1318,9 @@
         html[data-tema="escuro"] tbody tr:hover { background-color: rgba(255, 122, 66, 0.07); }
         html[data-tema="escuro"] .ss-item:hover { background: #2a2f37; }
         html[data-tema="escuro"] .ss-item-ativo { background: rgba(255,122,66,0.18); }
+        html[data-tema="escuro"] .ms-display { background-color: #16191d; color: #e2e4e8; border-color: #3a4048; }
+        html[data-tema="escuro"] .ms-display.ms-ativo { background: #2d241f; color: #ff9a6c; border-color: var(--cor-primaria); }
+        html[data-tema="escuro"] .ms-dica { border-top-color: #353a42; color: #7d838c; }
         html[data-tema="escuro"] .colunas-dropdown-title { border-bottom-color: #353a42; }
         html[data-tema="escuro"] .colunas-dropdown label { color: #d9dce1; }
 
@@ -2545,8 +2568,8 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Empresa</label>
-                        <select id="filtroEmpresaRecebida" onchange="carregarContasRecebidas()">
+                        <label>Empresa(s)</label>
+                        <select id="filtroEmpresaRecebida" multiple onchange="carregarContasRecebidas()">
                             <option value="">Todas</option>
                         </select>
                     </div>
@@ -2655,8 +2678,8 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Empresa</label>
-                        <select id="filtroEmpresaPaga" onchange="carregarContasPagas()">
+                        <label>Empresa(s)</label>
+                        <select id="filtroEmpresaPaga" multiple onchange="carregarContasPagas()">
                             <option value="">Todas</option>
                         </select>
                     </div>
@@ -3592,8 +3615,8 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             <div class="filter-container">
                 <div class="filter-row" style="align-items:flex-end;gap:12px;flex-wrap:wrap;">
                     <div class="form-group">
-                        <label>Empresa</label>
-                        <select id="filtroEmpresaAnaliseCat" onchange="renderizarAnaliseCategorias()">
+                        <label>Empresa(s)</label>
+                        <select id="filtroEmpresaAnaliseCat" multiple onchange="renderizarAnaliseCategorias()">
                             <option value="">Todas</option>
                         </select>
                     </div>
@@ -4493,6 +4516,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
     // valor permanece vazio — para manter o campo de busca (ss-input)
     // sincronizado com a opção realmente selecionada.
     function _repovoarSelect(select, itens, getId, getLabel) {
+        if (select.multiple) { _repovoarSelectMulti(select, itens, getId, getLabel); return; }
         const valorAtual = select.value;
         const optVaziaAtual = select.querySelector('option[value=""]');
         const labelVazio = optVaziaAtual ? optVaziaAtual.textContent : 'Selecione...';
@@ -4521,15 +4545,23 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         _FILTER_IDS.forEach(id => {
             const el = document.getElementById(id);
             if (!el) return;
+            if (el.multiple) {
+                // Seleção múltipla: grava a lista de ids (ou a lista ainda pendente de restaurar)
+                const valores = el.dataset.msPendente ? el.dataset.msPendente : JSON.stringify(_valoresSelectMulti(el));
+                localStorage.setItem(_filtroKey(id), valores);
+                return;
+            }
             localStorage.setItem(_filtroKey(id), el.value || '');
         });
     }
 
     function restaurarFiltros() {
+        inicializarFiltrosEmpresaMulti();
         _FILTER_IDS.forEach(id => {
             const el = document.getElementById(id);
             if (!el) return;
             const saved = localStorage.getItem(_filtroKey(id));
+            if (saved !== null && el.multiple) { _restaurarSelectMulti(el, saved); return; }
             if (saved !== null) el.value = saved;
         });
     }
@@ -4597,6 +4629,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
 
     // INICIALIZAÇÃO
     document.addEventListener('DOMContentLoaded', function() {
+        inicializarFiltrosEmpresaMulti();
         verificarLogin();
         inicializarPing();
         preencherAnos();
@@ -4632,6 +4665,206 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             'filtroBancoPaga', 'bancoRecebimentoConfirm', 'bancoPagamentoConfirm'
         ];
         idsParaTornarPesquisavel.forEach(tornarSelectPesquisavel);
+    }
+
+    // ── FILTRO DE EMPRESA COM SELEÇÃO MÚLTIPLA ───────────────────────────────
+    // Telas: Análise de Categorias, Contas Recebidas e Contas Pagas.
+    // O <select multiple> original continua existindo por trás (mesmo id e
+    // mesmo onchange); a lista com caixas de marcação apenas o controla.
+    // Nenhuma empresa marcada = "Todas". O que fica marcado vale para a tela
+    // e para o PDF.
+    const _IDS_EMPRESA_MULTI = ['filtroEmpresaAnaliseCat', 'filtroEmpresaRecebida', 'filtroEmpresaPaga'];
+
+    function inicializarFiltrosEmpresaMulti() {
+        _IDS_EMPRESA_MULTI.forEach(tornarSelectMultiplo);
+    }
+
+    function _elSelect(selOrId) {
+        return typeof selOrId === 'string' ? document.getElementById(selOrId) : selOrId;
+    }
+
+    // Ids das empresas marcadas (lista vazia = todas)
+    function _valoresSelectMulti(selOrId) {
+        const el = _elSelect(selOrId);
+        if (!el || !el.options) return [];
+        return Array.from(el.options).filter(o => o.selected && o.value !== '').map(o => String(o.value));
+    }
+
+    // Nomes das empresas marcadas
+    function _nomesSelectMulti(selOrId) {
+        const el = _elSelect(selOrId);
+        if (!el || !el.options) return [];
+        return Array.from(el.options).filter(o => o.selected && o.value !== '').map(o => o.textContent.trim());
+    }
+
+    // Aplica o filtro de empresa(s) a uma lista de contas
+    function _filtrarPorEmpresasSel(lista, selOrId) {
+        const ids = _valoresSelectMulti(selOrId);
+        if (!ids.length) return lista;
+        return lista.filter(c => ids.includes(String(c.empresa_id)));
+    }
+
+    // Marca exatamente os valores informados (nenhum = "Todas")
+    function _definirValoresSelectMulti(selOrId, valores) {
+        const el = _elSelect(selOrId);
+        if (!el) return;
+        const alvo = new Set((valores || []).map(String).filter(v => v !== ''));
+        let algum = false;
+        Array.from(el.options).forEach(o => {
+            const marcar = o.value !== '' && alvo.has(String(o.value));
+            o.selected = marcar;
+            if (marcar) algum = true;
+        });
+        if (!algum) {
+            const vazia = Array.from(el.options).find(o => o.value === '');
+            if (vazia) vazia.selected = true;
+        }
+        if (el._msSync) el._msSync();
+    }
+
+    function _restaurarSelectMulti(el, saved) {
+        let valores = [];
+        try {
+            const v = JSON.parse(saved);
+            valores = Array.isArray(v) ? v.map(String) : (v !== '' && v !== null ? [String(v)] : []);
+        } catch (e) {
+            valores = saved ? [String(saved)] : [];   // formato antigo (uma empresa só)
+        }
+        const existentes = Array.from(el.options).filter(o => o.value !== '').map(o => String(o.value));
+        if (valores.length && !existentes.length) {
+            // As empresas ainda não foram carregadas: guarda para aplicar ao repovoar
+            el.dataset.msPendente = JSON.stringify(valores);
+        } else {
+            delete el.dataset.msPendente;
+        }
+        _definirValoresSelectMulti(el, valores);
+    }
+
+    function _repovoarSelectMulti(select, itens, getId, getLabel) {
+        let marcados = _valoresSelectMulti(select);
+        if (select.dataset.msPendente) {
+            try { marcados = JSON.parse(select.dataset.msPendente) || []; } catch (e) { marcados = []; }
+            if (itens.length) delete select.dataset.msPendente;
+        }
+        const optVaziaAtual = select.querySelector('option[value=""]');
+        const labelVazio = optVaziaAtual ? optVaziaAtual.textContent : 'Todas';
+        select.innerHTML = '<option value="">' + labelVazio + '</option>';
+        itens.forEach(item => {
+            const opt = document.createElement('option');
+            opt.value = getId(item);
+            opt.textContent = getLabel(item);
+            select.appendChild(opt);
+        });
+        _definirValoresSelectMulti(select, marcados);
+    }
+
+    function tornarSelectMultiplo(selectId) {
+        const select = document.getElementById(selectId);
+        if (!select || select.dataset.msEnhanced) return;
+        select.dataset.msEnhanced = '1';
+        select.multiple = true;
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'ms-wrapper';
+        select.parentNode.insertBefore(wrapper, select);
+        wrapper.appendChild(select);
+        select.classList.add('ss-native-select');
+        select.setAttribute('tabindex', '-1');
+
+        const display = document.createElement('div');
+        display.className = 'ms-display';
+        display.tabIndex = 0;
+        wrapper.appendChild(display);
+
+        const dropdown = document.createElement('div');
+        dropdown.className = 'ss-dropdown ms-dropdown';
+        wrapper.appendChild(dropdown);
+
+        let aberto = false;
+
+        function rotuloVazio() {
+            const o = Array.from(select.options).find(x => x.value === '');
+            return o ? o.textContent.trim() : 'Todas';
+        }
+
+        function criarItem(texto, marcado, extraClasse, aoClicar) {
+            const item = document.createElement('div');
+            item.className = 'ss-item ms-item' + (extraClasse ? ' ' + extraClasse : '') + (marcado ? ' ss-item-ativo' : '');
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = marcado;
+            cb.tabIndex = -1;
+            const span = document.createElement('span');
+            span.textContent = texto;
+            item.appendChild(cb);
+            item.appendChild(span);
+            item.addEventListener('mousedown', e => e.preventDefault());
+            item.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); aoClicar(); });
+            return item;
+        }
+
+        function renderizar() {
+            dropdown.innerHTML = '';
+            const marcados = _valoresSelectMulti(select);
+            dropdown.appendChild(criarItem(rotuloVazio(), marcados.length === 0, 'ss-item-todos', () => alternar('')));
+            Array.from(select.options).forEach(opt => {
+                if (opt.value === '') return;
+                dropdown.appendChild(criarItem(opt.textContent, marcados.includes(String(opt.value)), '', () => alternar(String(opt.value))));
+            });
+            const dica = document.createElement('div');
+            dica.className = 'ms-dica';
+            dica.textContent = 'Marque uma ou mais empresas · nenhuma = todas';
+            dica.addEventListener('mousedown', e => e.preventDefault());
+            dica.addEventListener('click', e => e.stopPropagation());
+            dropdown.appendChild(dica);
+        }
+
+        function alternar(valor) {
+            if (valor === '') {
+                _definirValoresSelectMulti(select, []);
+            } else {
+                const atuais = _valoresSelectMulti(select);
+                const i = atuais.indexOf(valor);
+                if (i >= 0) atuais.splice(i, 1); else atuais.push(valor);
+                _definirValoresSelectMulti(select, atuais);
+            }
+            delete select.dataset.msPendente;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+
+        function sincronizar() {
+            const nomes = _nomesSelectMulti(select);
+            display.classList.toggle('ms-ativo', nomes.length > 0);
+            if (!nomes.length) display.textContent = rotuloVazio();
+            else if (nomes.length === 1) display.textContent = nomes[0];
+            else display.textContent = nomes.length + ' empresas: ' + nomes.join(', ');
+            display.title = nomes.length ? nomes.join(', ') : rotuloVazio();
+            if (aberto) renderizar();
+        }
+
+        function abrir() { aberto = true; renderizar(); dropdown.classList.add('ss-aberto'); wrapper.classList.add('ms-open'); }
+        function fechar() { aberto = false; dropdown.classList.remove('ss-aberto'); wrapper.classList.remove('ms-open'); }
+
+        display.addEventListener('click', () => { aberto ? fechar() : abrir(); });
+        display.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); aberto ? fechar() : abrir(); }
+            else if (e.key === 'Escape') fechar();
+        });
+        document.addEventListener('mousedown', e => { if (aberto && !wrapper.contains(e.target)) fechar(); });
+
+        // Mantém o rótulo em dia quando algum código altera select.value (ex.: limpar filtros)
+        const nativeDescriptor = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+        Object.defineProperty(select, 'value', {
+            configurable: true,
+            get() { return nativeDescriptor.get.call(this); },
+            set(v) { nativeDescriptor.set.call(this, v); sincronizar(); }
+        });
+        // ...e quando a lista de empresas é recarregada
+        new MutationObserver(sincronizar).observe(select, { childList: true });
+
+        select._msSync = sincronizar;
+        // Garante que, ao virar "multiple", nada além de "Todas" fique marcado
+        _definirValoresSelectMulti(select, _valoresSelectMulti(select));
     }
 
     function tornarSelectPesquisavel(selectId) {
@@ -6825,8 +7058,11 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         if (filtroBanco && filtroBanco.value) {
             filtro += `&banco_id=eq.${filtroBanco.value}`;
         }
-        if (filtroEmpresa && filtroEmpresa.value) {
-            filtro += `&empresa_id=eq.${filtroEmpresa.value}`;
+        const empresasSelRec = _valoresSelectMulti(filtroEmpresa);
+        if (empresasSelRec.length === 1) {
+            filtro += `&empresa_id=eq.${empresasSelRec[0]}`;
+        } else if (empresasSelRec.length > 1) {
+            filtro += `&empresa_id=in.(${empresasSelRec.join(',')})`;
         }
 
         const dados = await fetchSupabase('contas_a_receber', 'GET', null, filtro);
@@ -6903,8 +7139,11 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         if (filtroBanco && filtroBanco.value) {
             filtro += `&banco_id=eq.${filtroBanco.value}`;
         }
-        if (filtroEmpresa && filtroEmpresa.value) {
-            filtro += `&empresa_id=eq.${filtroEmpresa.value}`;
+        const empresasSelPag = _valoresSelectMulti(filtroEmpresa);
+        if (empresasSelPag.length === 1) {
+            filtro += `&empresa_id=eq.${empresasSelPag[0]}`;
+        } else if (empresasSelPag.length > 1) {
+            filtro += `&empresa_id=in.(${empresasSelPag.join(',')})`;
         }
 
         const dados = await fetchSupabase('contas_a_pagar', 'GET', null, filtro);
@@ -13621,7 +13860,14 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         const filtrosAplicados = [];
         (cfg.filtroIds || []).forEach(id => {
             const el = document.getElementById(id);
-            if (el && el.value && el.selectedOptions && el.selectedOptions[0]) {
+            if (el && el.multiple) {
+                const nomes = _nomesSelectMulti(el);
+                if (nomes.length) {
+                    const lbl = el.closest('.form-group') && el.closest('.form-group').querySelector('label');
+                    const label = (lbl && lbl.textContent) || 'Empresa(s)';
+                    filtrosAplicados.push(label.trim() + ': ' + nomes.join(', '));
+                }
+            } else if (el && el.value && el.selectedOptions && el.selectedOptions[0]) {
                 const label = (el.previousElementSibling && el.previousElementSibling.textContent) || '';
                 filtrosAplicados.push((label ? label.trim() + ': ' : '') + el.selectedOptions[0].textContent.trim());
             } else if (el && el.value) {
@@ -13953,7 +14199,14 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         const filtrosAplicados = [];
         filtroIds.forEach(id => {
             const el = document.getElementById(id);
-            if (el && el.value && el.selectedOptions && el.selectedOptions[0]) {
+            if (el && el.multiple) {
+                const nomes = _nomesSelectMulti(el);
+                if (nomes.length) {
+                    const lbl = el.closest('.form-group') && el.closest('.form-group').querySelector('label');
+                    const label = (lbl && lbl.textContent) || 'Empresa(s)';
+                    filtrosAplicados.push(label.trim() + ': ' + nomes.join(', '));
+                }
+            } else if (el && el.value && el.selectedOptions && el.selectedOptions[0]) {
                 const label = (el.previousElementSibling && el.previousElementSibling.textContent) || '';
                 filtrosAplicados.push((label ? label.trim() + ': ' : '') + el.selectedOptions[0].textContent.trim());
             } else if (el && el.value) {
@@ -14295,10 +14548,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         const contas = (dadosCache.contasAnaliseCategorias || [])
             .filter(c => c[campoData] && c[campoData].startsWith(anoSel))
             .filter(c => !statusSel || c.status === statusSel);
-        const filtroEmpresaCat = document.getElementById('filtroEmpresaAnaliseCat');
-        const contasFiltradas = (filtroEmpresaCat && filtroEmpresaCat.value)
-            ? contas.filter(c => c.empresa_id == filtroEmpresaCat.value)
-            : contas;
+        const contasFiltradas = _filtrarPorEmpresasSel(contas, 'filtroEmpresaAnaliseCat');
         let categorias = (dadosCache.categorias || []).filter(cat => !grupoSel || cat.grupo_dre === grupoSel);
         // Filtro de categorias escolhidas (vazio = todas)
         const catsSel = _catsSelAnaliseCat();
@@ -14388,7 +14638,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             const vis = _ctlMesesAnaliseCat.visiveis().map(m => m + 1);
             contas = contas.filter(c => vis.includes(parseInt(c[campoData].substring(5, 7), 10)));
         }
-        if (selEmpresa && selEmpresa.value) contas = contas.filter(c => c.empresa_id == selEmpresa.value);
+        contas = _filtrarPorEmpresasSel(contas, selEmpresa);
         abrirModalLancamentosGen('Categoria: ' + (catNome || '') + ' · ' + anoSel, _rowsDeContas(contas, 'pagar'), { parteLabel: 'Despesas/Fornecedor' });
     }
 
@@ -14423,7 +14673,8 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         const selTipoDataPdf = document.getElementById('filtroTipoDataAnaliseCat');
         const selStatusPdf = document.getElementById('filtroStatusAnaliseCat');
         const filtrosAplicados = [];
-        if (selEmpresa && selEmpresa.value && selEmpresa.selectedOptions[0]) filtrosAplicados.push('Empresa: ' + selEmpresa.selectedOptions[0].textContent.trim());
+        const empresasPdf = _nomesSelectMulti(selEmpresa);
+        if (empresasPdf.length) filtrosAplicados.push((empresasPdf.length > 1 ? 'Empresas: ' : 'Empresa: ') + empresasPdf.join(', '));
         if (selGrupo && selGrupo.value && selGrupo.selectedOptions[0]) filtrosAplicados.push('Grupo DRE: ' + selGrupo.selectedOptions[0].textContent.trim());
         if (selTipoDataPdf && selTipoDataPdf.selectedOptions[0]) filtrosAplicados.push('Base: ' + selTipoDataPdf.selectedOptions[0].textContent.trim());
         if (selStatusPdf && selStatusPdf.selectedOptions[0]) filtrosAplicados.push('Situacao: ' + selStatusPdf.selectedOptions[0].textContent.trim());
