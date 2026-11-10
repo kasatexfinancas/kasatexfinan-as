@@ -2324,6 +2324,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                         <select id="filtroTipoDataReceber" onchange="atualizarTabelaPendentesReceber()">
                             <option value="vencimento">Vencimento</option>
                             <option value="competencia">Competência</option>
+                            <option value="realizado">Data do recebimento</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -2470,6 +2471,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                         <select id="filtroTipoDataPagar" onchange="atualizarTabelaPendentesPagar()">
                             <option value="vencimento">Vencimento</option>
                             <option value="competencia">Competência</option>
+                            <option value="realizado">Data do pagamento</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -3318,6 +3320,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                             <option value="realizado">Realizado (o que entrou e saiu)</option>
                             <option value="previsto">Previsto (em aberto, por vencimento)</option>
                             <option value="ambos">Realizado + Previsto</option>
+                            <option value="vencimento">Por vencimento (igual a Contas a Receber/Pagar)</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -3350,6 +3353,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             </div>
 
             <div class="fcd-analise" id="fcdAnalise"></div>
+            <div id="fcdConferencia" style="display:none;margin:-4px 0 14px;padding:10px 14px;border-radius:8px;background:#fff8ec;border:1px solid #ffd8a8;font-size:12.5px;color:#7a4a12;line-height:1.6;"></div>
 
             <div class="fcd-grade" id="fcdGrade"></div>
         </div>
@@ -4030,7 +4034,12 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         <div id="infoConfirmarRecebimento" style="background:#f8f9fa; border-radius:6px; padding:12px; margin-bottom:16px; font-size:13px;"></div>
         <div class="form-group">
             <label>Data do Recebimento*</label>
-            <input type="date" id="dataRecebimentoConfirm">
+            <div style="display:flex;gap:8px;align-items:center;">
+                <input type="date" id="dataRecebimentoConfirm" style="flex:1;" oninput="_avisoMesBaixa('Recebimento')">
+                <button type="button" class="btn btn-secondary btn-small" onclick="_usarVencimentoBaixa('Recebimento')" title="Preenche com a data de vencimento do lançamento">📅 Usar vencimento</button>
+                <button type="button" class="btn btn-secondary btn-small" onclick="document.getElementById('dataRecebimentoConfirm').value=_hojeLocalISO();_avisoMesBaixa('Recebimento')">Hoje</button>
+            </div>
+            <div id="avisoRecebimentoMes" style="display:none;margin-top:6px;font-size:12px;color:#c05621;background:#fff4e5;border:1px solid #ffd8a8;border-radius:6px;padding:6px 8px;"></div>
         </div>
         <div class="form-row">
             <div class="form-group">
@@ -4075,7 +4084,12 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         <div id="infoConfirmarPagamento" style="background:#f8f9fa; border-radius:6px; padding:12px; margin-bottom:16px; font-size:13px;"></div>
         <div class="form-group">
             <label>Data do Pagamento*</label>
-            <input type="date" id="dataPagamentoConfirm">
+            <div style="display:flex;gap:8px;align-items:center;">
+                <input type="date" id="dataPagamentoConfirm" style="flex:1;" oninput="_avisoMesBaixa('Pagamento')">
+                <button type="button" class="btn btn-secondary btn-small" onclick="_usarVencimentoBaixa('Pagamento')" title="Preenche com a data de vencimento do lançamento">📅 Usar vencimento</button>
+                <button type="button" class="btn btn-secondary btn-small" onclick="document.getElementById('dataPagamentoConfirm').value=_hojeLocalISO();_avisoMesBaixa('Pagamento')">Hoje</button>
+            </div>
+            <div id="avisoPagamentoMes" style="display:none;margin-top:6px;font-size:12px;color:#c05621;background:#fff4e5;border:1px solid #ffd8a8;border-radius:6px;padding:6px 8px;"></div>
         </div>
         <div class="form-row">
             <div class="form-group">
@@ -6532,6 +6546,27 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         }
     }
 
+    // Mostra, logo abaixo do vencimento, a data em que o lançamento foi de fato
+    // recebido/pago. Quando cai em OUTRO mês do vencimento, aparece em laranja:
+    // é essa data que o Fluxo de Caixa Diário (base Realizado) e a DFC usam.
+    function _infoDataRealizada(venc, realizada, prefixo) {
+        if (!realizada) return '';
+        const txt = new Date(realizada + 'T12:00:00').toLocaleDateString('pt-BR');
+        const outroMes = venc && String(venc).substring(0, 7) !== String(realizada).substring(0, 7);
+        const estilo = outroMes
+            ? 'color:#c05621;font-weight:600;'
+            : 'color:#999;';
+        const tip = outroMes ? ' title="Baixado em outro mês: no Fluxo de Caixa Diário (Realizado) este lançamento aparece em ' + txt + '"' : '';
+        return '<div style="font-size:10.5px;line-height:1.2;' + estilo + '"' + tip + '>' + prefixo + ' ' + txt + (outroMes ? ' ⚠' : '') + '</div>';
+    }
+
+    // Data de hoje no fuso local (toISOString usa UTC e, depois das 21h no
+    // Brasil, devolvia o dia seguinte).
+    function _hojeLocalISO() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
     function atualizarTabelaPendentesReceber() {
         const tbody = document.querySelector('#tabelaPendentesReceber tbody');
         if (!tbody) return;
@@ -6544,7 +6579,8 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         const filtroMes = document.getElementById('filtroMesReceber');
         const filtroTipoData = document.getElementById('filtroTipoDataReceber');
         const filtroStatus = document.getElementById('filtroStatusReceber');
-        const campoData = (filtroTipoData && filtroTipoData.value === 'competencia') ? 'data_competencia' : 'data_vencimento';
+        const tipoDataSel = filtroTipoData ? filtroTipoData.value : 'vencimento';
+        const campoData = tipoDataSel === 'competencia' ? 'data_competencia' : (tipoDataSel === 'realizado' ? 'data_recebimento' : 'data_vencimento');
         if (filtroCliente && filtroCliente.value) filtrado = filtrado.filter(c => c.cliente_id == filtroCliente.value);
         if (filtroEmpresa && filtroEmpresa.value) filtrado = filtrado.filter(c => c.empresa_id == filtroEmpresa.value);
         if (filtroAno && filtroAno.value) filtrado = filtrado.filter(c => c[campoData] && c[campoData].startsWith(filtroAno.value));
@@ -6604,7 +6640,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                 <td>${conta.descricao}</td>
                 <td>${empresa ? empresa.nome : '-'}</td>
                 <td>${compLabel}</td>
-                <td>${venc.toLocaleDateString('pt-BR')}</td>
+                <td>${venc.toLocaleDateString('pt-BR')}${_infoDataRealizada(conta.data_vencimento, recebido ? conta.data_recebimento : null, 'rec.')}</td>
                 <td>R$ ${parseFloat(conta.valor).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</td>
                 <td>${parcLabel}</td>
                 <td><span class="status-badge status-${status}">${statusLabel}</span></td>
@@ -6732,7 +6768,8 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         const filtroMes = document.getElementById('filtroMesPagar');
         const filtroTipoData = document.getElementById('filtroTipoDataPagar');
         const filtroStatus = document.getElementById('filtroStatusPagar');
-        const campoData = (filtroTipoData && filtroTipoData.value === 'competencia') ? 'data_competencia' : 'data_vencimento';
+        const tipoDataSel = filtroTipoData ? filtroTipoData.value : 'vencimento';
+        const campoData = tipoDataSel === 'competencia' ? 'data_competencia' : (tipoDataSel === 'realizado' ? 'data_pagamento' : 'data_vencimento');
         if (filtroFornecedor && filtroFornecedor.value) filtrado = filtrado.filter(c => c.fornecedor_id == filtroFornecedor.value);
         if (filtroGrupoDRE && filtroGrupoDRE.value) {
             filtrado = filtrado.filter(c => {
@@ -6811,7 +6848,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                 <td>${empresa ? empresa.nome : '-'}</td>
                 <td style="font-weight:bold;color:#333;">${conta.nota_fiscal || '-'}</td>
                 <td>${compLabel}</td>
-                <td>${venc.toLocaleDateString('pt-BR')}</td>
+                <td>${venc.toLocaleDateString('pt-BR')}${_infoDataRealizada(conta.data_vencimento, pago ? conta.data_pagamento : null, 'pag.')}</td>
                 <td>R$ ${parseFloat(conta.valor).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</td>
                 <td>${parcLabel}</td>
                 <td><span class="status-badge status-${status}">${statusLabel}</span></td>
@@ -7216,7 +7253,8 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         if (!conta) return;
         const cliente = dadosCache.clientes.find(c => c.id === conta.cliente_id);
         document.getElementById('idContaRecebimentoConfirm').value = id;
-        document.getElementById('dataRecebimentoConfirm').value = new Date().toISOString().split('T')[0];
+        document.getElementById('dataRecebimentoConfirm').value = _hojeLocalISO();
+        document.getElementById('dataRecebimentoConfirm').dataset.venc = conta.data_vencimento || '';
         document.getElementById('tipoRecebimentoConfirm').value = '';
         document.getElementById('bancoRecebimentoConfirm').value = '';
         document.getElementById('obsRecebimentoConfirm').value = '';
@@ -7227,7 +7265,31 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             (conta.total_parcelas > 1 ? ' &nbsp;<span style="background:#e3f2fd;color:#1565c0;padding:2px 7px;border-radius:10px;font-size:11px;">' + conta.parcela_atual + '/' + conta.total_parcelas + '</span>' : '') +
             '<br><b>Vencimento:</b> ' + new Date(conta.data_vencimento + 'T12:00:00').toLocaleDateString('pt-BR');
         atualizarSelectBancosModal('bancoRecebimentoConfirm');
+        _avisoMesBaixa('Recebimento');
         document.getElementById('modalConfirmarRecebimento').classList.add('active');
+    }
+
+    // Atalhos de data nos modais de baixa (Recebimento / Pagamento)
+    function _usarVencimentoBaixa(tipo) {
+        const el = document.getElementById('data' + tipo + 'Confirm');
+        if (el && el.dataset.venc) { el.value = el.dataset.venc; _avisoMesBaixa(tipo); }
+    }
+    // Avisa quando a data da baixa cai em mês diferente do vencimento: o lançamento
+    // vai aparecer no Fluxo de Caixa Diário / DFC no mês da baixa, não no do vencimento.
+    function _avisoMesBaixa(tipo) {
+        const el = document.getElementById('data' + tipo + 'Confirm');
+        const av = document.getElementById('aviso' + tipo + 'Mes');
+        if (!el || !av) return;
+        const venc = el.dataset.venc || '', d = el.value || '';
+        if (venc && d && venc.substring(0, 7) !== d.substring(0, 7)) {
+            const nomeMes = x => _FCD_MESES[parseInt(x.substring(5, 7), 10) - 1] + '/' + x.substring(0, 4);
+            av.innerHTML = '⚠ Vencimento em <b>' + nomeMes(venc) + '</b>, mas a baixa será registrada em <b>' + nomeMes(d) + '</b>. '
+                + 'No Fluxo de Caixa Diário (Realizado) e na DFC o valor entra em ' + nomeMes(d) + '. '
+                + 'Se o dinheiro entrou/saiu no vencimento, clique em “📅 Usar vencimento”.';
+            av.style.display = '';
+        } else {
+            av.style.display = 'none';
+        }
     }
 
     async function confirmarRecebimento() {
@@ -7259,7 +7321,8 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         if (!conta) return;
         const forn = dadosCache.fornecedores.find(f => f.id === conta.fornecedor_id);
         document.getElementById('idContaPagamentoConfirm').value = id;
-        document.getElementById('dataPagamentoConfirm').value = new Date().toISOString().split('T')[0];
+        document.getElementById('dataPagamentoConfirm').value = _hojeLocalISO();
+        document.getElementById('dataPagamentoConfirm').dataset.venc = conta.data_vencimento || '';
         document.getElementById('tipoPagamentoConfirm').value = '';
         document.getElementById('bancoPagamentoConfirm').value = '';
         document.getElementById('obsPagamentoConfirm').value = '';
@@ -7270,6 +7333,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             (conta.total_parcelas > 1 ? ' &nbsp;<span style="background:#e3f2fd;color:#1565c0;padding:2px 7px;border-radius:10px;font-size:11px;">' + conta.parcela_atual + '/' + conta.total_parcelas + '</span>' : '') +
             '<br><b>Vencimento:</b> ' + new Date(conta.data_vencimento + 'T12:00:00').toLocaleDateString('pt-BR');
         atualizarSelectBancosModal('bancoPagamentoConfirm');
+        _avisoMesBaixa('Pagamento');
         document.getElementById('modalConfirmarPagamento').classList.add('active');
     }
 
@@ -7371,6 +7435,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             document.getElementById('editLancCompetencia').value= conta.data_competencia || '';
             document.getElementById('editLancObs').value        = conta.observacoes || '';
             document.getElementById('editLancNotaWrap').style.display = 'none';
+            _prepararCampoRealizadoEdicao(conta.status === 'recebido', conta.data_recebimento, 'Data do Recebimento');
             document.getElementById('modalEditarLancamento').classList.add('active');
         } else {
             const conta = _acharContaParaEditar(id, 'pagar');
@@ -7391,8 +7456,21 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             document.getElementById('editLancObs').value        = conta.observacoes || '';
             document.getElementById('editLancNota').value       = conta.nota_fiscal || '';
             document.getElementById('editLancNotaWrap').style.display = '';
+            _prepararCampoRealizadoEdicao(conta.status === 'pago', conta.data_pagamento, 'Data do Pagamento');
             document.getElementById('modalEditarLancamento').classList.add('active');
         }
+    }
+
+    // Campo "Data do Recebimento/Pagamento" na edição — só aparece quando o
+    // lançamento já foi baixado (recebido/pago).
+    function _prepararCampoRealizadoEdicao(realizado, data, rotulo) {
+        const wrap = document.getElementById('editLancRealizadoWrap');
+        const inp = document.getElementById('editLancRealizado');
+        if (!wrap || !inp) return;
+        wrap.style.display = realizado ? '' : 'none';
+        inp.value = realizado ? (data || '') : '';
+        inp.dataset.ativo = realizado ? '1' : '';
+        document.getElementById('editLancRealizadoLabel').textContent = rotulo;
     }
 
     async function salvarEdicaoLancamento(event) {
@@ -7412,6 +7490,10 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         };
         if (tipo === 'contas_a_pagar') {
             dados.nota_fiscal = document.getElementById('editLancNota').value.trim() || null;
+        }
+        const inpReal = document.getElementById('editLancRealizado');
+        if (inpReal && inpReal.dataset.ativo === '1' && inpReal.value) {
+            dados[tipo === 'contas_a_receber' ? 'data_recebimento' : 'data_pagamento'] = inpReal.value;
         }
         if (tipo === 'contas_a_receber') {
             dados.cliente_id = parseInt(document.getElementById('editLancCliente').value) || null;
@@ -11720,6 +11802,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
 
         const passaFiltro = c => (!banco || String(c.banco_id) === String(banco)) && (!emp || String(c.empresa_id) === String(emp));
         const dataDe = (c, tipo) => {
+            if (base === 'vencimento') return c.data_vencimento;
             const realizado = tipo === 'rec' ? c.status === 'recebido' : c.status === 'pago';
             if (realizado && (base === 'realizado' || base === 'ambos')) return tipo === 'rec' ? c.data_recebimento : c.data_pagamento;
             if (c.status === 'pendente' && (base === 'previsto' || base === 'ambos')) return c.data_vencimento;
@@ -11740,7 +11823,26 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
 
         const totRec = dias.reduce((s, d) => s + d.rec, 0);
         const totDesp = dias.reduce((s, d) => s + d.desp, 0);
-        return { ano, mes, base, banco, nDias, dias, totRec, totDesp };
+
+        // Conferência com as telas de Contas a Receber/Pagar (que filtram por VENCIMENTO):
+        //  • foraDoMes: vencem neste mês, foram baixados, mas a baixa caiu em outro mês
+        //  • deOutroMes: aparecem aqui (baixa neste mês) mas vencem em outro mês
+        const foraDoMes = [], deOutroMes = [];
+        if (base === 'realizado' || base === 'ambos') {
+            [['rec', _fcdCache ? _fcdCache.rec : []], ['pag', _fcdCache ? _fcdCache.pag : []]].forEach(([tipo, lista]) => {
+                (lista || []).forEach(c => {
+                    if (!passaFiltro(c)) return;
+                    const realizado = tipo === 'rec' ? c.status === 'recebido' : c.status === 'pago';
+                    if (!realizado) return;
+                    const dReal = (tipo === 'rec' ? c.data_recebimento : c.data_pagamento) || '';
+                    const dVenc = c.data_vencimento || '';
+                    const vencNoMes = dVenc.startsWith(pref), realNoMes = dReal.startsWith(pref);
+                    if (vencNoMes && !realNoMes) foraDoMes.push({ c, tipo });
+                    else if (realNoMes && !vencNoMes) deOutroMes.push({ c, tipo });
+                });
+            });
+        }
+        return { ano, mes, base, banco, nDias, dias, totRec, totDesp, foraDoMes, deOutroMes };
     }
 
     function _fcdMoeda(v) {
@@ -11785,6 +11887,8 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             }
         }
 
+        _fcdRenderConferencia(dd, nomeMes);
+
         // Três blocos de dias
         const hoje = new Date();
         const ehMesAtual = hoje.getFullYear() === dd.ano && hoje.getMonth() + 1 === dd.mes;
@@ -11825,6 +11929,59 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         }).join('');
     }
 
+    // Aviso de conferência: explica por que o total do mês aqui (pela data da
+    // baixa) difere do que aparece em Contas a Receber/Pagar (pelo vencimento).
+    function _fcdRenderConferencia(dd, nomeMes) {
+        const box = document.getElementById('fcdConferencia');
+        if (!box) return;
+        const fora = dd.foraDoMes || [], outro = dd.deOutroMes || [];
+        if (!fora.length && !outro.length) { box.style.display = 'none'; box.innerHTML = ''; return; }
+        const soma = (arr, t) => arr.filter(x => x.tipo === t).reduce((s, x) => s + parseFloat(x.c.valor || 0), 0);
+        const resumo = arr => {
+            const r = soma(arr, 'rec'), p = soma(arr, 'pag'), partes = [];
+            if (r) partes.push('<b style="color:#1e7e34;">' + _fcdMoeda(r) + '</b> de receita');
+            if (p) partes.push('<b style="color:#c82333;">' + _fcdMoeda(p) + '</b> de despesa');
+            return partes.join(' e ');
+        };
+        const link = (qual, txt) => '<a href="javascript:void(0)" onclick="abrirConferenciaFCD(\'' + qual + '\')" style="color:#c05621;font-weight:700;text-decoration:underline;">' + txt + '</a>';
+        let html = '<b>⚠ Conferência com Contas a Receber/Pagar</b> — esta tela (base Realizado) usa a <b>data em que o dinheiro entrou/saiu</b>; as telas de contas filtram pelo <b>vencimento</b>.<br>';
+        if (fora.length) {
+            const meses = Array.from(new Set(fora.map(x => {
+                const d = (x.tipo === 'rec' ? x.c.data_recebimento : x.c.data_pagamento) || '';
+                return _FCD_MESES[parseInt(d.substring(5, 7), 10) - 1] + '/' + d.substring(0, 4);
+            }))).join(', ');
+            html += '• ' + link('fora', fora.length + ' lançamento(s)') + ' com vencimento em ' + nomeMes + ' foram baixados em <b>' + meses + '</b> (' + resumo(fora) + ') — por isso não aparecem aqui.<br>';
+        }
+        if (outro.length) {
+            html += '• ' + link('outro', outro.length + ' lançamento(s)') + ' baixados em ' + nomeMes + ' vencem em outro mês (' + resumo(outro) + ') — aparecem aqui, mas não em Contas a Receber/Pagar filtrado por ' + nomeMes + '.<br>';
+        }
+        html += '<span style="color:#9a6a2a;">Se a data da baixa estiver errada, abra o lançamento e corrija a “Data do Recebimento/Pagamento” em ✏️ Editar.</span>';
+        box.innerHTML = html;
+        box.style.display = '';
+    }
+
+    function abrirConferenciaFCD(qual) {
+        const dd = _fcdDados();
+        const lista = qual === 'fora' ? dd.foraDoMes : dd.deOutroMes;
+        const rec = lista.filter(x => x.tipo === 'rec').map(x => x.c);
+        const pag = lista.filter(x => x.tipo === 'pag').map(x => x.c);
+        const comData = (rows, contas, campo, rot) => rows.map((r, i) => {
+            const d = contas[i] && contas[i][campo];
+            if (d) r.status = rot + ' ' + new Date(d + 'T12:00:00').toLocaleDateString('pt-BR');
+            return r;
+        });
+        const rows = comData(_rowsDeContas(rec, 'receber'), rec, 'data_recebimento', 'Recebido em')
+            .concat(_rowsComoSaida(comData(_rowsDeContas(pag, 'pagar'), pag, 'data_pagamento', 'Pago em')));
+        const nomeMes = _FCD_MESES[dd.mes - 1] + '/' + dd.ano;
+        const titulo = qual === 'fora'
+            ? 'Vencem em ' + nomeMes + ' mas foram baixados em outro mês'
+            : 'Baixados em ' + nomeMes + ' com vencimento em outro mês';
+        abrirModalLancamentosGen(titulo, rows, {
+            parteLabel: 'Cliente / Fornecedor', liquido: true,
+            onChange: async () => { await carregarFCD(); abrirConferenciaFCD(qual); }
+        });
+    }
+
     function abrirLancamentosFCD(dia) {
         const dd = _fcdDados();
         const d = dd.dias[dia - 1];
@@ -11850,7 +12007,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         const pageW = doc.internal.pageSize.getWidth();
         const dd = _fcdDados();
         const res = dd.totRec - dd.totDesp;
-        const baseTxt = { realizado: 'Realizado', previsto: 'Previsto (em aberto)', ambos: 'Realizado + Previsto' }[dd.base];
+        const baseTxt = { realizado: 'Realizado', previsto: 'Previsto (em aberto)', ambos: 'Realizado + Previsto', vencimento: 'Por vencimento' }[dd.base];
         const b = (dadosCache.bancos || []).find(x => String(x.id) === String(dd.banco));
         const sinal = v => (v < 0 ? '-' : '') + _fcdMoeda(v);
         const nomeMes = _FCD_MESES[dd.mes - 1];
@@ -12806,6 +12963,8 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
     }
 
     function renderizarDRE(porGrupo, recBruta, recLiq, lucroBruto, ebitda, resultLiq) {
+        // Guarda os números calculados para o PDF profissional da DRE
+        window._dreUltimoPDF = { porGrupo, recBruta, recLiq, lucroBruto, ebitda, resultLiq };
         // Popular cache de detalhe para o botão "Ver"
         _dreDetalheCache = {};
         DRE_GRUPOS.forEach(g => { _dreDetalheCache[g.id] = porGrupo[g.id] ? porGrupo[g.id].itens : []; });
@@ -13348,70 +13507,114 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             return;
         }
         const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ orientation: _orientPDFDRE(), unit: 'mm', format: 'a4' });
+        const orientacao = _orientPDFDRE();
+        const paisagem = orientacao === 'landscape';
+        const doc = new jsPDF({ orientation: orientacao, unit: 'mm', format: 'a4' });
+        const W = doc.internal.pageSize.getWidth(), M = 12, C = _PDF_COR;
         const ano = (document.getElementById('filtroAnoDRE') || {}).value || '';
         const empresaSel = document.getElementById('filtroEmpresaDRE');
         const empresaTxt = (empresaSel && empresaSel.value && empresaSel.selectedOptions[0])
-            ? empresaSel.selectedOptions[0].textContent.trim() : 'Todas as empresas';
+            ? empresaSel.selectedOptions[0].textContent.trim() : 'Todas (consolidado)';
+        const selEmpr = document.getElementById('modoEmprestimoDRE');
+        const emprTxt = (selEmpr && selEmpr.selectedOptions && selEmpr.selectedOptions[0]) ? selEmpr.selectedOptions[0].textContent.trim() : 'Competência';
 
-        doc.setFontSize(14);
-        doc.setFont(undefined, 'bold');
-        doc.text(normalizarTexto('DRE Mensal — ' + (ano || 'Todos os anos')), 14, 16);
-        doc.setFontSize(9);
-        doc.setFont(undefined, 'normal');
-        doc.text(normalizarTexto('Empresa: ' + empresaTxt), 14, 22);
-        doc.text('Gerado em: ' + new Date().toLocaleDateString('pt-BR'), 14, 27);
-
-        // A tabela em tela já contém só as colunas visíveis (meses marcados, % e acumulado)
-        const head = [];
-        const body = [];
         const ths = Array.from(tabela.querySelectorAll('thead th'));
-        head.push(ths.map(th => normalizarTexto(th.innerText.replace(/\s+/g, ' ').trim())));
         const colPct = ths.map(th => th.classList.contains('dre-pct-h'));
+        const nMeses = ths.filter((th, i) => i > 0 && !colPct[i]).length;
 
+        const y0 = _pdfCabecalhoProf(doc, 'DRE Mensal — ' + (ano || 'Todos os anos'),
+            'Demonstração do resultado mês a mês (valores em R$)',
+            [['Empresa', empresaTxt], ['Ano', ano || 'Todos'], ['Colunas de valor', String(nMeses)], ['Empréstimos por', emprTxt]]);
+
+        // Valores compactos: "+R$ 1.234,56" → "1.234,56"; negativos entre parênteses
+        const compacto = txt => {
+            const t = _pdfTxt(String(txt).split('\n')[0]);
+            if (!t || t === '-') return '-';
+            if (/%$/.test(t)) return t;
+            const neg = /^-/.test(t);
+            const num = t.replace(/[^\d.,]/g, '');
+            return num ? (neg ? '(' + num + ')' : num) : t;
+        };
+
+        const head = [ths.map((th, i) => {
+            const t = _pdfTxt(th.innerText.replace(/\s+/g, ' ').trim());
+            return i === 0 ? 'Descrição' : t;
+        })];
+        const meta = [];
+        const body = [];
         Array.from(tabela.querySelectorAll('tbody tr')).forEach(tr => {
             const tds = Array.from(tr.querySelectorAll('td'));
             if (!tds.length) return;
-            body.push(tds.map((td, i) => normalizarTexto(td.innerText.replace(/🔍/g, '').replace(/[▾▸]/g, '').trim())));
+            const st = tr.getAttribute('style') || '';
+            const td0 = tds[0].getAttribute('style') || '';
+            const tipo = /border-top/.test(st) ? 'final'
+                : /padding:\s*2px 8px 2px 30px/.test(td0) ? 'sub'
+                : /font-weight:\s*700/.test(td0) ? 'subtotal' : 'grupo';
+            meta.push({ tipo, neg: tds.map(td => /^[-−]/.test((td.innerText || '').trim())) });
+            body.push(tds.map((td, i) => i === 0
+                ? _pdfTxt(td.innerText.replace(/🔍/g, '').replace(/[▾▸↳]/g, '').replace(/\s+/g, ' ').trim())
+                : compacto(td.innerText)));
         });
 
-        // Ajusta o tamanho da fonte conforme a quantidade de colunas visíveis,
-        // para que os valores caibam inteiros e não sejam cortados.
+        // Fonte e largura da descrição conforme o nº de colunas e a orientação
         const nCols = head[0].length;
-        const fonte = nCols > 20 ? 4.6 : (nCols > 14 ? 5.4 : (nCols > 9 ? 6.4 : (nCols > 5 ? 7.5 : 9)));
-        const larguraDesc = nCols > 20 ? 32 : (nCols > 14 ? 38 : (nCols > 9 ? 45 : 60));
+        const util = W - 2 * M;
+        const fonte = paisagem
+            ? (nCols > 24 ? 5.0 : nCols > 18 ? 5.8 : nCols > 12 ? 6.8 : nCols > 6 ? 7.8 : 9)
+            : (nCols > 24 ? 3.9 : nCols > 18 ? 4.5 : nCols > 12 ? 5.4 : nCols > 6 ? 6.8 : 8.5);
+        const larguraDesc = Math.min(70, Math.max(30, util * (nCols > 18 ? 0.16 : nCols > 10 ? 0.2 : 0.32)));
+        const restante = util - larguraDesc;
+        const pesoPct = 0.55;
+        const nPct = colPct.filter(Boolean).length, nVal = nCols - 1 - nPct;
+        const wVal = restante / (nVal + nPct * pesoPct), wPct = wVal * pesoPct;
+        const colStyles = { 0: { cellWidth: larguraDesc, halign: 'left' } };
+        for (let i = 1; i < nCols; i++) colStyles[i] = { cellWidth: colPct[i] ? wPct : wVal, halign: 'right' };
 
         doc.autoTable({
-            head: head,
-            body: body,
-            startY: 31,
-            margin: { left: 8, right: 8 },
-            tableWidth: 'auto',
-            styles: {
-                fontSize: fonte,
-                cellPadding: { top: 1.2, right: 1.6, bottom: 1.2, left: 1.6 },
-                overflow: 'linebreak',
-                valign: 'middle'
-            },
-            headStyles: { fillColor: [230, 102, 34], fontSize: fonte, halign: 'right' },
-            columnStyles: { 0: { cellWidth: larguraDesc, halign: 'left' } },
-            // Valores negativos em vermelho, positivos em verde
+            head, body, startY: y0,
+            margin: { left: M, right: M, top: 14, bottom: 14 },
+            tableWidth: util,
+            theme: 'plain',
+            styles: { font: 'helvetica', fontSize: fonte, cellPadding: { top: 1.3, right: 1.2, bottom: 1.3, left: 1.2 }, overflow: 'ellipsize', valign: 'middle', textColor: C.grafite },
+            headStyles: { fillColor: C.grafite, textColor: 255, fontStyle: 'bold', halign: 'right', fontSize: fonte },
+            columnStyles: colStyles,
             didParseCell: function (data) {
-                if (data.column.index === 0) {
-                    data.cell.styles.halign = 'left';
-                    return;
-                }
+                const st = data.cell.styles;
+                if (data.section === 'head') { if (data.column.index === 0) st.halign = 'left'; if (colPct[data.column.index]) st.fillColor = [80, 88, 100]; return; }
+                const m = meta[data.row.index];
+                if (m.tipo === 'sub') { st.fontSize = Math.max(fonte - 0.7, 3.6); st.textColor = C.cinzaTxt; if (data.column.index === 0) st.cellPadding = { top: 1, bottom: 1, left: 5, right: 1.2 }; }
+                if (m.tipo === 'subtotal') { st.fontStyle = 'bold'; st.fillColor = C.cinzaFundo; }
+                if (m.tipo === 'final') { st.fontStyle = 'bold'; st.fillColor = C.laranjaClaro; st.cellPadding = { top: 2, bottom: 2, left: 1.2, right: 1.2 }; }
+                if (data.column.index === 0) return;
+                const txt = String(data.cell.raw || '');
+                if (colPct[data.column.index]) { st.textColor = [150, 150, 150]; st.fontSize = Math.max(st.fontSize - 0.6, 3.5); st.fontStyle = 'normal'; return; }
+                if (txt === '-') { st.textColor = [185, 185, 185]; return; }
+                const neg = m.neg[data.column.index];
+                st.textColor = neg ? (m.tipo === 'sub' ? [205, 110, 118] : C.vermelho) : (m.tipo === 'sub' ? [96, 160, 110] : C.verde);
+                // coluna acumulada (última de valor) em negrito
+                if (data.column.index === nCols - 2 && colPct[nCols - 1]) st.fontStyle = 'bold';
+            },
+            didDrawCell: function (data) {
                 if (data.section !== 'body') return;
-                const txt = (data.cell.raw || '').trim();
-                data.cell.styles.halign = 'right';
-                if (colPct[data.column.index]) { data.cell.styles.textColor = [130, 130, 130]; data.cell.styles.fontSize = Math.max(fonte - 0.6, 4); return; }
-                if (txt === '-' || txt === '') { data.cell.styles.textColor = [170, 170, 170]; return; }
-                if (txt.charAt(0) === '-' || txt.charAt(0) === '\u2212') data.cell.styles.textColor = [220, 53, 69];
-                else if (txt.charAt(0) === '+') data.cell.styles.textColor = [40, 167, 69];
+                const m = meta[data.row.index], c = data.cell;
+                if (m.tipo === 'subtotal' || m.tipo === 'final') {
+                    doc.setLineWidth(m.tipo === 'final' ? 0.45 : 0.2);
+                    doc.setDrawColor.apply(doc, m.tipo === 'final' ? C.laranja : [190, 194, 200]);
+                    doc.line(c.x, c.y, c.x + c.width, c.y);
+                    if (m.tipo === 'final') doc.line(c.x, c.y + c.height, c.x + c.width, c.y + c.height);
+                } else {
+                    doc.setLineWidth(0.12); doc.setDrawColor(236, 238, 241);
+                    doc.line(c.x, c.y + c.height, c.x + c.width, c.y + c.height);
+                }
             }
         });
 
-        doc.save('DRE_Mensal_' + (ano || 'todos') + '.pdf');
+        const yN = doc.lastAutoTable.finalY + 4;
+        doc.setFont('helvetica', 'italic'); doc.setFontSize(6.6); doc.setTextColor.apply(doc, C.cinzaTxt);
+        doc.text(_pdfTxt('Valores em R$. Entre parênteses: negativos. Colunas % sobre a Receita Bruta do mês.' + (paisagem ? '' : '  Dica: com muitos meses, a orientação Paisagem fica mais legível.')), M, Math.min(yN, doc.internal.pageSize.getHeight() - 12));
+
+        _pdfRodapeProf(doc, 'DRE Mensal — ' + (ano || 'todos') + '  ·  ' + empresaTxt);
+        doc.save('DRE_Mensal_' + (ano || 'todos') + '_' + (paisagem ? 'paisagem' : 'retrato') + '.pdf');
     }
     // ─────────────────────────────────────────────────────────────────────────
 
@@ -14720,7 +14923,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
 
 
     // ================================================================
-    // PDF — DRE
+    // PDF — DRE (layout profissional, Retrato ou Paisagem)
     // ================================================================
     // Orientação escolhida no seletor "PDF" da tela DRE (vale para os dois relatórios)
     function _orientPDFDRE() {
@@ -14728,138 +14931,349 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         return (el && el.value === 'landscape') ? 'landscape' : 'portrait';
     }
 
+    // Texto para o PDF: mantém acentos (a fonte Helvetica do jsPDF desenha todo o
+    // Latin-1: á, ç, ã, õ...) e remove só emojis/símbolos que ela não tem.
+    function _pdfTxt(txt) {
+        return String(txt == null ? '' : txt)
+            .replace(/[−–—]/g, '-')
+            .replace(/[    ]/g, ' ')
+            .replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+            .replace(/[↳→↪]/g, '')
+            .replace(/[^\x20-\x7E -ÿ]/g, '')
+            .replace(/\s{2,}/g, ' ')
+            .trim();
+    }
+
+    const _PDF_COR = {
+        laranja: [230, 102, 34], laranjaClaro: [253, 237, 226], grafite: [45, 52, 64],
+        cinzaTxt: [110, 116, 125], cinzaLinha: [222, 225, 230], cinzaFundo: [245, 246, 248],
+        verde: [30, 126, 52], vermelho: [200, 35, 51]
+    };
+
+    // Cabeçalho padrão dos relatórios profissionais. Devolve o Y livre abaixo dele.
+    function _pdfCabecalhoProf(doc, titulo, subtitulo, infos) {
+        const W = doc.internal.pageSize.getWidth(), M = 12, C = _PDF_COR;
+        doc.setFillColor.apply(doc, C.laranja); doc.rect(0, 0, W, 2.2, 'F');
+        doc.setTextColor.apply(doc, C.grafite);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(15);
+        doc.text(_pdfTxt(titulo), M, 13);
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor.apply(doc, C.cinzaTxt);
+        doc.text(_pdfTxt(subtitulo), M, 18.5);
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(10); doc.setTextColor.apply(doc, C.laranja);
+        doc.text('CAP Gestão Financeira', W - M, 12, { align: 'right' });
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor.apply(doc, C.cinzaTxt);
+        const agora = new Date();
+        doc.text(_pdfTxt('Emitido em ' + agora.toLocaleDateString('pt-BR') + ' às ' + agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })), W - M, 16.5, { align: 'right' });
+        doc.setDrawColor.apply(doc, C.cinzaLinha); doc.setLineWidth(0.3); doc.line(M, 22, W - M, 22);
+
+        // Faixa de informações (Empresa · Período · Regime …)
+        let y = 22;
+        if (infos && infos.length) {
+            y = 23.5;
+            doc.setFillColor.apply(doc, C.cinzaFundo);
+            doc.roundedRect(M, y, W - 2 * M, 8, 1.2, 1.2, 'F');
+            const larg = (W - 2 * M) / infos.length;
+            infos.forEach(([rot, val], i) => {
+                const x = M + 3 + i * larg;
+                doc.setFont('helvetica', 'normal'); doc.setFontSize(6.3); doc.setTextColor.apply(doc, C.cinzaTxt);
+                doc.text(_pdfTxt(rot).toUpperCase(), x, y + 3.2);
+                doc.setFont('helvetica', 'bold'); doc.setFontSize(8); doc.setTextColor.apply(doc, C.grafite);
+                let v = _pdfTxt(val);
+                while (v.length > 4 && doc.getTextWidth(v) > larg - 5) v = v.slice(0, -2);
+                if (v !== _pdfTxt(val)) v = v.replace(/.{0,2}$/, '...');
+                doc.text(v, x, y + 6.6);
+            });
+            y += 8;
+        }
+        return y + 4;
+    }
+
+    // Rodapé em todas as páginas (repete o título nas páginas seguintes)
+    function _pdfRodapeProf(doc, rotulo) {
+        const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 12, C = _PDF_COR;
+        const n = doc.internal.getNumberOfPages();
+        for (let p = 1; p <= n; p++) {
+            doc.setPage(p);
+            doc.setDrawColor.apply(doc, C.cinzaLinha); doc.setLineWidth(0.3); doc.line(M, H - 10, W - M, H - 10);
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor.apply(doc, C.cinzaTxt);
+            doc.text(_pdfTxt('CAP Gestão Financeira  ·  ' + rotulo), M, H - 6);
+            doc.text('Página ' + p + ' de ' + n, W - M, H - 6, { align: 'right' });
+        }
+    }
+
+    // Cards de indicadores (KPIs). itens: [{ rot, valor, sub, cor }]
+    function _pdfCardsKPI(doc, x, y, largTotal, itens, altura) {
+        const C = _PDF_COR, gap = 3, h = altura || 17;
+        const w = (largTotal - gap * (itens.length - 1)) / itens.length;
+        itens.forEach((k, i) => {
+            const cx = x + i * (w + gap);
+            doc.setFillColor(255, 255, 255); doc.setDrawColor.apply(doc, C.cinzaLinha); doc.setLineWidth(0.25);
+            doc.roundedRect(cx, y, w, h, 1.5, 1.5, 'FD');
+            doc.setFillColor.apply(doc, k.cor || C.laranja); doc.rect(cx, y + 1.5, 0.9, h - 3, 'F');
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(6.2); doc.setTextColor.apply(doc, C.cinzaTxt);
+            doc.text(_pdfTxt(k.rot).toUpperCase(), cx + 3.2, y + 4.6);
+            doc.setFont('helvetica', 'bold'); doc.setTextColor.apply(doc, k.corValor || C.grafite);
+            let fs = w > 50 ? 12 : 10.5;
+            doc.setFontSize(fs);
+            while (fs > 6.5 && doc.getTextWidth(_pdfTxt(k.valor)) > w - 5) { fs -= 0.5; doc.setFontSize(fs); }
+            doc.text(_pdfTxt(k.valor), cx + 3.2, y + 10.4);
+            if (k.sub) {
+                doc.setFont('helvetica', 'normal'); doc.setFontSize(6.5); doc.setTextColor.apply(doc, C.cinzaTxt);
+                doc.text(_pdfTxt(k.sub), cx + 3.2, y + 14.4);
+            }
+        });
+        return y + h;
+    }
+
     function gerarPDFDRE() {
+        const D = window._dreUltimoPDF;
+        if (!D || !D.porGrupo) { alert('Abra a DRE (selecione o período) antes de gerar o PDF.'); return; }
         const { jsPDF } = window.jspdf;
         const orientacao = _orientPDFDRE();
+        const paisagem = orientacao === 'landscape';
         const doc = new jsPDF({ orientation: orientacao, unit: 'mm', format: 'a4' });
-        const pageW = doc.internal.pageSize.getWidth();
-        const pageH = doc.internal.pageSize.getHeight();
+        const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 12, C = _PDF_COR;
 
-        // Cabeçalho
-        doc.setFillColor(255, 122, 66);
-        doc.rect(0, 0, pageW, 16, 'F');
-        doc.setTextColor(255, 255, 255);
-        doc.setFontSize(12);
-        doc.setFont(undefined, 'bold');
-        doc.text('CAP Gestão Financeira', 10, 10);
-        doc.setFontSize(9);
-        doc.setFont(undefined, 'normal');
-        const hoje = new Date().toLocaleDateString('pt-BR');
-        doc.text('Gerado em: ' + hoje, pageW - 10, 10, { align: 'right' });
+        const G = D.porGrupo, rb = D.recBruta, rl = D.recLiq;
+        const fmtV = v => Math.abs(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const fmtSinal = v => v === 0 ? '-' : (v < 0 ? '(' + fmtV(v) + ')' : fmtV(v));
+        const fmtR = v => (v < 0 ? '-R$ ' : 'R$ ') + fmtV(v);
+        const pctDe = (v, base) => base > 0 ? (v / base * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%' : '-';
 
-        // Título da DRE
+        // ── Filtros / período ─────────────────────────────────────────
         const titElem = document.getElementById('dreTituloPeriodo');
-        const titulo = titElem ? titElem.textContent.trim() : 'DRE por Competencia';
-        doc.setTextColor(0, 0, 0);
-        doc.setFontSize(12);
-        doc.setFont(undefined, 'bold');
-        doc.text(normalizarTexto(titulo), pageW / 2, 24, { align: 'center' });
+        const periodo = (titElem ? titElem.textContent : '').replace(/DRE( por Compet[eê]ncia)?/i, '').replace(/^[\s\-—:·]+/, '').trim() || 'Período selecionado';
+        const selEmp = document.getElementById('filtroEmpresaDRE');
+        const empresa = (selEmp && selEmp.value && selEmp.selectedOptions[0]) ? selEmp.selectedOptions[0].textContent.trim() : 'Todas (consolidado)';
+        const selModo = document.getElementById('modoDRE');
+        const regime = (selModo && selModo.selectedOptions && selModo.selectedOptions[0]) ? selModo.selectedOptions[0].textContent.trim() : 'Competência';
+        const selEmpr = document.getElementById('modoEmprestimoDRE');
+        const emprTxt = (selEmpr && selEmpr.selectedOptions && selEmpr.selectedOptions[0]) ? selEmpr.selectedOptions[0].textContent.trim() : 'Competência';
 
-        // Colunas proporcionais à largura útil da página, para que o relatório
-        // fique bem distribuído tanto em retrato quanto em paisagem.
-        const margem = 12;
-        const larguraUtil = pageW - margem * 2;
-        const colDesc  = larguraUtil * 0.56;
-        const colValor = larguraUtil * 0.26;
-        const colAV    = larguraUtil * 0.18;
-        const altLinha = 7;
-        let y = 32;
+        let y = _pdfCabecalhoProf(doc, 'DRE — Demonstração do Resultado',
+            'Período: ' + periodo,
+            [['Empresa', empresa], ['Período', periodo], ['Regime', regime], ['Empréstimos por', emprTxt]]);
 
-        // Cabeçalho da tabela
-        doc.setFillColor(80, 80, 80);
-        doc.setTextColor(255, 255, 255);
-        doc.setFontSize(8);
-        doc.setFont(undefined, 'bold');
-        doc.rect(margem, y, colDesc, altLinha, 'F');
-        doc.text('Descricao', margem + 2, y + 5);
-        doc.rect(margem + colDesc, y, colValor, altLinha, 'F');
-        doc.text('Valor (R$)', margem + colDesc + colValor / 2, y + 5, { align: 'center' });
-        doc.rect(margem + colDesc + colValor, y, colAV, altLinha, 'F');
-        doc.text('AV %', margem + colDesc + colValor + colAV / 2, y + 5, { align: 'center' });
-        y += altLinha;
+        // ── Indicadores ───────────────────────────────────────────────
+        const corDe = v => v >= 0 ? C.verde : C.vermelho;
+        y = _pdfCardsKPI(doc, M, y, W - 2 * M, [
+            { rot: 'Receita Bruta', valor: fmtR(rb), sub: 'Base 100% da análise vertical', cor: C.verde },
+            { rot: 'Receita Líquida', valor: fmtR(rl), sub: pctDe(rl, rb) + ' da receita bruta', cor: C.laranja },
+            { rot: 'Lucro Bruto', valor: fmtR(D.lucroBruto), sub: 'Margem bruta ' + pctDe(D.lucroBruto, rb), cor: corDe(D.lucroBruto), corValor: corDe(D.lucroBruto) },
+            { rot: 'EBITDA', valor: fmtR(D.ebitda), sub: 'Margem ' + pctDe(D.ebitda, rb), cor: corDe(D.ebitda), corValor: corDe(D.ebitda) },
+            { rot: 'Geração de Caixa', valor: fmtR(D.resultLiq), sub: 'Margem líquida ' + pctDe(D.resultLiq, rb), cor: corDe(D.resultLiq), corValor: corDe(D.resultLiq) }
+        ], paisagem ? 18 : 17) + 5;
 
-        const linhas = document.querySelectorAll('#dreCorpo tr');
-        doc.setFont(undefined, 'normal');
+        // ── Linhas da DRE ─────────────────────────────────────────────
+        // tipo: secao | grupo | sub | subtotal | final
+        const linhas = [];
+        const lbl = i => DRE_GRUPOS[i].label.replace(/^\s+/, '');
+        const subsDe = (gid, sinal) => {
+            const porCat = {};
+            (G[gid] ? G[gid].itens : []).forEach(it => { const k = it.catNome || 'Sem categoria'; porCat[k] = (porCat[k] || 0) + parseFloat(it.valor || 0); });
+            Object.entries(porCat).filter(([, v]) => v !== 0).sort((a, b) => b[1] - a[1])
+                .forEach(([nome, v]) => linhas.push({ tipo: 'sub', desc: nome, valor: sinal * v, av: pctDe(v, rb) }));
+        };
+        const grupo = (i, gid, sinal, comSubs) => {
+            const v = sinal * (G[gid] ? G[gid].total : 0);
+            linhas.push({ tipo: 'grupo', desc: lbl(i), valor: v, av: v !== 0 ? pctDe(Math.abs(v), rb) : '-' });
+            if (comSubs) subsDe(gid, sinal);
+        };
+        const lajir = D.ebitda + G['RECEITA_FINANCEIRA'].total - G['DESP_FINANCEIRA'].total;
 
-        linhas.forEach((tr, idx) => {
-            if (y + altLinha > pageH - 15) {
-                doc.addPage();
-                y = 15;
-            }
-            const tds = tr.querySelectorAll('td');
-            if (tds.length < 2) return;
+        linhas.push({ tipo: 'secao', desc: 'Receitas' });
+        grupo(0, 'RECEITA_BRUTA', 1, true);
+        grupo(1, 'DEDUCOES', -1, true);
+        linhas.push({ tipo: 'subtotal', desc: '= Receita Líquida', valor: rl, av: pctDe(rl, rb) });
+        linhas.push({ tipo: 'secao', desc: 'Custos' });
+        grupo(2, 'CPV', -1, true);
+        linhas.push({ tipo: 'subtotal', desc: '= Lucro Bruto', valor: D.lucroBruto, av: pctDe(D.lucroBruto, rb) });
+        linhas.push({ tipo: 'secao', desc: 'Despesas operacionais' });
+        grupo(3, 'DESP_COMERCIAL', -1, true);
+        grupo(4, 'DESP_ADMIN', -1, true);
+        linhas.push({ tipo: 'subtotal', desc: '= EBITDA (Resultado Operacional)', valor: D.ebitda, av: pctDe(D.ebitda, rb) });
+        linhas.push({ tipo: 'secao', desc: 'Resultado financeiro' });
+        grupo(5, 'RECEITA_FINANCEIRA', 1, false);
+        grupo(6, 'DESP_FINANCEIRA', -1, false);
+        linhas.push({ tipo: 'subtotal', desc: '= Resultado Antes do IR (LAJIR) *', valor: lajir, av: pctDe(lajir, rl) });
+        linhas.push({ tipo: 'secao', desc: 'Outros' });
+        grupo(7, 'EMPRESTIMO', -1, false);
+        grupo(8, 'INVESTIMENTO', -1, false);
+        grupo(9, 'OUTRAS_RECEITAS', 1, false);
+        grupo(10, 'OUTRAS_DESPESAS', -1, false);
+        linhas.push({ tipo: 'final', desc: '= Geração de Caixa Após as Dívidas', valor: D.resultLiq, av: pctDe(D.resultLiq, rb) });
 
-            const isSection = tr.style.backgroundColor && tr.style.backgroundColor !== '' ||
-                              tr.querySelector('strong') !== null ||
-                              tr.classList.contains('dre-section');
+        // ── Tabela ────────────────────────────────────────────────────
+        // Paisagem: tabela à esquerda e painel (gráfico + margens) à direita.
+        const larguraTabela = paisagem ? (W - 2 * M) * 0.60 : (W - 2 * M);
+        const colValor = paisagem ? 34 : 38, colAV = paisagem ? 17 : 18, colBarra = paisagem ? 26 : 34;
+        const colDesc = larguraTabela - colValor - colAV - colBarra;
+        const yTabela = y;
 
-            const isBold = tr.style.fontWeight === '700' || tr.style.fontWeight === 'bold' ||
-                           tds[0].style.fontWeight === '700' || tds[0].style.fontWeight === 'bold';
-
-            // Cor de fundo
-            if (tr.style.backgroundColor && tr.style.backgroundColor !== '') {
-                const bg = tr.style.backgroundColor;
-                if (bg === 'rgb(255, 122, 66)' || bg === '#FF7A42' || bg.includes('255, 122, 66')) {
-                    doc.setFillColor(255, 122, 66);
-                    doc.setTextColor(255, 255, 255);
-                } else if (bg === 'rgb(240, 240, 240)' || bg === '#f0f0f0' || bg.includes('240, 240, 240')) {
-                    doc.setFillColor(230, 230, 230);
-                    doc.setTextColor(0, 0, 0);
-                } else {
-                    doc.setFillColor(248, 248, 248);
-                    doc.setTextColor(0, 0, 0);
+        doc.autoTable({
+            startY: yTabela,
+            margin: { left: M, right: W - M - larguraTabela, top: 14, bottom: 14 },
+            tableWidth: larguraTabela,
+            head: [['Descrição', 'Valor (R$)', 'AV %', 'Participação']],
+            body: linhas.map(l => l.tipo === 'secao'
+                ? [{ content: _pdfTxt(l.desc).toUpperCase(), colSpan: 4 }]
+                : [_pdfTxt(l.desc), fmtSinal(l.valor), l.av || '-', '']),
+            theme: 'plain',
+            styles: { font: 'helvetica', fontSize: 8.2, cellPadding: { top: 1.7, bottom: 1.7, left: 2.2, right: 2.2 }, textColor: C.grafite, valign: 'middle', overflow: 'ellipsize' },
+            headStyles: { fillColor: C.grafite, textColor: 255, fontStyle: 'bold', fontSize: 7.6 },
+            columnStyles: {
+                0: { cellWidth: colDesc },
+                1: { cellWidth: colValor, halign: 'right' },
+                2: { cellWidth: colAV, halign: 'right' },
+                3: { cellWidth: colBarra }
+            },
+            didParseCell: function (data) {
+                if (data.section === 'head') {
+                    if (data.column.index === 1 || data.column.index === 2) data.cell.styles.halign = 'right';
+                    return;
                 }
-            } else if (idx % 2 === 0) {
-                doc.setFillColor(255, 255, 255);
-                doc.setTextColor(0, 0, 0);
-            } else {
-                doc.setFillColor(248, 248, 248);
-                doc.setTextColor(0, 0, 0);
+                const l = linhas[data.row.index];
+                const st = data.cell.styles;
+                if (l.tipo === 'secao') {
+                    st.fontStyle = 'bold'; st.fontSize = 6.8; st.textColor = C.laranja;
+                    st.cellPadding = { top: 3.2, bottom: 1.2, left: 2.2, right: 2.2 };
+                    return;
+                }
+                if (l.tipo === 'sub') {
+                    st.fontSize = 7.2; st.textColor = C.cinzaTxt;
+                    if (data.column.index === 0) st.cellPadding = { top: 1.1, bottom: 1.1, left: 8, right: 2.2 };
+                    else st.cellPadding = { top: 1.1, bottom: 1.1, left: 2.2, right: 2.2 };
+                } else if (l.tipo === 'grupo') {
+                    if (data.column.index === 0) st.cellPadding = { top: 1.7, bottom: 1.7, left: 4, right: 2.2 };
+                } else if (l.tipo === 'subtotal') {
+                    st.fontStyle = 'bold'; st.fillColor = C.cinzaFundo;
+                } else if (l.tipo === 'final') {
+                    st.fontStyle = 'bold'; st.fontSize = 9.2; st.fillColor = C.laranjaClaro;
+                    st.cellPadding = { top: 2.6, bottom: 2.6, left: 2.2, right: 2.2 };
+                }
+                if (data.column.index === 1) {
+                    st.textColor = l.valor === 0 ? [175, 175, 175] : (l.valor < 0 ? C.vermelho : C.verde);
+                    if (l.tipo === 'sub' && l.valor !== 0) st.textColor = l.valor < 0 ? [205, 110, 118] : [96, 160, 110];
+                }
+                if (data.column.index === 2) st.textColor = l.tipo === 'sub' ? [165, 165, 165] : C.cinzaTxt;
+            },
+            didDrawCell: function (data) {
+                if (data.section !== 'body') return;
+                const l = linhas[data.row.index];
+                const cell = data.cell;
+                // linhas divisórias
+                doc.setLineWidth(l.tipo === 'final' ? 0.5 : 0.15);
+                if (l.tipo === 'subtotal' || l.tipo === 'final') {
+                    doc.setDrawColor.apply(doc, l.tipo === 'final' ? C.laranja : [190, 194, 200]);
+                    doc.line(cell.x, cell.y, cell.x + cell.width, cell.y);
+                    if (l.tipo === 'final') doc.line(cell.x, cell.y + cell.height, cell.x + cell.width, cell.y + cell.height);
+                } else if (l.tipo !== 'secao') {
+                    doc.setDrawColor(236, 238, 241);
+                    doc.line(cell.x, cell.y + cell.height, cell.x + cell.width, cell.y + cell.height);
+                }
+                // barra de participação (|valor| / Receita Bruta)
+                if (data.column.index === 3 && l.tipo !== 'secao' && rb > 0 && l.valor) {
+                    const base = (l.desc.indexOf('LAJIR') >= 0 && rl > 0) ? rl : rb;
+                    const frac = Math.min(1, Math.abs(l.valor) / base);
+                    const bw = (cell.width - 4) * frac, bh = l.tipo === 'sub' ? 1.8 : 2.6;
+                    const by = cell.y + (cell.height - bh) / 2;
+                    doc.setFillColor(238, 240, 243); doc.rect(cell.x + 2, by, cell.width - 4, bh, 'F');
+                    const cor = l.valor < 0 ? (l.tipo === 'sub' ? [236, 160, 166] : C.vermelho) : (l.tipo === 'sub' ? [150, 205, 162] : C.verde);
+                    doc.setFillColor.apply(doc, cor); doc.rect(cell.x + 2, by, Math.max(bw, 0.4), bh, 'F');
+                }
             }
-
-            const altAtual = altLinha;
-            doc.rect(margem, y, colDesc + colValor + colAV, altAtual, 'FD');
-
-            doc.setFontSize(isBold ? 8.5 : 8);
-            doc.setFont(undefined, isBold ? 'bold' : 'normal');
-
-            // Descrição — o limite de caracteres acompanha a largura da coluna
-            let descTxt = normalizarTexto(tds[0].innerText.trim());
-            const maxChars = Math.max(20, Math.floor(colDesc / 2.1));
-            if (descTxt.length > maxChars) descTxt = descTxt.substring(0, maxChars - 1) + '...';
-            doc.text(descTxt, margem + 2, y + 4.8);
-
-            // Valor
-            if (tds[1]) {
-                let valTxt = normalizarTexto(tds[1].innerText.trim());
-                const corVal = tds[1].style.color;
-                if (corVal && corVal.includes('220') || corVal && corVal.includes('dc3545')) doc.setTextColor(180, 0, 0);
-                else if (corVal && corVal.includes('40') || corVal && corVal.includes('28a745')) doc.setTextColor(0, 128, 0);
-                doc.text(valTxt, margem + colDesc + colValor - 2, y + 4.8, { align: 'right' });
-                doc.setTextColor(0, 0, 0);
-            }
-
-            // AV%
-            if (tds[2]) {
-                let avTxt = normalizarTexto(tds[2].innerText.trim());
-                doc.text(avTxt, margem + colDesc + colValor + colAV - 2, y + 4.8, { align: 'right' });
-            }
-
-            y += altAtual;
         });
+        let yFim = doc.lastAutoTable.finalY;
+        const pagTabelaFim = doc.internal.getNumberOfPages();
 
-        // Rodapé de página
-        const total = doc.internal.getNumberOfPages();
-        for (let p = 1; p <= total; p++) {
-            doc.setPage(p);
-            doc.setFontSize(7);
-            doc.setTextColor(120, 120, 120);
-            doc.setFont(undefined, 'normal');
-            doc.text('Página ' + p + ' de ' + total, pageW / 2, pageH - 5, { align: 'center' });
+        // Nota de rodapé da tabela
+        const nota = 'AV % e Participação calculados sobre a Receita Bruta.  * LAJIR: % sobre a Receita Líquida.  Valores entre parênteses são negativos.';
+        doc.setFont('helvetica', 'italic'); doc.setFontSize(6.6); doc.setTextColor.apply(doc, C.cinzaTxt);
+        const notaLinhas = doc.splitTextToSize(_pdfTxt(nota), larguraTabela);
+        if (yFim + 3 + notaLinhas.length * 3 > H - 14) { doc.addPage(); yFim = 16; }
+        doc.text(notaLinhas, M, yFim + 4);
+        yFim += 4 + notaLinhas.length * 3;
+
+        // ── Gráfico + quadro de margens ───────────────────────────────
+        const imgGrafico = (function () {
+            try { return (charts && charts.dre) ? charts.dre.toBase64Image('image/png', 1) : null; } catch (e) { return null; }
+        })();
+        const desenharMargens = (x, yy, w) => {
+            const itens = [
+                ['Margem bruta', D.lucroBruto / (rb || 1), rb > 0],
+                ['Margem EBITDA', D.ebitda / (rb || 1), rb > 0],
+                ['Margem LAJIR (s/ Rec. Líquida)', lajir / (rl || 1), rl > 0],
+                ['Margem líquida (Geração de Caixa)', D.resultLiq / (rb || 1), rb > 0]
+            ];
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, C.grafite);
+            doc.text('Indicadores de margem', x, yy); yy += 2.5;
+            itens.forEach(([rot, v, ok]) => {
+                doc.setFillColor.apply(doc, C.cinzaFundo); doc.roundedRect(x, yy, w, 9, 1, 1, 'F');
+                doc.setFont('helvetica', 'normal'); doc.setFontSize(7.5); doc.setTextColor.apply(doc, C.cinzaTxt);
+                doc.text(_pdfTxt(rot), x + 2.5, yy + 5.8);
+                doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor.apply(doc, ok ? (v >= 0 ? C.verde : C.vermelho) : C.cinzaTxt);
+                doc.text(ok ? (v * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%' : '-', x + w - 2.5, yy + 5.8, { align: 'right' });
+                yy += 10.5;
+            });
+            return yy;
+        };
+
+        if (paisagem) {
+            doc.setPage(1);
+            const xP = M + larguraTabela + 6, wP = W - M - xP;
+            let yP = yTabela;
+            if (imgGrafico) {
+                doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor.apply(doc, C.grafite);
+                doc.text('Receita bruta x Geração de caixa', xP, yP + 3);
+                const cv = document.getElementById('chartDRE');
+                const ratio = cv && cv.width ? cv.height / cv.width : 0.5;
+                const hImg = Math.min(wP * ratio, 62);
+                doc.setDrawColor.apply(doc, C.cinzaLinha); doc.setLineWidth(0.25);
+                doc.roundedRect(xP, yP + 5, wP, hImg + 4, 1.2, 1.2, 'S');
+                doc.addImage(imgGrafico, 'PNG', xP + 2, yP + 7, wP - 4, hImg);
+                yP += hImg + 15;
+            }
+            desenharMargens(xP, yP, wP);
+            doc.setPage(pagTabelaFim);
+        } else {
+            doc.setPage(doc.internal.getNumberOfPages());
+            let yy = yFim + 6;
+            const hImg = imgGrafico ? 70 : 0;
+            if (yy + hImg + 52 > H - 14) { doc.addPage(); yy = 16; }
+            if (imgGrafico) {
+                doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor.apply(doc, C.grafite);
+                doc.text('Receita bruta x Geração de caixa', M, yy + 3);
+                doc.setDrawColor.apply(doc, C.cinzaLinha); doc.setLineWidth(0.25);
+                doc.roundedRect(M, yy + 5, W - 2 * M, hImg, 1.2, 1.2, 'S');
+                const cv = document.getElementById('chartDRE');
+                const ratio = cv && cv.width ? cv.height / cv.width : 0.4;
+                const wImg = Math.min(W - 2 * M - 6, (hImg - 6) / ratio);
+                doc.addImage(imgGrafico, 'PNG', M + (W - 2 * M - wImg) / 2, yy + 8, wImg, Math.min(hImg - 6, wImg * ratio));
+                yy += hImg + 10;
+            }
+            // margens em duas colunas
+            const wCol = (W - 2 * M - 6) / 2;
+            const itensM = [
+                ['Margem bruta', D.lucroBruto, rb], ['Margem EBITDA', D.ebitda, rb],
+                ['Margem LAJIR (s/ Rec. Líquida)', lajir, rl], ['Margem líquida (Geração de Caixa)', D.resultLiq, rb]
+            ];
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(9); doc.setTextColor.apply(doc, C.grafite);
+            doc.text('Indicadores de margem', M, yy); yy += 2.5;
+            itensM.forEach(([rot, v, base], i) => {
+                const x = M + (i % 2) * (wCol + 6), yl = yy + Math.floor(i / 2) * 10.5;
+                doc.setFillColor.apply(doc, C.cinzaFundo); doc.roundedRect(x, yl, wCol, 9, 1, 1, 'F');
+                doc.setFont('helvetica', 'normal'); doc.setFontSize(7.8); doc.setTextColor.apply(doc, C.cinzaTxt);
+                doc.text(_pdfTxt(rot), x + 2.5, yl + 5.8);
+                doc.setFont('helvetica', 'bold'); doc.setFontSize(9.5);
+                doc.setTextColor.apply(doc, base > 0 ? (v >= 0 ? C.verde : C.vermelho) : C.cinzaTxt);
+                doc.text(base > 0 ? pctDe(v, base) : '-', x + wCol - 2.5, yl + 5.8, { align: 'right' });
+            });
         }
 
-        const tituloArq = titulo.replace(/[^a-zA-Z0-9_\-]/g, '_').replace(/_+/g, '_');
-        doc.save('DRE_' + tituloArq + '_' + hoje.replace(/\//g, '-') + '.pdf');
+        _pdfRodapeProf(doc, 'DRE — ' + periodo + '  ·  ' + empresa);
+        const nomeArq = ('DRE_' + periodo + '_' + (paisagem ? 'paisagem' : 'retrato'))
+            .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9_\-]/g, '_').replace(/_+/g, '_');
+        doc.save(nomeArq + '.pdf');
     }
 
     // ================================================================
@@ -15239,9 +15653,15 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                     <input type="date" id="editLancCompetencia">
                 </div>
             </div>
-            <div class="form-group">
-                <label>Data de Vencimento*</label>
-                <input type="date" id="editLancVencimento" required>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Data de Vencimento*</label>
+                    <input type="date" id="editLancVencimento" required>
+                </div>
+                <div class="form-group" id="editLancRealizadoWrap" style="display:none;">
+                    <label id="editLancRealizadoLabel">Data do Recebimento</label>
+                    <input type="date" id="editLancRealizado" title="Data em que o dinheiro efetivamente entrou/saiu — é a data usada no Fluxo de Caixa Diário (Realizado) e na DFC">
+                </div>
             </div>
             <div class="form-row">
                 <div class="form-group" id="editLancNotaWrap">
