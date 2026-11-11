@@ -2305,7 +2305,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                     </div>
                     <div class="form-group">
                         <label>Empresa</label>
-                        <select id="filtroEmpresaReceber" onchange="atualizarTabelaPendentesReceber()">
+                        <select id="filtroEmpresaReceber" multiple onchange="atualizarTabelaPendentesReceber()">
                             <option value="">Todas</option>
                         </select>
                     </div>
@@ -2452,7 +2452,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                     </div>
                     <div class="form-group">
                         <label>Empresa</label>
-                        <select id="filtroEmpresaPagar" onchange="atualizarTabelaPendentesPagar()">
+                        <select id="filtroEmpresaPagar" multiple onchange="atualizarTabelaPendentesPagar()">
                             <option value="">Todas</option>
                         </select>
                     </div>
@@ -2868,7 +2868,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                 <div class="filter-row">
                     <div class="form-group">
                         <label>Empresa</label>
-                        <select id="filtroEmpresaRelReceber" onchange="carregarRelatorioReceber()">
+                        <select id="filtroEmpresaRelReceber" multiple onchange="carregarRelatorioReceber()">
                             <option value="">Todas</option>
                         </select>
                     </div>
@@ -2949,7 +2949,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                 <div class="filter-row" style="flex-wrap:wrap;gap:8px;align-items:flex-end;">
                     <div class="form-group" style="margin-bottom:0;">
                         <label>Empresa</label>
-                        <select id="filtroEmpresaRelPagar" onchange="carregarRelatorioPagar()">
+                        <select id="filtroEmpresaRelPagar" multiple onchange="carregarRelatorioPagar()">
                             <option value="">Todas</option>
                         </select>
                     </div>
@@ -4678,12 +4678,14 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
     }
 
     // ── FILTRO DE EMPRESA COM SELEÇÃO MÚLTIPLA ───────────────────────────────
-    // Telas: Análise de Categorias, Contas Recebidas e Contas Pagas.
+    // Telas: Contas a Receber, Contas a Pagar, Contas Recebidas, Contas Pagas,
+    // Resumo de Recebimentos, Resumo de Pagamentos e Análise de Categorias.
     // O <select multiple> original continua existindo por trás (mesmo id e
     // mesmo onchange); a lista com caixas de marcação apenas o controla.
     // Nenhuma empresa marcada = "Todas". O que fica marcado vale para a tela
     // e para o PDF.
-    const _IDS_EMPRESA_MULTI = ['filtroEmpresaAnaliseCat', 'filtroEmpresaRecebida', 'filtroEmpresaPaga'];
+    const _IDS_EMPRESA_MULTI = ['filtroEmpresaAnaliseCat', 'filtroEmpresaRecebida', 'filtroEmpresaPaga',
+        'filtroEmpresaReceber', 'filtroEmpresaPagar', 'filtroEmpresaRelReceber', 'filtroEmpresaRelPagar'];
 
     function inicializarFiltrosEmpresaMulti() {
         _IDS_EMPRESA_MULTI.forEach(tornarSelectMultiplo);
@@ -6578,7 +6580,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         const tipoDataSel = filtroTipoData ? filtroTipoData.value : 'vencimento';
         const campoData = tipoDataSel === 'competencia' ? 'data_competencia' : (tipoDataSel === 'realizado' ? 'data_recebimento' : 'data_vencimento');
         if (filtroCliente && filtroCliente.value) filtrado = filtrado.filter(c => c.cliente_id == filtroCliente.value);
-        if (filtroEmpresa && filtroEmpresa.value) filtrado = filtrado.filter(c => c.empresa_id == filtroEmpresa.value);
+        if (filtroEmpresa) filtrado = _filtrarPorEmpresasSel(filtrado, filtroEmpresa);
         if (filtroAno && filtroAno.value) filtrado = filtrado.filter(c => c[campoData] && c[campoData].startsWith(filtroAno.value));
         if (filtroMes && filtroMes.value) filtrado = filtrado.filter(c => c[campoData] && c[campoData].includes('-' + filtroMes.value + '-'));
 
@@ -6779,7 +6781,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             const termoNF = filtroNF.value.trim().toLowerCase();
             filtrado = filtrado.filter(c => (c.nota_fiscal || '').toString().toLowerCase().includes(termoNF));
         }
-        if (filtroEmpresa && filtroEmpresa.value) filtrado = filtrado.filter(c => c.empresa_id == filtroEmpresa.value);
+        if (filtroEmpresa) filtrado = _filtrarPorEmpresasSel(filtrado, filtroEmpresa);
         if (filtroAno && filtroAno.value) filtrado = filtrado.filter(c => c[campoData] && c[campoData].startsWith(filtroAno.value));
         if (filtroMes && filtroMes.value) filtrado = filtrado.filter(c => c[campoData] && c[campoData].includes('-' + filtroMes.value + '-'));
 
@@ -8713,8 +8715,8 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             filtrado = filtrado.filter(c => c.data_recebimento && c.data_recebimento.endsWith('-' + filtroDia.value));
         }
 
-        if (filtroEmpresa && filtroEmpresa.value) {
-            filtrado = filtrado.filter(c => c.empresa_id == filtroEmpresa.value);
+        if (filtroEmpresa) {
+            filtrado = _filtrarPorEmpresasSel(filtrado, filtroEmpresa);
         }
 
         const total = filtrado.reduce((sum, c) => sum + parseFloat(c.valor), 0);
@@ -8841,8 +8843,8 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             filtrado = filtrado.filter(c => c.data_pagamento && c.data_pagamento.endsWith('-' + filtroDia.value));
         }
 
-        if (filtroEmpresa && filtroEmpresa.value) {
-            filtrado = filtrado.filter(c => c.empresa_id == filtroEmpresa.value);
+        if (filtroEmpresa) {
+            filtrado = _filtrarPorEmpresasSel(filtrado, filtroEmpresa);
         }
 
         const total = filtrado.reduce((sum, c) => sum + parseFloat(c.valor), 0);
