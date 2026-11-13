@@ -1228,13 +1228,28 @@
         .ms-display::after { content: '▾'; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: #777; }
         .ms-display:focus, .ms-wrapper.ms-open .ms-display { outline: none; border-color: var(--cor-primaria); box-shadow: 0 0 5px rgba(255, 122, 66, 0.3); }
         .ms-display.ms-ativo { border-color: var(--cor-primaria); background: #fff4ed; color: #c4521e; font-weight: 600; }
-        .ms-dropdown { z-index: 1000; }
+        .ms-dropdown { z-index: 1000; max-height: none; overflow: visible; }
+        .ms-lista { max-height: 220px; overflow-y: auto; }
         .ms-item { display: flex; align-items: center; gap: 8px; }
         .form-group .ms-item input[type="checkbox"], .ms-item input[type="checkbox"] {
             width: 16px !important; height: 16px; padding: 0; margin: 0; flex: 0 0 auto;
             pointer-events: none; accent-color: var(--cor-primaria);
         }
         .ms-dica { padding: 6px 12px; font-size: 11px; color: #999; border-top: 1px solid var(--cor-borda); cursor: default; }
+        /* Campo de busca e atalhos dentro da lista de marcação (listas longas) */
+        .ms-busca { padding: 6px; border-bottom: 1px solid var(--cor-borda); }
+        .ms-busca .ms-busca-input, .form-group .ms-busca-input {
+            width: 100%; box-sizing: border-box; padding: 7px 9px; font-size: 13px;
+            border: 1px solid var(--cor-borda); border-radius: 4px; background: #fff; color: inherit;
+        }
+        .ms-acoes { display: flex; gap: 6px; padding: 6px; border-bottom: 1px solid var(--cor-borda); }
+        .ms-acoes button, .form-group .ms-acoes button {
+            flex: 1; width: auto; font: inherit; font-size: 10.5px; font-weight: 600; padding: 4px 3px;
+            border: 1px solid var(--cor-borda); background: #f5f5f5; color: #555;
+            border-radius: 4px; cursor: pointer; white-space: nowrap; overflow: hidden;
+        }
+        .ms-acoes button:hover { background: #ececec; color: #222; }
+        .ms-sem-resultado { padding: 10px; font-size: 13px; color: #999; font-style: italic; text-align: center; }
 
         /* ================================================================
            TEMA CLARO / ESCURO
@@ -1321,6 +1336,15 @@
         html[data-tema="escuro"] .ms-display { background-color: #16191d; color: #e2e4e8; border-color: #3a4048; }
         html[data-tema="escuro"] .ms-display.ms-ativo { background: #2d241f; color: #ff9a6c; border-color: var(--cor-primaria); }
         html[data-tema="escuro"] .ms-dica { border-top-color: #353a42; color: #7d838c; }
+        html[data-tema="escuro"] .ms-busca, html[data-tema="escuro"] .ms-acoes { border-bottom-color: #353a42; }
+        html[data-tema="escuro"] .ms-busca .ms-busca-input, html[data-tema="escuro"] .form-group .ms-busca-input {
+            background: #16191d; color: #e2e4e8; border-color: #3a4048;
+        }
+        html[data-tema="escuro"] .ms-acoes button, html[data-tema="escuro"] .form-group .ms-acoes button {
+            background: #23272e; color: #c9cdd4; border-color: #3a4048;
+        }
+        html[data-tema="escuro"] .ms-acoes button:hover { background: #2a2f37; color: #fff; }
+        html[data-tema="escuro"] .ms-sem-resultado { color: #7d838c; }
         html[data-tema="escuro"] .colunas-dropdown-title { border-bottom-color: #353a42; }
         html[data-tema="escuro"] .colunas-dropdown label { color: #d9dce1; }
 
@@ -2416,25 +2440,25 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                 <div class="filter-row">
                     <div class="form-group">
                         <label>Despesas/Fornecedor</label>
-                        <select id="filtroFornecedorPagar" onchange="atualizarTabelaPendentesPagar()">
+                        <select id="filtroFornecedorPagar" multiple onchange="atualizarTabelaPendentesPagar()">
                             <option value="">Todos</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label>Grupo DRE</label>
-                        <select id="filtroGrupoDREPagar" onchange="atualizarFiltroCategoriaPagarPorGrupo()">
+                        <select id="filtroGrupoDREPagar" multiple onchange="atualizarFiltroCategoriaPagarPorGrupo()">
                             <option value="">Todos os grupos</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label>Categoria</label>
-                        <select id="filtroCategoriaPagar" onchange="atualizarFiltroSubcategoriaPagar()">
+                        <select id="filtroCategoriaPagar" multiple onchange="atualizarFiltroSubcategoriaPagar()">
                             <option value="">Todos</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label>Subcategoria</label>
-                        <select id="filtroSubcategoriaPagar" onchange="atualizarTabelaPendentesPagar()">
+                        <select id="filtroSubcategoriaPagar" multiple onchange="atualizarTabelaPendentesPagar()">
                             <option value="">Todas</option>
                         </select>
                     </div>
@@ -2458,7 +2482,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                     </div>
                     <div class="form-group">
                         <label>Situação</label>
-                        <select id="filtroStatusPagar" onchange="atualizarTabelaPendentesPagar()">
+                        <select id="filtroStatusPagar" multiple onchange="atualizarTabelaPendentesPagar()">
                             <option value="">Todos</option>
                             <option value="pendente">Pendentes (em aberto)</option>
                             <option value="vencido">Vencidos</option>
@@ -2675,14 +2699,40 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                     </div>
                     <div class="form-group">
                         <label>Despesas/Fornecedor</label>
-                        <select id="filtroFornecedorPaga" onchange="carregarContasPagas()">
+                        <select id="filtroFornecedorPaga" multiple onchange="carregarContasPagas()">
                             <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Grupo DRE</label>
+                        <select id="filtroGrupoDREPaga" multiple onchange="atualizarFiltroCategoriaPagaPorGrupo()">
+                            <option value="">Todos os grupos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Categoria</label>
+                        <select id="filtroCategoriaPaga" multiple onchange="atualizarFiltroSubcategoriaPaga()">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Subcategoria</label>
+                        <select id="filtroSubcategoriaPaga" multiple onchange="atualizarTabelaPagas()">
+                            <option value="">Todas</option>
                         </select>
                     </div>
                     <div class="form-group">
                         <label>Empresa(s)</label>
                         <select id="filtroEmpresaPaga" multiple onchange="carregarContasPagas()">
                             <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Situação</label>
+                        <select id="filtroStatusPaga" multiple onchange="atualizarTabelaPagas()">
+                            <option value="">Todas</option>
+                            <option value="noprazo">Pagas no prazo</option>
+                            <option value="atraso">Pagas em atraso</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -4544,7 +4594,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
     const carregarEmpresasDebounced = debounce(() => carregarEmpresas(), 350);
 
     // ── PERSISTÊNCIA DE FILTROS ──────────────────────────────────────────────
-    const _FILTER_IDS = ["filtroClienteReceber", "filtroEmpresaReceber", "filtroStatusReceber", "filtroTipoDataReceber", "filtroAnoReceber", "filtroMesReceber", "filtroFornecedorPagar", "filtroGrupoDREPagar", "filtroCategoriaPagar", "filtroSubcategoriaPagar", "filtroEmpresaPagar", "filtroStatusPagar", "filtroTipoDataPagar", "filtroAnoPagar", "filtroMesPagar", "filtroAnoRecebida", "filtroMesRecebida", "filtroClienteRecebida", "filtroEmpresaRecebida", "filtroAnoPaga", "filtroMesPaga", "filtroFornecedorPaga", "filtroEmpresaPaga", "filtroEmpresaRelReceber", "filtroAnoRelReceber", "filtroMesRelReceber", "filtroDialRelReceber", "filtroEmpresaRelPagar", "filtroAnoRelPagar", "filtroMesRelPagar", "filtroDialRelPagar", "filtroEmpresaDFC", "filtroAnoDFC", "filtroEmpresaDRE", "filtroAnoDRE", "filtroMesDRE", "modoDRE", "modoEmprestimoDRE", "orientPDFDRE", "orientPDFDFC", "orientPDFFCP", "orientPDFFCD", "orientPDFAnaliseCat", "filtroMesCalendario", "filtroAnoCalendario", "extratoFiltrobancoId", "extratoFiltroAno", "extratoFiltroMes", "filtroEmpresaFCP", "filtroAnoFCP", "filtroEmpresaAnaliseCat", "filtroTipoDataAnaliseCat", "filtroStatusAnaliseCat", "filtroAnoAnaliseCat", "filtroMesAnaliseCat", "dashFiltroAno", "dashFiltroMes", "fcdAno", "fcdMes", "filtroAnoCatMensal"];
+    const _FILTER_IDS = ["filtroClienteReceber", "filtroEmpresaReceber", "filtroStatusReceber", "filtroTipoDataReceber", "filtroAnoReceber", "filtroMesReceber", "filtroFornecedorPagar", "filtroGrupoDREPagar", "filtroCategoriaPagar", "filtroSubcategoriaPagar", "filtroEmpresaPagar", "filtroStatusPagar", "filtroTipoDataPagar", "filtroAnoPagar", "filtroMesPagar", "filtroAnoRecebida", "filtroMesRecebida", "filtroClienteRecebida", "filtroEmpresaRecebida", "filtroAnoPaga", "filtroMesPaga", "filtroFornecedorPaga", "filtroGrupoDREPaga", "filtroCategoriaPaga", "filtroSubcategoriaPaga", "filtroEmpresaPaga", "filtroStatusPaga", "filtroEmpresaRelReceber", "filtroAnoRelReceber", "filtroMesRelReceber", "filtroDialRelReceber", "filtroEmpresaRelPagar", "filtroAnoRelPagar", "filtroMesRelPagar", "filtroDialRelPagar", "filtroEmpresaDFC", "filtroAnoDFC", "filtroEmpresaDRE", "filtroAnoDRE", "filtroMesDRE", "modoDRE", "modoEmprestimoDRE", "orientPDFDRE", "orientPDFDFC", "orientPDFFCP", "orientPDFFCD", "orientPDFAnaliseCat", "filtroMesCalendario", "filtroAnoCalendario", "extratoFiltrobancoId", "extratoFiltroAno", "extratoFiltroMes", "filtroEmpresaFCP", "filtroAnoFCP", "filtroEmpresaAnaliseCat", "filtroTipoDataAnaliseCat", "filtroStatusAnaliseCat", "filtroAnoAnaliseCat", "filtroMesAnaliseCat", "dashFiltroAno", "dashFiltroMes", "fcdAno", "fcdMes", "filtroAnoCatMensal"];
 
     function _filtroKey(id) {
         const user = usuarioAtual ? usuarioAtual.email : 'guest';
@@ -4657,19 +4707,19 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
     // onchange) para não quebrar nenhum código já existente.
     function inicializarSelectsPesquisaveis() {
         const idsParaTornarPesquisavel = [
-            // Fornecedor
-            'filtroFornecedorPagar', 'filtroFornecedorPaga', 'fornecedorPagar',
+            // Fornecedor (os filtros de Contas a Pagar/Pagas são multisseleção
+            // e trazem o campo de busca dentro da própria lista de marcação)
+            'fornecedorPagar',
             'lancRapidoFornecedor', 'editLancFornecedor',
             // Cliente
             'filtroClienteReceber', 'filtroClienteRecebida', 'clienteReceber',
             'lancRapidoCliente', 'editLancCliente',
             // Categoria
-            'filtroCategoriaPagar', 'categoriaPagar', 'lancRapidoCategoria',
+            'categoriaPagar', 'lancRapidoCategoria',
             'editLancCategoria', 'categoriaProduto', 'filtroCatMensal',
             'lancDRECategoria',
             // Subcategoria
             'subcategoriaPagar', 'lancRapidoSubcategoria', 'subcategoriaCategoriaPai',
-            'filtroSubcategoriaPagar',
             // Banco
             'extratoFiltrobancoId', 'conciliacaoBancoId', 'filtroBancoRecebida',
             'filtroBancoPaga', 'bancoRecebimentoConfirm', 'bancoPagamentoConfirm'
@@ -4687,8 +4737,27 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
     const _IDS_EMPRESA_MULTI = ['filtroEmpresaAnaliseCat', 'filtroEmpresaRecebida', 'filtroEmpresaPaga',
         'filtroEmpresaReceber', 'filtroEmpresaPagar', 'filtroEmpresaRelReceber', 'filtroEmpresaRelPagar'];
 
+    // Demais filtros com seleção múltipla (Contas a Pagar e Contas Pagas).
+    // "rotulo" = palavra usada no resumo ("3 categorias: ...") e na dica;
+    // "busca"  = exibe um campo de pesquisa dentro da lista (listas longas).
+    const _CONFIG_MULTI = {
+        // Contas a Pagar
+        filtroFornecedorPagar:   { rotulo: 'fornecedores',  busca: true },
+        filtroGrupoDREPagar:     { rotulo: 'grupos' },
+        filtroCategoriaPagar:    { rotulo: 'categorias',    busca: true },
+        filtroSubcategoriaPagar: { rotulo: 'subcategorias', busca: true },
+        filtroStatusPagar:       { rotulo: 'situações' },
+        // Contas Pagas
+        filtroFornecedorPaga:    { rotulo: 'fornecedores',  busca: true },
+        filtroGrupoDREPaga:      { rotulo: 'grupos' },
+        filtroCategoriaPaga:     { rotulo: 'categorias',    busca: true },
+        filtroSubcategoriaPaga:  { rotulo: 'subcategorias', busca: true },
+        filtroStatusPaga:        { rotulo: 'situações' }
+    };
+
     function inicializarFiltrosEmpresaMulti() {
-        _IDS_EMPRESA_MULTI.forEach(tornarSelectMultiplo);
+        _IDS_EMPRESA_MULTI.forEach(id => tornarSelectMultiplo(id, { rotulo: 'empresas' }));
+        Object.keys(_CONFIG_MULTI).forEach(id => tornarSelectMultiplo(id, _CONFIG_MULTI[id]));
     }
 
     function _elSelect(selOrId) {
@@ -4711,9 +4780,22 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
 
     // Aplica o filtro de empresa(s) a uma lista de contas
     function _filtrarPorEmpresasSel(lista, selOrId) {
+        return _filtrarPorCampoMulti(lista, selOrId, 'empresa_id');
+    }
+
+    // Aplica qualquer filtro de seleção múltipla a uma lista (nenhum marcado = todos)
+    function _filtrarPorCampoMulti(lista, selOrId, campo) {
         const ids = _valoresSelectMulti(selOrId);
         if (!ids.length) return lista;
-        return lista.filter(c => ids.includes(String(c.empresa_id)));
+        return lista.filter(c => ids.includes(String(c[campo])));
+    }
+
+    // Trecho "col=in.(a,b,c)" para o PostgREST (vazio quando nada está marcado)
+    function _filtroSupabaseMulti(selOrId, coluna) {
+        const ids = _valoresSelectMulti(selOrId);
+        if (!ids.length) return '';
+        if (ids.length === 1) return '&' + coluna + '=eq.' + ids[0];
+        return '&' + coluna + '=in.(' + ids.join(',') + ')';
     }
 
     // Marca exatamente os valores informados (nenhum = "Todas")
@@ -4770,9 +4852,12 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         _definirValoresSelectMulti(select, marcados);
     }
 
-    function tornarSelectMultiplo(selectId) {
+    function tornarSelectMultiplo(selectId, cfg) {
         const select = document.getElementById(selectId);
         if (!select || select.dataset.msEnhanced) return;
+        cfg = cfg || {};
+        const rotuloPlural = cfg.rotulo || 'empresas';
+        const comBusca = !!cfg.busca;
         select.dataset.msEnhanced = '1';
         select.multiple = true;
 
@@ -4792,11 +4877,72 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         dropdown.className = 'ss-dropdown ms-dropdown';
         wrapper.appendChild(dropdown);
 
+        // Campo de busca (listas longas) — fica fora da área redesenhada para
+        // não perder o foco a cada tecla digitada
+        let inputBusca = null;
+        if (comBusca) {
+            const boxBusca = document.createElement('div');
+            boxBusca.className = 'ms-busca';
+            inputBusca = document.createElement('input');
+            inputBusca.type = 'text';
+            inputBusca.className = 'ms-busca-input';
+            inputBusca.autocomplete = 'off';
+            inputBusca.placeholder = 'Buscar...';
+            inputBusca.addEventListener('input', () => renderizarLista());
+            inputBusca.addEventListener('keydown', e => {
+                if (e.key === 'Escape') { e.preventDefault(); fechar(); display.focus(); }
+            });
+            boxBusca.appendChild(inputBusca);
+            dropdown.appendChild(boxBusca);
+        }
+
+        // Atalhos: marcar tudo que está visível na lista / limpar a seleção
+        const acoes = document.createElement('div');
+        acoes.className = 'ms-acoes';
+        const btnTodos = document.createElement('button');
+        btnTodos.type = 'button';
+        btnTodos.textContent = 'Marcar tudo';
+        const btnLimpar = document.createElement('button');
+        btnLimpar.type = 'button';
+        btnLimpar.textContent = 'Limpar';
+        [btnTodos, btnLimpar].forEach(b => b.addEventListener('mousedown', e => e.preventDefault()));
+        btnTodos.addEventListener('click', e => {
+            e.preventDefault(); e.stopPropagation();
+            const atuais = _valoresSelectMulti(select);
+            _opcoesVisiveis().forEach(o => { const v = String(o.value); if (!atuais.includes(v)) atuais.push(v); });
+            aplicar(atuais);
+        });
+        btnLimpar.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); aplicar([]); });
+        acoes.appendChild(btnTodos);
+        acoes.appendChild(btnLimpar);
+        dropdown.appendChild(acoes);
+
+        const lista = document.createElement('div');
+        lista.className = 'ms-lista';
+        dropdown.appendChild(lista);
+
+        const dica = document.createElement('div');
+        dica.className = 'ms-dica';
+        dica.textContent = 'Marque um ou mais · nenhum marcado = todos';
+        dica.addEventListener('mousedown', e => e.preventDefault());
+        dica.addEventListener('click', e => e.stopPropagation());
+        dropdown.appendChild(dica);
+
         let aberto = false;
 
         function rotuloVazio() {
             const o = Array.from(select.options).find(x => x.value === '');
             return o ? o.textContent.trim() : 'Todas';
+        }
+
+        function termoBusca() {
+            return inputBusca ? inputBusca.value.trim().toLowerCase() : '';
+        }
+
+        function _opcoesVisiveis() {
+            const termo = termoBusca();
+            return Array.from(select.options).filter(o =>
+                o.value !== '' && (!termo || o.textContent.toLowerCase().includes(termo)));
         }
 
         function criarItem(texto, marcado, extraClasse, aoClicar) {
@@ -4815,33 +4961,38 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             return item;
         }
 
-        function renderizar() {
-            dropdown.innerHTML = '';
+        function renderizarLista() {
+            lista.innerHTML = '';
             const marcados = _valoresSelectMulti(select);
-            dropdown.appendChild(criarItem(rotuloVazio(), marcados.length === 0, 'ss-item-todos', () => alternar('')));
-            Array.from(select.options).forEach(opt => {
-                if (opt.value === '') return;
-                dropdown.appendChild(criarItem(opt.textContent, marcados.includes(String(opt.value)), '', () => alternar(String(opt.value))));
+            const termo = termoBusca();
+            if (!termo) {
+                lista.appendChild(criarItem(rotuloVazio(), marcados.length === 0, 'ss-item-todos', () => alternar('')));
+            }
+            const visiveis = _opcoesVisiveis();
+            visiveis.forEach(opt => {
+                lista.appendChild(criarItem(opt.textContent, marcados.includes(String(opt.value)), '', () => alternar(String(opt.value))));
             });
-            const dica = document.createElement('div');
-            dica.className = 'ms-dica';
-            dica.textContent = 'Marque uma ou mais empresas · nenhuma = todas';
-            dica.addEventListener('mousedown', e => e.preventDefault());
-            dica.addEventListener('click', e => e.stopPropagation());
-            dropdown.appendChild(dica);
+            if (!visiveis.length) {
+                const vazio = document.createElement('div');
+                vazio.className = 'ms-sem-resultado';
+                vazio.textContent = termo ? 'Nenhum resultado para "' + termo + '"' : 'Nenhuma opção disponível';
+                vazio.addEventListener('mousedown', e => e.preventDefault());
+                lista.appendChild(vazio);
+            }
+        }
+
+        function aplicar(valores) {
+            _definirValoresSelectMulti(select, valores);
+            delete select.dataset.msPendente;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
         }
 
         function alternar(valor) {
-            if (valor === '') {
-                _definirValoresSelectMulti(select, []);
-            } else {
-                const atuais = _valoresSelectMulti(select);
-                const i = atuais.indexOf(valor);
-                if (i >= 0) atuais.splice(i, 1); else atuais.push(valor);
-                _definirValoresSelectMulti(select, atuais);
-            }
-            delete select.dataset.msPendente;
-            select.dispatchEvent(new Event('change', { bubbles: true }));
+            if (valor === '') { aplicar([]); return; }
+            const atuais = _valoresSelectMulti(select);
+            const i = atuais.indexOf(valor);
+            if (i >= 0) atuais.splice(i, 1); else atuais.push(valor);
+            aplicar(atuais);
         }
 
         function sincronizar() {
@@ -4849,12 +5000,19 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             display.classList.toggle('ms-ativo', nomes.length > 0);
             if (!nomes.length) display.textContent = rotuloVazio();
             else if (nomes.length === 1) display.textContent = nomes[0];
-            else display.textContent = nomes.length + ' empresas: ' + nomes.join(', ');
+            else display.textContent = nomes.length + ' ' + rotuloPlural + ': ' + nomes.join(', ');
             display.title = nomes.length ? nomes.join(', ') : rotuloVazio();
-            if (aberto) renderizar();
+            if (aberto) renderizarLista();
         }
 
-        function abrir() { aberto = true; renderizar(); dropdown.classList.add('ss-aberto'); wrapper.classList.add('ms-open'); }
+        function abrir() {
+            aberto = true;
+            if (inputBusca) inputBusca.value = '';
+            renderizarLista();
+            dropdown.classList.add('ss-aberto');
+            wrapper.classList.add('ms-open');
+            if (inputBusca) setTimeout(() => inputBusca.focus(), 0);
+        }
         function fechar() { aberto = false; dropdown.classList.remove('ss-aberto'); wrapper.classList.remove('ms-open'); }
 
         display.addEventListener('click', () => { aberto ? fechar() : abrir(); });
@@ -4881,7 +5039,8 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
 
     function tornarSelectPesquisavel(selectId) {
         const select = document.getElementById(selectId);
-        if (!select || select.dataset.ssEnhanced) return;
+        // Selects que viraram seleção múltipla já têm busca própria no dropdown
+        if (!select || select.dataset.ssEnhanced || select.dataset.msEnhanced || select.multiple) return;
         select.dataset.ssEnhanced = '1';
 
         const wrapper = document.createElement('div');
@@ -5642,16 +5801,15 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             sel.value = atual;
         });
 
-        // Filtros por grupo (Contas a Pagar e Análise de Categorias)
-        [['filtroGrupoDREPagar', 'Todos os grupos'], ['filtroGrupoDREAnaliseCat', 'Todos os grupos']].forEach(([id, vazio]) => {
+        // Filtros por grupo (Contas a Pagar, Contas Pagas e Análise de Categorias).
+        // Os de Contas a Pagar/Pagas são multisseleção — _repovoarSelect preserva
+        // tudo o que estiver marcado ao reconstruir a lista.
+        [['filtroGrupoDREPagar', 'Todos os grupos'], ['filtroGrupoDREPaga', 'Todos os grupos'],
+         ['filtroGrupoDREAnaliseCat', 'Todos os grupos']].forEach(([id, vazio]) => {
             const sel = document.getElementById(id);
             if (!sel) return;
-            const atual = sel.value;
-            sel.innerHTML = '<option value="">' + vazio + '</option>';
-            grupos.forEach(g => {
-                sel.innerHTML += '<option value="' + g.id + '">' + g.label + '</option>';
-            });
-            sel.value = atual;
+            if (!sel.querySelector('option[value=""]')) sel.innerHTML = '<option value="">' + vazio + '</option>';
+            _repovoarSelect(sel, grupos, g => g.id, g => g.label);
         });
     }
 
@@ -5858,15 +6016,20 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
 
     function atualizarSelectCategorias() {
         // IDs de todos os selects que recebem lista de categorias
-        const ids = ['categoriaProduto', 'categoriaPagar', 'filtroCategoriaPagar', 'editLancCategoria'];
+        const ids = ['categoriaProduto', 'categoriaPagar', 'filtroCategoriaPagar', 'filtroCategoriaPaga', 'editLancCategoria'];
         const itens = dadosCache.categorias.filter(c => c.ativo !== false);
-        // O filtro de categoria da tela "Contas a Pagar" respeita o Grupo DRE selecionado
-        const grupoPagar = (document.getElementById('filtroGrupoDREPagar') || {}).value || '';
+        // Os filtros de categoria das telas "Contas a Pagar" e "Contas Pagas"
+        // respeitam os Grupos DRE marcados (nenhum marcado = todos)
+        const gruposPorFiltro = {
+            filtroCategoriaPagar: _valoresSelectMulti('filtroGrupoDREPagar'),
+            filtroCategoriaPaga:  _valoresSelectMulti('filtroGrupoDREPaga')
+        };
         ids.forEach(id => {
             const select = document.getElementById(id);
             if (!select) return;
-            const listaId = (id === 'filtroCategoriaPagar' && grupoPagar)
-                ? itens.filter(c => c.grupo_dre === grupoPagar)
+            const grupos = gruposPorFiltro[id];
+            const listaId = (grupos && grupos.length)
+                ? itens.filter(c => grupos.includes(String(c.grupo_dre)))
                 : itens;
             _repovoarSelect(select, listaId, c => c.id, c => c.nome);
         });
@@ -5950,21 +6113,10 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             dadosCache.subcategorias = dados;
             atualizarTabelaSubcategorias();
             atualizarSelectSubcategoriaCategoriaPai();
-            const selFiltro = document.getElementById('filtroSubcategoriaPagar');
-            if (selFiltro) {
-                const categoriaId = document.getElementById('filtroCategoriaPagar').value;
-                let lista = dados.filter(s => s.ativo !== false);
-                if (categoriaId) lista = lista.filter(s => s.categoria_id == categoriaId);
-                selFiltro.innerHTML = '<option value="">Todas</option>';
-                lista.forEach(sub => {
-                    let label = sub.nome;
-                    if (!categoriaId) {
-                        const cat = dadosCache.categorias.find(c => c.id === sub.categoria_id);
-                        if (cat) label += ' (' + cat.nome + ')';
-                    }
-                    selFiltro.innerHTML += `<option value="${sub.id}">${label}</option>`;
-                });
-            }
+            // Filtros de subcategoria (Contas a Pagar e Contas Pagas): a lista
+            // segue as categorias marcadas e preserva o que já estava marcado
+            _recarregarFiltroSubcategoriaPorCategoria('filtroCategoriaPagar', 'filtroSubcategoriaPagar');
+            _recarregarFiltroSubcategoriaPorCategoria('filtroCategoriaPaga', 'filtroSubcategoriaPaga');
         }
     }
 
@@ -6768,15 +6920,16 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         const filtroStatus = document.getElementById('filtroStatusPagar');
         const tipoDataSel = filtroTipoData ? filtroTipoData.value : 'vencimento';
         const campoData = tipoDataSel === 'competencia' ? 'data_competencia' : (tipoDataSel === 'realizado' ? 'data_pagamento' : 'data_vencimento');
-        if (filtroFornecedor && filtroFornecedor.value) filtrado = filtrado.filter(c => c.fornecedor_id == filtroFornecedor.value);
-        if (filtroGrupoDRE && filtroGrupoDRE.value) {
-            filtrado = filtrado.filter(c => {
-                const cat = dadosCache.categorias.find(x => x.id === c.categoria_id);
-                return cat && cat.grupo_dre === filtroGrupoDRE.value;
-            });
+        // Fornecedor, Grupo DRE, Categoria e Subcategoria aceitam vários marcados
+        // ao mesmo tempo (nenhum marcado = todos), igual ao filtro de Empresa
+        filtrado = _filtrarPorCampoMulti(filtrado, filtroFornecedor, 'fornecedor_id');
+        const gruposSelPag = _valoresSelectMulti(filtroGrupoDRE);
+        if (gruposSelPag.length) {
+            const _mapCatGrupo = new Map((dadosCache.categorias || []).map(x => [x.id, x.grupo_dre]));
+            filtrado = filtrado.filter(c => gruposSelPag.includes(String(_mapCatGrupo.get(c.categoria_id))));
         }
-        if (filtroCategoria && filtroCategoria.value) filtrado = filtrado.filter(c => c.categoria_id == filtroCategoria.value);
-        if (filtroSubcategoria && filtroSubcategoria.value) filtrado = filtrado.filter(c => c.subcategoria_id == filtroSubcategoria.value);
+        filtrado = _filtrarPorCampoMulti(filtrado, filtroCategoria, 'categoria_id');
+        filtrado = _filtrarPorCampoMulti(filtrado, filtroSubcategoria, 'subcategoria_id');
         if (filtroNF && filtroNF.value.trim()) {
             const termoNF = filtroNF.value.trim().toLowerCase();
             filtrado = filtrado.filter(c => (c.nota_fiscal || '').toString().toLowerCase().includes(termoNF));
@@ -6788,11 +6941,18 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         // Filtro de situação: pago / vencido / a vencer / pendente (todos em aberto)
         const hoje = new Date(); hoje.setHours(0,0,0,0);
         const estaVencido = c => c.status !== 'pago' && c.data_vencimento && new Date(c.data_vencimento + 'T12:00:00') < hoje;
-        const statusSel = filtroStatus ? filtroStatus.value : '';
-        if (statusSel === 'pago')          filtrado = filtrado.filter(c => c.status === 'pago');
-        else if (statusSel === 'pendente') filtrado = filtrado.filter(c => c.status !== 'pago');
-        else if (statusSel === 'vencido')  filtrado = filtrado.filter(estaVencido);
-        else if (statusSel === 'avencer')  filtrado = filtrado.filter(c => c.status !== 'pago' && !estaVencido(c));
+        // Várias situações podem ser marcadas ao mesmo tempo: a conta entra se
+        // atender a QUALQUER uma delas (nenhuma marcada = todas).
+        const statusSel = _valoresSelectMulti(filtroStatus);
+        if (statusSel.length) {
+            const testes = {
+                pago:     c => c.status === 'pago',
+                pendente: c => c.status !== 'pago',
+                vencido:  c => estaVencido(c),
+                avencer:  c => c.status !== 'pago' && !estaVencido(c)
+            };
+            filtrado = filtrado.filter(c => statusSel.some(s => testes[s] && testes[s](c)));
+        }
 
         // Ordenação: por cabeçalho clicado, ou por padrão (lançamentos mais recentes primeiro)
         if (_estadoOrdenacaoTabelas.tabelaPendentesPagar && _estadoOrdenacaoTabelas.tabelaPendentesPagar.campo) {
@@ -7164,22 +7324,14 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
     // CONTAS PAGAS
     async function carregarContasPagas() {
         let filtro = `status=eq.pago`;
-        const filtroFornecedor = document.getElementById('filtroFornecedorPaga');
         const filtroBanco = document.getElementById('filtroBancoPaga');
-        const filtroEmpresa = document.getElementById('filtroEmpresaPaga');
 
-        if (filtroFornecedor && filtroFornecedor.value) {
-            filtro += `&fornecedor_id=eq.${filtroFornecedor.value}`;
-        }
         if (filtroBanco && filtroBanco.value) {
             filtro += `&banco_id=eq.${filtroBanco.value}`;
         }
-        const empresasSelPag = _valoresSelectMulti(filtroEmpresa);
-        if (empresasSelPag.length === 1) {
-            filtro += `&empresa_id=eq.${empresasSelPag[0]}`;
-        } else if (empresasSelPag.length > 1) {
-            filtro += `&empresa_id=in.(${empresasSelPag.join(',')})`;
-        }
+        // Fornecedor(es) e Empresa(s) aceitam vários marcados ao mesmo tempo
+        filtro += _filtroSupabaseMulti('filtroFornecedorPaga', 'fornecedor_id');
+        filtro += _filtroSupabaseMulti('filtroEmpresaPaga', 'empresa_id');
 
         const dados = await fetchSupabase('contas_a_pagar', 'GET', null, filtro);
         if (dados) {
@@ -7200,6 +7352,23 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         if (filtroAno && filtroAno.value) filtrado = filtrado.filter(c => c.data_pagamento && c.data_pagamento.startsWith(filtroAno.value));
         if (filtroMes && filtroMes.value) filtrado = filtrado.filter(c => c.data_pagamento && c.data_pagamento.includes('-' + filtroMes.value + '-'));
         if (filtroDia && filtroDia.value) filtrado = filtrado.filter(c => c.data_pagamento && c.data_pagamento.endsWith('-' + filtroDia.value));
+
+        // Grupo DRE, Categoria, Subcategoria e Situação (vários marcados ao mesmo
+        // tempo; nenhum marcado = todos). Fornecedor e Empresa já foram aplicados
+        // na consulta de carregarContasPagas().
+        const gruposSelPaga = _valoresSelectMulti('filtroGrupoDREPaga');
+        if (gruposSelPaga.length) {
+            const _mapCatGrupoPaga = new Map((dadosCache.categorias || []).map(x => [x.id, x.grupo_dre]));
+            filtrado = filtrado.filter(c => gruposSelPaga.includes(String(_mapCatGrupoPaga.get(c.categoria_id))));
+        }
+        filtrado = _filtrarPorCampoMulti(filtrado, 'filtroCategoriaPaga', 'categoria_id');
+        filtrado = _filtrarPorCampoMulti(filtrado, 'filtroSubcategoriaPaga', 'subcategoria_id');
+        const situacaoSelPaga = _valoresSelectMulti('filtroStatusPaga');
+        if (situacaoSelPaga.length) {
+            const emAtraso = c => !!(c.data_pagamento && c.data_vencimento && c.data_pagamento > c.data_vencimento);
+            const testesPaga = { atraso: emAtraso, noprazo: c => !emAtraso(c) };
+            filtrado = filtrado.filter(c => situacaoSelPaga.some(s => testesPaga[s] && testesPaga[s](c)));
+        }
 
         // Ordenação: clique no cabeçalho tem prioridade sobre o dropdown "Ordenar por"
         if (_estadoOrdenacaoTabelas.tabelaPagas && _estadoOrdenacaoTabelas.tabelaPagas.campo) {
@@ -8518,47 +8687,54 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         _preencherSelectsGrupoDRE();
     }
 
-    // Ao trocar o Grupo DRE, a lista de Categorias passa a mostrar apenas as
-    // categorias daquele grupo (e a seleção atual é limpa se não pertencer a ele).
-    function atualizarFiltroCategoriaPagarPorGrupo() {
-        const selGrupo = document.getElementById('filtroGrupoDREPagar');
-        const selCategoria = document.getElementById('filtroCategoriaPagar');
-        if (!selCategoria) { atualizarTabelaPendentesPagar(); return; }
-        const grupoSel = selGrupo ? selGrupo.value : '';
-        const valorAtual = selCategoria.value;
-
+    // Ao trocar os Grupos DRE marcados, a lista de Categorias passa a mostrar
+    // apenas as categorias daqueles grupos (o que estava marcado e não pertence
+    // mais à lista é desmarcado automaticamente).
+    // Cascata genérica Grupo DRE → Categoria, usada pelas duas telas.
+    function _recarregarFiltroCategoriaPorGrupo(idGrupo, idCategoria) {
+        const selCategoria = document.getElementById(idCategoria);
+        if (!selCategoria) return;
+        const gruposSel = _valoresSelectMulti(idGrupo);
         let lista = (dadosCache.categorias || []).filter(c => c.ativo !== false);
-        if (grupoSel) lista = lista.filter(c => c.grupo_dre === grupoSel);
+        if (gruposSel.length) lista = lista.filter(c => gruposSel.includes(String(c.grupo_dre)));
+        _repovoarSelect(selCategoria, lista, c => c.id, c => c.nome);
+    }
 
-        selCategoria.innerHTML = '<option value="">Todos</option>';
-        lista.forEach(cat => {
-            selCategoria.innerHTML += `<option value="${cat.id}">${cat.nome}</option>`;
+    // Cascata genérica Categoria → Subcategoria, usada pelas duas telas.
+    // Sem categoria marcada, lista todas as subcategorias (com a categoria entre parênteses).
+    function _recarregarFiltroSubcategoriaPorCategoria(idCategoria, idSubcategoria) {
+        const select = document.getElementById(idSubcategoria);
+        if (!select) return;
+        const categoriasSel = _valoresSelectMulti(idCategoria);
+        let lista = (dadosCache.subcategorias || []).filter(s => s.ativo !== false);
+        if (categoriasSel.length) lista = lista.filter(s => categoriasSel.includes(String(s.categoria_id)));
+        const umaSo = categoriasSel.length === 1;
+        _repovoarSelect(select, lista, s => s.id, s => {
+            if (umaSo) return s.nome;
+            const cat = (dadosCache.categorias || []).find(c => c.id === s.categoria_id);
+            return cat ? s.nome + ' (' + cat.nome + ')' : s.nome;
         });
-        selCategoria.value = lista.some(c => String(c.id) === valorAtual) ? valorAtual : '';
+    }
 
+    function atualizarFiltroCategoriaPagarPorGrupo() {
+        _recarregarFiltroCategoriaPorGrupo('filtroGrupoDREPagar', 'filtroCategoriaPagar');
         atualizarFiltroSubcategoriaPagar();
     }
 
     function atualizarFiltroSubcategoriaPagar() {
-        const select = document.getElementById('filtroSubcategoriaPagar');
-        if (!select) { atualizarTabelaPendentesPagar(); return; }
-        const categoriaId = document.getElementById('filtroCategoriaPagar').value;
-        const valorAtual = select.value;
-        let lista = (dadosCache.subcategorias || []).filter(s => s.ativo !== false);
-        if (categoriaId) lista = lista.filter(s => s.categoria_id == categoriaId);
-
-        select.innerHTML = '<option value="">Todas</option>';
-        lista.forEach(sub => {
-            let label = sub.nome;
-            if (!categoriaId) {
-                const cat = dadosCache.categorias.find(c => c.id === sub.categoria_id);
-                if (cat) label += ' (' + cat.nome + ')';
-            }
-            select.innerHTML += `<option value="${sub.id}">${label}</option>`;
-        });
-        select.value = lista.some(s => String(s.id) === valorAtual) ? valorAtual : '';
-
+        _recarregarFiltroSubcategoriaPorCategoria('filtroCategoriaPagar', 'filtroSubcategoriaPagar');
         atualizarTabelaPendentesPagar();
+    }
+
+    // Mesmas cascatas na tela "Contas Pagas"
+    function atualizarFiltroCategoriaPagaPorGrupo() {
+        _recarregarFiltroCategoriaPorGrupo('filtroGrupoDREPaga', 'filtroCategoriaPaga');
+        atualizarFiltroSubcategoriaPaga();
+    }
+
+    function atualizarFiltroSubcategoriaPaga() {
+        _recarregarFiltroSubcategoriaPorCategoria('filtroCategoriaPaga', 'filtroSubcategoriaPaga');
+        atualizarTabelaPagas();
     }
 
     function preencherSubcategoriasPagar() {
@@ -14041,7 +14217,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                 larguras: [26, 20, 30, 26, 12, 12, 20, 18, 18, 18, 22],
                 alinhamentos: ['left', 'left', 'left', 'left', 'center', 'center', 'right', 'center', 'center', 'left', 'left'],
                 tableId: 'tabelaPagas',
-                filtroIds: ['filtroDescPaga', 'filtroValorPaga', 'filtroFornecedorPaga', 'filtroEmpresaPaga', 'filtroAnoPaga', 'filtroMesPaga', 'filtroBancoPaga']
+                filtroIds: ['filtroDescPaga', 'filtroValorPaga', 'filtroFornecedorPaga', 'filtroGrupoDREPaga', 'filtroCategoriaPaga', 'filtroSubcategoriaPaga', 'filtroEmpresaPaga', 'filtroStatusPaga', 'filtroAnoPaga', 'filtroMesPaga', 'filtroBancoPaga']
             }
         };
 
