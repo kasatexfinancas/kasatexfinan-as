@@ -16674,7 +16674,12 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                 columnStyles: colStyles,
                 didParseCell: function (data) {
                     const st = data.cell.styles, c = data.column.index;
-                    if (data.section === 'head') { st.halign = colStyles[c].halign; return; }
+                    // Cabeçalho e linha de Total alinhados igual às colunas de cada mês
+                    if (data.section === 'head' || data.section === 'foot') {
+                        st.halign = colStyles[c].halign;
+                        if (data.section === 'foot' && c === 1) st.overflow = 'linebreak';
+                        return;
+                    }
                     if (data.section === 'body') {
                         st.fillColor = data.row.index % 2 ? [253, 242, 234] : [255, 255, 255];
                         if (c === 1 || c === T.iTotal) st.fontStyle = 'bold';
