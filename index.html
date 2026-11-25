@@ -529,6 +529,48 @@
         .ac-fonte { display: flex; align-items: center; gap: 6px; }
         .ac-fonte span { min-width: 44px; text-align: center; font-size: 13px; font-weight: 600; color: #555; }
         /* Relatório compacto: largura ajustada ao conteúdo, cabeçalho fixo, números alinhados */
+        .dre-acoes .btn { white-space: nowrap; }
+        /* Backup */
+        .bk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 16px; }
+        .bk-card { margin: 0; }
+        .bk-pasta { padding: 12px 14px; border: 1px dashed #ddd; border-radius: 8px; font-size: 14px; color: #888; margin-bottom: 10px; word-break: break-all; }
+        .bk-pasta.ok { border-style: solid; border-color: #b7e1c1; background: #f1faf3; color: #1e7e34; }
+        .bk-pasta.pendente { border-style: solid; border-color: #ffe08a; background: #fffaeb; color: #856404; }
+        .bk-pasta b { color: #2b2b2b; }
+        .bk-acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+        .bk-dica { font-size: 12px; color: #888; line-height: 1.5; }
+        .bk-rotulo { font-size: 13px; font-weight: 600; color: #444; margin: 12px 0 6px; }
+        .bk-switch { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+        .bk-switch input { width: 18px; height: 18px; }
+        .bk-horarios { display: flex; flex-wrap: wrap; gap: 6px; min-height: 30px; }
+        .bk-hora { display: inline-flex; align-items: center; gap: 6px; background: #fff1ea; border: 1px solid #f6d3bd; color: #c4521e; border-radius: 16px; padding: 4px 6px 4px 12px; font-weight: 600; font-size: 14px; }
+        .bk-hora button { border: none; background: transparent; color: #c4521e; cursor: pointer; font-size: 14px; padding: 0 4px; }
+        .bk-add-hora { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+        .bk-add-hora input { width: 120px; padding: 6px 8px; border: 1px solid #ddd; border-radius: 6px; }
+        .bk-dias { display: flex; flex-wrap: wrap; gap: 5px; }
+        .bk-dias label { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #ddd; border-radius: 14px; padding: 4px 10px; font-size: 12.5px; cursor: pointer; user-select: none; }
+        .bk-dias label.on { background: var(--cor-primaria); border-color: var(--cor-primaria); color: #fff; font-weight: 600; }
+        .bk-dias input { display: none; }
+        .bk-proximo { margin-top: 12px; font-size: 13px; color: #555; }
+        .bk-aviso { background: #fff3cd; border: 1px solid #ffc107; color: #664d03; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .bk-sub { font-size: 12px; color: #999; font-weight: 400; }
+        .bk-st-ok { color: #1e7e34; font-weight: 600; } .bk-st-erro { color: #c82333; font-weight: 600; }
+        .bk-banner { position: fixed; left: 50%; transform: translateX(-50%); bottom: 18px; z-index: 5000; background: #fff3cd; color: #664d03; border: 1px solid #ffc107; border-radius: 10px; padding: 10px 14px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.18); display: flex; gap: 10px; align-items: center; }
+        html[data-tema="escuro"] .bk-pasta { border-color: #3a3f47; }
+        html[data-tema="escuro"] .bk-pasta b, html[data-tema="escuro"] .bk-rotulo { color: #ddd; }
+        html[data-tema="escuro"] .bk-pasta.ok { background: #1b2a1f; border-color: #2f5a39; color: #7fd18f; }
+        html[data-tema="escuro"] .bk-hora { background: #2a2420; border-color: #4a3a30; }
+        html[data-tema="escuro"] .bk-dias label { border-color: #3a3f47; }
+        .af-resumo { display: flex; flex-wrap: wrap; gap: 8px; }
+        .af-resumo .af-kpi { background: #fff7f2; border: 1px solid #f6d3bd; border-radius: 8px; padding: 6px 12px; font-size: 12px; color: #666; line-height: 1.3; }
+        .af-resumo .af-kpi b { display: block; font-size: 15px; color: #2b2b2b; }
+        html[data-tema="escuro"] .af-resumo .af-kpi { background: #2a2420; border-color: #4a3a30; color: #aaa; }
+        html[data-tema="escuro"] .af-resumo .af-kpi b { color: #eee; }
+        .ac-tabela td.af-cel { cursor: pointer; }
+        .ac-tabela td.af-cel:hover { outline: 1px solid var(--cor-primaria); outline-offset: -1px; }
+        .ac-tabela .af-qtd { text-align: center; color: #888; font-size: .9em; white-space: nowrap; }
+        .ac-tabela .af-rank { color: #bbb; font-size: .85em; text-align: right; width: 1%; white-space: nowrap; }
+        .ac-tabela thead th.af-qtd, .ac-tabela thead th.af-rank { color: #fff; font-size: .92em; }
         .ac-descricao { font-size: 11.5px; color: #999; margin: -4px 0 10px; line-height: 1.4; }
         .ac-tabela-wrap { overflow: auto; max-height: 72vh; border: 1px solid #f0e2d8; border-radius: 8px; display: inline-block; max-width: 100%; vertical-align: top; }
         table.ac-tabela { width: auto; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
@@ -1216,6 +1258,29 @@
         .ss-item-vazio:hover { background: transparent; }
         .ss-item-todos { border-bottom: 1px solid var(--cor-borda); font-style: italic; color: #666; }
 
+        /* Campo Descrição com lista de descrições cadastradas (Contas a Pagar) */
+        .desc-ac-wrap { position: relative; width: 100%; }
+        .desc-ac-wrap input.desc-ac-input { padding-right: 30px; }
+        .desc-ac-seta { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); border: none; background: transparent; color: #888; font-size: 14px; cursor: pointer; padding: 4px 6px; line-height: 1; }
+        .desc-ac-seta:hover { color: var(--cor-primaria); }
+        .desc-ac-dd { display: none; position: fixed; z-index: 3000; background: #fff; border: 1px solid var(--cor-borda, #ddd); border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.18); overflow-y: auto; font-size: 14px; text-align: left; }
+        .desc-ac-dd.aberto { display: block; }
+        .desc-ac-cab { position: sticky; top: 0; background: #fafafa; border-bottom: 1px solid #eee; padding: 6px 12px; font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: .3px; z-index: 1; }
+        .desc-ac-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; cursor: pointer; }
+        .desc-ac-item:hover, .desc-ac-item.ativo { background: #fff1ea; }
+        .desc-ac-item b { color: var(--cor-primaria); }
+        .desc-ac-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .desc-ac-usos { font-size: 11px; color: #aaa; flex: 0 0 auto; }
+        .desc-ac-del { border: none; background: transparent; color: #ccc; cursor: pointer; font-size: 12px; padding: 2px 4px; border-radius: 4px; flex: 0 0 auto; visibility: hidden; }
+        .desc-ac-item:hover .desc-ac-del { visibility: visible; }
+        .desc-ac-del:hover { color: #dc3545; background: #fde8ea; }
+        .desc-ac-vazio { padding: 8px 12px; color: #999; font-size: 12px; font-style: italic; }
+        .desc-ac-aviso { padding: 8px 12px; color: #856404; background: #fff8e1; font-size: 11.5px; border-top: 1px solid #f3e3b5; }
+        html[data-tema="escuro"] .desc-ac-dd { background: #1f2228; border-color: #3a3f47; color: #ddd; }
+        html[data-tema="escuro"] .desc-ac-cab { background: #262a31; border-color: #3a3f47; }
+        html[data-tema="escuro"] .desc-ac-item:hover, html[data-tema="escuro"] .desc-ac-item.ativo { background: rgba(255,122,66,.18); }
+        html[data-tema="escuro"] .desc-ac-aviso { background: #2d2a1f; color: #e0c36a; border-color: #4a4430; }
+
         /* Seleção múltipla (filtro de Empresa: marcar uma ou várias) */
         .ms-wrapper { position: relative; width: 100%; }
         .ms-display {
@@ -1273,6 +1338,79 @@
         .tema-toggle button:focus-visible { outline: 2px solid var(--cor-primaria); outline-offset: 1px; }
 
         /* ---------------- Tema escuro ---------------- */
+
+        /* ══ Dashboard: velocímetros de metas + Contas a Pagar/Receber ══ */
+        #dashboard { --k-card:#ffffff; --k-borda:#ecebea; --k-txt:#22252a; --k-sec:#5c6068; --k-mut:#9a9ea6; --k-trilha:#f1f0ee; --k-suave:#faf9f8; }
+        html[data-tema="escuro"] #dashboard { --k-card:#1f2228; --k-borda:#2e333a; --k-txt:#e2e4e8; --k-sec:#b3b8c0; --k-mut:#7d838c; --k-trilha:#2a2f37; --k-suave:#23272e; }
+        #dashboard .mg-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; padding:4px 0 6px; }
+        @media (max-width:1250px) { #dashboard .mg-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+        @media (max-width:700px)  { #dashboard .mg-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+        #dashboard .mg-card { background:var(--k-card); border:1px solid var(--k-borda); border-radius:12px; padding:12px 12px 10px; display:flex; flex-direction:column; gap:6px; position:relative; transition:box-shadow .15s, transform .15s; min-width:0; }
+        #dashboard .mg-card.clicavel { cursor:pointer; }
+        #dashboard .mg-card:hover { box-shadow:0 6px 18px rgba(0,0,0,.09); transform:translateY(-1px); }
+        #dashboard .mg-card::after { content:''; position:absolute; left:12px; right:12px; top:0; height:3px; border-radius:0 0 3px 3px; background:var(--mg-cor,var(--k-trilha)); }
+        #dashboard .mg-head { display:flex; align-items:flex-start; justify-content:space-between; gap:6px; min-height:44px; }
+        #dashboard .mg-titulo { font-size:12px; font-weight:700; color:var(--k-txt); line-height:1.25; }
+        #dashboard .mg-ajuda { display:block; font-size:10.5px; font-weight:500; color:var(--k-mut); margin-top:1px; }
+        #dashboard .mg-tipo { flex-shrink:0; font-size:9px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:var(--k-sec); background:var(--k-trilha); border-radius:5px; padding:2px 5px; cursor:help; }
+        #dashboard .mg-svg { width:100%; max-width:180px; margin:0 auto; display:block; overflow:visible; }
+        #dashboard .mg-svg .mg-trilha { stroke:var(--k-trilha); }
+        #dashboard .mg-svg .mg-tick { stroke:var(--k-mut); opacity:.45; }
+        #dashboard .mg-svg .mg-tick.maior { opacity:.8; }
+        #dashboard .mg-svg .mg-tinta { fill:var(--k-txt); stroke:var(--k-txt); }
+        #dashboard .mg-svg .mg-miolo { fill:var(--k-card); }
+        #dashboard .mg-svg .mg-prog { animation:mgProg .9s cubic-bezier(.22,1,.36,1) both; }
+        #dashboard .mg-svg .mg-needle { animation:mgNeedle .9s cubic-bezier(.22,1,.36,1) both; }
+        @keyframes mgProg { from { stroke-dashoffset:100; } }
+        @keyframes mgNeedle { from { transform:rotate(-90deg); } }
+        #dashboard .mg-valor { text-align:center; font-size:19px; font-weight:800; color:var(--k-txt); letter-spacing:-.3px; line-height:1.1; margin-top:-4px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+        #dashboard .mg-status { align-self:center; display:inline-flex; align-items:center; gap:4px; font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:20px; white-space:nowrap; }
+        #dashboard .mg-status.ok   { color:#15803d; background:rgba(22,163,74,.13); }
+        #dashboard .mg-status.warn { color:#b45309; background:rgba(217,119,6,.15); }
+        #dashboard .mg-status.bad  { color:#b91c1c; background:rgba(220,38,38,.12); }
+        #dashboard .mg-status.vazio { color:var(--k-sec); background:var(--k-trilha); }
+        html[data-tema="escuro"] #dashboard .mg-status.ok   { color:#5cc488; }
+        html[data-tema="escuro"] #dashboard .mg-status.warn { color:#f0b45c; }
+        html[data-tema="escuro"] #dashboard .mg-status.bad  { color:#f07b6e; }
+        #dashboard .mg-rodape { display:flex; flex-direction:column; gap:3px; border-top:1px dashed var(--k-borda); padding-top:7px; }
+        #dashboard .mg-linha { display:flex; align-items:baseline; justify-content:space-between; gap:6px; }
+        #dashboard .mg-rot { font-size:9.5px; font-weight:700; color:var(--k-mut); text-transform:uppercase; letter-spacing:.5px; }
+        #dashboard .mg-num { font-size:12px; font-weight:700; color:var(--k-txt); font-variant-numeric:tabular-nums; white-space:nowrap; }
+
+        #dashboard .cpr-wrap { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+        @media (max-width:1100px) { #dashboard .cpr-wrap { grid-template-columns:1fr; } }
+        #dashboard .cpr-panel { background:var(--k-card); border:1px solid var(--k-borda); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:14px; min-width:0; box-shadow:0 2px 10px rgba(0,0,0,.05); }
+        #dashboard .cpr-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+        #dashboard .cpr-head-l { display:flex; align-items:center; gap:10px; }
+        #dashboard .cpr-ico { width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+        #dashboard .cpr-ico svg { width:18px; height:18px; }
+        #dashboard .cpr-panel.pagar   .cpr-ico { background:rgba(220,38,38,.10); color:#dc2626; }
+        #dashboard .cpr-panel.receber .cpr-ico { background:rgba(22,163,74,.11); color:#16a34a; }
+        #dashboard .cpr-titulo { font-size:14px; font-weight:800; color:var(--k-txt); }
+        #dashboard .cpr-sub { font-size:11px; color:var(--k-mut); margin-top:1px; }
+        #dashboard .cpr-per { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--k-sec); background:var(--k-trilha); padding:4px 9px; border-radius:20px; white-space:nowrap; }
+        #dashboard .cpr-hero { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; }
+        #dashboard .cpr-hero-l { cursor:pointer; min-width:0; }
+        #dashboard .cpr-hero-l:hover .cpr-hero-val { color:var(--cor-primaria,#FF7A42); }
+        #dashboard .cpr-hero-rot { font-size:10.5px; font-weight:700; color:var(--k-sec); text-transform:uppercase; letter-spacing:.5px; }
+        #dashboard .cpr-hero-val { font-size:26px; font-weight:800; color:var(--k-txt); letter-spacing:-.5px; line-height:1.15; white-space:nowrap; font-variant-numeric:tabular-nums; transition:color .15s; }
+        #dashboard .cpr-qtd { text-align:right; cursor:pointer; padding:6px 10px; border-radius:10px; background:var(--k-suave); border:1px solid var(--k-borda); transition:.15s; }
+        #dashboard .cpr-qtd:hover { border-color:var(--cor-primaria,#FF7A42); }
+        #dashboard .cpr-qtd b { display:block; font-size:17px; font-weight:800; color:var(--k-txt); line-height:1.1; }
+        #dashboard .cpr-qtd span { font-size:10px; color:var(--k-sec); font-weight:600; }
+        #dashboard .cpr-bar-top { display:flex; justify-content:space-between; font-size:11px; color:var(--k-sec); font-weight:600; margin-bottom:6px; }
+        #dashboard .cpr-bar { height:10px; border-radius:6px; background:var(--k-trilha); overflow:hidden; display:flex; }
+        #dashboard .cpr-bar i { display:block; height:100%; transition:width .8s cubic-bezier(.22,1,.36,1); }
+        #dashboard .cpr-tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+        @media (max-width:560px) { #dashboard .cpr-tiles { grid-template-columns:1fr; } }
+        #dashboard .cpr-tile { border:1px solid var(--k-borda); background:var(--k-suave); border-radius:10px; padding:10px 12px; cursor:pointer; transition:.15s; min-width:0; }
+        #dashboard .cpr-tile:hover { border-color:var(--cor-primaria,#FF7A42); box-shadow:0 4px 14px rgba(0,0,0,.08); transform:translateY(-1px); }
+        #dashboard .cpr-tile-rot { display:flex; align-items:center; gap:6px; font-size:10.5px; font-weight:700; color:var(--k-sec); }
+        #dashboard .cpr-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+        #dashboard .cpr-tile-val { font-size:16px; font-weight:800; margin-top:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+        #dashboard .cpr-tile-nota { font-size:10.5px; color:var(--k-mut); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        #dashboard .cpr-tile-nota.alerta { color:#dc2626; font-weight:700; }
+
         html[data-tema="escuro"] {
             color-scheme: dark;
             --cor-fundo: #15171b;
@@ -1783,6 +1921,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         <div class="menu-item" onclick="showPage('dre')">📊 DRE</div>
         <div class="menu-item" onclick="showPage('fcp')">🔮 Fluxo Projetado</div>
         <div class="menu-item" onclick="showPage('analise-categorias')">🔎 Análise de Categorias</div>
+        <div class="menu-item" onclick="showPage('analise-fornecedores')">🏭 Análise de Fornecedores</div>
 
         <div class="menu-section">
             <div class="menu-section-title">Lançamentos</div>
@@ -1813,6 +1952,11 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             <div class="menu-item" onclick="showPage('clientes')">👥 Clientes</div>
             <div class="menu-item" onclick="showPage('bancos')">🏦 Bancos</div>
             <div class="menu-item" onclick="showPage('empresas')">🏢 Empresas</div>
+        </div>
+
+        <div class="menu-section">
+            <div class="menu-section-title">Sistema</div>
+            <div class="menu-item" onclick="showPage('backup')">💾 Backup</div>
         </div>
 
               </div><!-- fim sidebar-menu -->
@@ -1870,35 +2014,14 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             <div class="card" style="margin-bottom:16px;">
                 <div class="card-title" style="display:flex;justify-content:space-between;align-items:center;"><span>🎯 Indicadores DRE — Metas</span><button onclick="abrirModalMetas()" class="btn btn-secondary btn-small" style="font-size:11px;">✏️ Editar Metas</button></div>
                 <div id="dashGaugeAviso" style="display:none;padding:8px 14px;background:#fff3cd;color:#856404;border-radius:6px;font-size:12px;margin-bottom:12px;"></div>
-                <div id="dashGauges" style="display:flex;flex-wrap:nowrap;gap:10px;align-items:stretch;padding:6px 0 10px;width:100%;"></div>
+                <div id="dashGauges" class="mg-grid"></div>
                 <div style="font-size:11px;color:#bbb;text-align:center;margin-top:4px;">
                     <span id="dashGaugeLegenda">Metas: CPV≤40% · Desp.Adm≤20% · Lucro Bruto≥40% · EBITDA≥20% · Lucro Líq.≥15%</span>
                 </div>
             </div>
 
-            <!-- Cards resumo (clique para ver os lançamentos) -->
-            <div class="dashboard-grid">
-                <div class="stat-card" style="cursor:pointer;" onclick="abrirLancamentosDashboard('receber')" title="Ver lançamentos">
-                    <div class="stat-label">A Receber</div>
-                    <div class="stat-value" id="totalReceber">R$ 0,00</div>
-                    <div class="stat-change" id="countReceber">0 pendentes</div>
-                </div>
-                <div class="stat-card" style="cursor:pointer;" onclick="abrirLancamentosDashboard('pagar')" title="Ver lançamentos">
-                    <div class="stat-label">A Pagar</div>
-                    <div class="stat-value" id="totalPagar">R$ 0,00</div>
-                    <div class="stat-change" id="countPagar">0 pendentes</div>
-                </div>
-                <div class="stat-card" style="cursor:pointer;" onclick="abrirLancamentosDashboard('recebido')" title="Ver lançamentos">
-                    <div class="stat-label">Recebido (Este Mês)</div>
-                    <div class="stat-value" id="recebidoMes">R$ 0,00</div>
-                    <div class="stat-change" id="countRecebidoMes">0 transações</div>
-                </div>
-                <div class="stat-card" style="cursor:pointer;" onclick="abrirLancamentosDashboard('pago')" title="Ver lançamentos">
-                    <div class="stat-label">Pago (Este Mês)</div>
-                    <div class="stat-value" id="pagoMes">R$ 0,00</div>
-                    <div class="stat-change" id="countPagoMes">0 transações</div>
-                </div>
-            </div>
+            <!-- Contas a Pagar / Contas a Receber do período (clique para ver os lançamentos) -->
+            <div class="cpr-wrap" id="dashContasPR"></div>
 
             <!-- Dicas financeiras da C@P Consultoria -->
             <div class="card dica-cap-card" style="margin-top:16px;">
@@ -3542,7 +3665,15 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                             <option value="landscape">Paisagem</option>
                         </select>
                     </div>
-                    <div class="form-group" style="display:flex;gap:8px;align-items:flex-end;padding-bottom:2px;">
+                    <div class="form-group">
+                        <label>Tamanho da letra</label>
+                        <div class="ac-fonte" title="Vale para as tabelas da DRE na tela e para os PDFs (DRE e DRE Mensal)">
+                            <button type="button" class="ac-btn" onclick="ajustarFonteDRE(-1)" title="Diminuir letra">A−</button>
+                            <span id="fonteDRELabel">100%</span>
+                            <button type="button" class="ac-btn" onclick="ajustarFonteDRE(1)" title="Aumentar letra" style="font-size:15px;">A+</button>
+                        </div>
+                    </div>
+                    <div class="form-group dre-acoes" style="display:flex;gap:8px;align-items:flex-end;padding-bottom:2px;flex:0 0 auto;">
                         <button class="btn btn-primary btn-small" onclick="abrirModalLancDRE()">+ Lançar</button>
                         <button class="btn btn-secondary btn-small" onclick="exportarDRE()">📥 Exportar</button>
                         <button class="btn btn-secondary btn-small" onclick="gerarPDFDRE()" style="background:#e67e22;color:white;">📄 PDF</button>
@@ -3740,6 +3871,175 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                         <tfoot id="analiseCategoriasRodape"></tfoot>
                     </table>
                 </div>
+            </div>
+        </div>
+        <!-- ANÁLISE DE FORNECEDORES (Jan–Dez por fornecedor) -->
+        <div id="analise-fornecedores" class="page">
+            <div class="page-header">
+                <h1>🏭 Análise de Fornecedores</h1>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                    <select id="orientPDFAnaliseForn" title="Orientação do PDF" style="padding:8px 10px;font-size:13px;border:1px solid #ddd;border-radius:6px;width:auto;">
+                        <option value="landscape">PDF: Paisagem</option>
+                        <option value="portrait">PDF: Retrato</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="exportarExcelAnaliseFornecedores()" style="background:#1D6F42;color:white;">📊 Excel</button>
+                    <button class="btn btn-secondary" onclick="gerarPDFAnaliseFornecedores()" style="background:#e67e22;color:white;">📄 PDF</button>
+                </div>
+            </div>
+            <div class="filter-container">
+                <div class="filter-row" style="align-items:flex-end;gap:12px;flex-wrap:wrap;">
+                    <div class="form-group">
+                        <label>Ano</label>
+                        <select id="filtroAnoAnaliseForn" onchange="renderizarAnaliseFornecedores()"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mês</label>
+                        <select id="filtroMesAnaliseForn" multiple onchange="renderizarAnaliseFornecedores()">
+                            <option value="">Todos (Jan a Dez)</option>
+                            <option value="1">Janeiro</option><option value="2">Fevereiro</option>
+                            <option value="3">Março</option><option value="4">Abril</option>
+                            <option value="5">Maio</option><option value="6">Junho</option>
+                            <option value="7">Julho</option><option value="8">Agosto</option>
+                            <option value="9">Setembro</option><option value="10">Outubro</option>
+                            <option value="11">Novembro</option><option value="12">Dezembro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Categoria</label>
+                        <select id="filtroCategoriaAnaliseForn" multiple onchange="renderizarAnaliseFornecedores()">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Empresa(s)</label>
+                        <select id="filtroEmpresaAnaliseForn" multiple onchange="renderizarAnaliseFornecedores()">
+                            <option value="">Todas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Situação</label>
+                        <select id="filtroStatusAnaliseForn" onchange="renderizarAnaliseFornecedores()">
+                            <option value="">Todas (pendentes + pagas)</option>
+                            <option value="pendente">Somente pendentes</option>
+                            <option value="pago">Somente pagas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Filtrar por</label>
+                        <select id="filtroTipoDataAnaliseForn" onchange="renderizarAnaliseFornecedores()">
+                            <option value="competencia">Competência</option>
+                            <option value="vencimento">Vencimento</option>
+                            <option value="pagamento">Data do pagamento</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fornecedor</label>
+                        <input type="text" id="buscaAnaliseForn" autocomplete="off" placeholder="🔍 Buscar fornecedor" oninput="renderizarAnaliseFornecedores()">
+                    </div>
+                </div>
+                <div class="ac-toolbar">
+                    <div class="ac-bloco">
+                        <span class="ac-rotulo">Tamanho da letra <small>(tela e PDF)</small></span>
+                        <div class="ac-fonte">
+                            <button type="button" class="ac-btn" onclick="ajustarFonteAnaliseForn(-1)" title="Diminuir letra">A−</button>
+                            <span id="fonteAnaliseFornLabel">100%</span>
+                            <button type="button" class="ac-btn" onclick="ajustarFonteAnaliseForn(1)" title="Aumentar letra" style="font-size:15px;">A+</button>
+                        </div>
+                    </div>
+                    <div class="ac-bloco" style="flex:1;min-width:260px;">
+                        <span class="ac-rotulo">Resumo</span>
+                        <div id="resumoAnaliseForn" class="af-resumo"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-title"><span id="analiseFornTitulo">Valores por Fornecedor</span></div>
+                <div class="ac-descricao" id="analiseFornDescricao"></div>
+                <div class="ac-tabela-wrap">
+                    <table id="tabelaAnaliseFornecedores" class="ac-tabela" style="font-size:12.5px;">
+                        <thead><tr id="analiseFornCabecalho"></tr></thead>
+                        <tbody id="analiseFornCorpo"></tbody>
+                        <tfoot id="analiseFornRodape"></tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- BACKUP -->
+        <div id="backup" class="page">
+            <div class="page-header">
+                <h1>💾 Backup</h1>
+                <button class="btn btn-primary" id="btnBackupAgora" onclick="executarBackup('manual')">💾 Fazer backup agora</button>
+            </div>
+            <div class="alert alert-success" id="alertBackup"></div>
+            <div id="bkAvisoPermissao" class="bk-aviso" style="display:none;"></div>
+
+            <div class="bk-grid">
+                <div class="card bk-card">
+                    <div class="card-title">📁 Pasta do backup</div>
+                    <div id="bkPastaInfo" class="bk-pasta">Nenhuma pasta vinculada.</div>
+                    <div class="bk-acoes">
+                        <button type="button" class="btn btn-secondary" onclick="vincularPastaBackup()">📁 Vincular pasta</button>
+                        <button type="button" class="btn btn-secondary" id="btnDesvincularBk" onclick="desvincularPastaBackup()" style="display:none;">Desvincular</button>
+                    </div>
+                    <div class="bk-dica" id="bkDicaPasta">
+                        Escolha uma pasta do computador (de preferência uma pasta sincronizada com OneDrive, Google Drive ou Dropbox, para ter uma cópia fora da máquina).
+                        Funciona no <b>Google Chrome</b> e no <b>Microsoft Edge</b>. Sem pasta vinculada, o backup é baixado para a pasta <b>Downloads</b>.
+                    </div>
+                </div>
+
+                <div class="card bk-card">
+                    <div class="card-title">⏰ Backup automático</div>
+                    <label class="bk-switch"><input type="checkbox" id="bkAtivo" onchange="salvarConfigBackup()"> <span>Ativar backup automático</span></label>
+                    <div class="bk-rotulo">Horários</div>
+                    <div id="bkHorarios" class="bk-horarios"></div>
+                    <div class="bk-add-hora">
+                        <input type="time" id="bkNovoHorario" value="12:00">
+                        <button type="button" class="btn btn-secondary btn-small" onclick="adicionarHorarioBackup()">+ Adicionar horário</button>
+                    </div>
+                    <div class="bk-rotulo">Dias da semana</div>
+                    <div id="bkDias" class="bk-dias"></div>
+                    <div id="bkProximo" class="bk-proximo"></div>
+                </div>
+
+                <div class="card bk-card">
+                    <div class="card-title">⚙️ Opções</div>
+                    <div class="form-group">
+                        <label>Formato do arquivo</label>
+                        <select id="bkFormato" onchange="salvarConfigBackup()">
+                            <option value="ambos">JSON (completo) + Excel (para consulta)</option>
+                            <option value="json">Somente JSON (completo)</option>
+                            <option value="xlsx">Somente Excel</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Guardar na pasta</label>
+                        <select id="bkManter" onchange="salvarConfigBackup()">
+                            <option value="0">Todos os backups (não apaga nenhum)</option>
+                            <option value="7">Os 7 mais recentes</option>
+                            <option value="15">Os 15 mais recentes</option>
+                            <option value="30">Os 30 mais recentes</option>
+                            <option value="60">Os 60 mais recentes</option>
+                            <option value="90">Os 90 mais recentes</option>
+                        </select>
+                    </div>
+                    <div class="bk-dica">
+                        O backup traz <b>todas</b> as tabelas do sistema (lançamentos a pagar e a receber, DRE, categorias, fornecedores, clientes, bancos, empresas…) e as configurações de tela deste navegador.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📋 Últimos backups <span class="bk-sub">(neste computador)</span></div>
+                <div class="table-container">
+                    <table id="tabelaHistoricoBackup">
+                        <thead><tr><th>Data / hora</th><th>Tipo</th><th>Destino</th><th>Arquivo(s)</th><th style="text-align:right;">Registros</th><th style="text-align:right;">Tamanho</th><th>Situação</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="bk-dica" style="margin-top:6px;">
+                ⚠️ O backup automático roda <b>neste computador</b>, enquanto o sistema estiver aberto no navegador (pode ficar minimizado).
+                Se o computador estiver desligado ou o sistema fechado no horário, o backup é feito assim que o sistema for aberto de novo no mesmo dia.
             </div>
         </div>
 <!-- MODAL BANCO -->
@@ -4735,7 +5035,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
     // Nenhuma empresa marcada = "Todas". O que fica marcado vale para a tela
     // e para o PDF.
     const _IDS_EMPRESA_MULTI = ['filtroEmpresaAnaliseCat', 'filtroEmpresaRecebida', 'filtroEmpresaPaga',
-        'filtroEmpresaReceber', 'filtroEmpresaPagar', 'filtroEmpresaRelReceber', 'filtroEmpresaRelPagar'];
+        'filtroEmpresaReceber', 'filtroEmpresaPagar', 'filtroEmpresaRelReceber', 'filtroEmpresaRelPagar', 'filtroEmpresaAnaliseForn'];
 
     // Demais filtros com seleção múltipla (Contas a Pagar e Contas Pagas).
     // "rotulo" = palavra usada no resumo ("3 categorias: ...") e na dica;
@@ -4752,7 +5052,10 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         filtroGrupoDREPaga:      { rotulo: 'grupos' },
         filtroCategoriaPaga:     { rotulo: 'categorias',    busca: true },
         filtroSubcategoriaPaga:  { rotulo: 'subcategorias', busca: true },
-        filtroStatusPaga:        { rotulo: 'situações' }
+        filtroStatusPaga:        { rotulo: 'situações' },
+        // Análise de Fornecedores
+        filtroMesAnaliseForn:       { rotulo: 'meses' },
+        filtroCategoriaAnaliseForn: { rotulo: 'categorias', busca: true }
     };
 
     function inicializarFiltrosEmpresaMulti() {
@@ -5319,6 +5622,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         bancos:           ['nome'],
         empresas:         ['nome'],
         contas_a_pagar:   ['descricao'],
+        descricoes_pagar: ['descricao'],
         contas_a_receber: ['descricao'],
         lancamentos_dre:  ['descricao', 'categoria', 'parte', 'centro']
     };
@@ -5339,33 +5643,127 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         return dados;
     }
 
+    // ── PAGINAÇÃO BLINDADA (limite de 1000 linhas do Supabase) ─────────────
     // O Supabase devolve no MÁXIMO 1000 linhas por consulta (limite "max_rows").
     // Sem paginação, ao passar de 1000 lançamentos os mais novos simplesmente
     // não vinham — pareciam "não salvos" e acabavam lançados em duplicidade.
-    // Aqui toda consulta GET de listagem busca TODAS as páginas.
+    // Toda consulta GET de listagem busca TODAS as páginas, com estas garantias:
+    //  1) A 1ª página pede "count=exact": o banco informa o TOTAL de linhas
+    //     (cabeçalho Content-Range "0-999/4321") e no fim conferimos se todas
+    //     chegaram.
+    //  2) O avanço usa o tamanho REAL da página recebida. Se o "Max rows" do
+    //     projeto for reduzido (ex.: 500), nenhuma linha fica para trás.
+    //  3) Ordem sempre estável (desempate por id). Sem isso, linhas com a mesma
+    //     data podiam trocar de página entre uma consulta e outra e "sumir".
+    //  4) Página que falha é tentada de novo (até 3x). Se ainda assim faltar
+    //     alguma, a tela NÃO recebe uma lista incompleta: avisa e mantém os
+    //     dados anteriores.
+    //  5) Sabendo o total, as demais páginas vêm em paralelo (4 por vez) —
+    //     com dezenas de milhares de lançamentos a carga continua rápida.
     const _TAM_PAGINA = 1000;
-    async function _fetchTodasPaginas(tabela, filtros) {
-        const base = filtros ? filtros + '&' : '';
-        const temOrdem = /(^|&)order=/.test(filtros || '');
-        let ordem = temOrdem ? '' : 'order=id.asc&';
-        let todos = [];
-        for (let offset = 0; ; offset += _TAM_PAGINA) {
-            let pagina = await fetchSupabase(tabela, 'GET', null,
-                base + ordem + 'limit=' + _TAM_PAGINA + '&offset=' + offset, false, true);
-            // Tabela sem coluna "id": tenta de novo sem ordenação
-            if (pagina === null && ordem && offset === 0) {
-                ordem = '';
-                pagina = await fetchSupabase(tabela, 'GET', null,
-                    base + 'limit=' + _TAM_PAGINA + '&offset=0', false, true);
+    const _PAGINAS_PARALELAS = 4;
+
+    function _ordemEstavel(filtros) {
+        filtros = filtros || '';
+        const m = filtros.match(/(^|&)order=([^&]*)/);
+        if (!m) return filtros ? filtros + '&order=id.asc' : 'order=id.asc';
+        if (/(^|,)id(\.|$)/.test(m[2])) return filtros;
+        return filtros.replace(m[0], m[1] + 'order=' + m[2] + ',id.asc');
+    }
+
+    async function _buscarPagina(tabela, filtros, offset, opcoes) {
+        const q = (filtros ? filtros + '&' : '') + 'limit=' + _TAM_PAGINA + '&offset=' + offset;
+        for (let tentativa = 0; tentativa < 3; tentativa++) {
+            const r = await fetchSupabase(tabela, 'GET', null, q, false, true, opcoes);
+            if (r !== null) return r;
+            // Erro definitivo (coluna inexistente, sem permissão…): não insiste
+            const st = opcoes && opcoes.status;
+            if (st && st >= 400 && st < 500 && st !== 408 && st !== 429) return null;
+            await new Promise(res => setTimeout(res, 500 * (tentativa + 1)));
+        }
+        return null;
+    }
+
+    function _avisoCargaIncompleta(tabela, recebidas, total) {
+        const msg = total != null
+            ? '⚠️ Atenção: dos ' + total + ' registros em "' + tabela + '", ' + (recebidas != null ? 'só ' + recebidas + ' foram carregados' : 'parte não pôde ser carregada') + ' (falha de conexão). ' +
+              'Os dados da tela podem estar incompletos — recarregue a página (F5) antes de lançar algo novo.'
+            : '⚠️ Não foi possível carregar todos os registros de "' + tabela + '" (falha de conexão). Recarregue a página (F5).';
+        console.warn(msg);
+        let box = document.getElementById('avisoCargaIncompleta');
+        if (!box) {
+            box = document.createElement('div');
+            box.id = 'avisoCargaIncompleta';
+            box.style.cssText = 'position:fixed;right:18px;bottom:18px;max-width:420px;z-index:5000;background:#fff3cd;color:#664d03;border:1px solid #ffc107;border-radius:8px;padding:12px 34px 12px 14px;font-size:13px;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.18);';
+            document.body.appendChild(box);
+        }
+        box.innerHTML = '<button type="button" onclick="this.parentNode.remove()" style="position:absolute;top:6px;right:8px;border:none;background:none;font-size:18px;cursor:pointer;color:#664d03;">&times;</button>' + _escHtml(msg);
+    }
+
+    async function _fetchTodasPaginas(tabela, filtros, _segundaVolta) {
+        let f = _ordemEstavel(filtros);
+        let op = { contar: true, silencioso: f !== (filtros || '') };
+        let primeira = await _buscarPagina(tabela, f, 0, op);
+        if (primeira === null && f !== (filtros || '')) {
+            // Tabela sem coluna "id": usa a ordem original (ou nenhuma)
+            f = filtros || '';
+            op = { contar: true };
+            primeira = await _buscarPagina(tabela, f, 0, op);
+        }
+        if (primeira === null) return null;
+
+        const total = (typeof op.total === 'number') ? op.total : null;
+        const passo = primeira.length;
+        let todos = primeira.slice();
+
+        if (passo > 0 && total !== null && total > passo) {
+            // Total conhecido: busca as demais páginas em paralelo
+            const offsets = [];
+            for (let o = passo; o < total; o += passo) offsets.push(o);
+            const paginas = new Array(offsets.length);
+            let falhou = false;
+            for (let i = 0; i < offsets.length && !falhou; i += _PAGINAS_PARALELAS) {
+                const lote = offsets.slice(i, i + _PAGINAS_PARALELAS);
+                const res = await Promise.all(lote.map(o => _buscarPagina(tabela, f, o, {})));
+                res.forEach((p, j) => { if (p === null) falhou = true; paginas[i + j] = p; });
             }
-            if (pagina === null) return offset === 0 ? null : todos;
-            todos = todos.concat(pagina);
-            if (pagina.length < _TAM_PAGINA) break;
+            if (falhou) { _avisoCargaIncompleta(tabela, null, total); return null; }
+            paginas.forEach(p => { todos = todos.concat(p); });
+            // Se o servidor entregou menos que o esperado em alguma página, completa em sequência
+            for (let o = todos.length; o < total; ) {
+                const p = await _buscarPagina(tabela, f, o, {});
+                if (p === null) { _avisoCargaIncompleta(tabela, todos.length, total); return null; }
+                if (!p.length) break;
+                todos = todos.concat(p);
+                o += p.length;
+            }
+        } else if (passo > 0 && total === null) {
+            // Servidor não informou o total: segue página a página até vir vazia
+            for (let o = passo; ; ) {
+                const p = await _buscarPagina(tabela, f, o, {});
+                if (p === null) { _avisoCargaIncompleta(tabela, null, null); return null; }
+                if (!p.length) break;
+                todos = todos.concat(p);
+                o += p.length;
+            }
+        }
+
+        // Remove repetidas (linha inserida durante a leitura pode deslocar páginas)
+        if (todos.length && todos[0] && todos[0].id !== undefined) {
+            const vistos = new Set();
+            todos = todos.filter(r => { if (vistos.has(r.id)) return false; vistos.add(r.id); return true; });
+        }
+        // Conferência final: chegou tudo?
+        if (total !== null && todos.length < total) {
+            if (!_segundaVolta) return _fetchTodasPaginas(tabela, filtros, true);
+            _avisoCargaIncompleta(tabela, todos.length, total);
         }
         return todos;
     }
 
-    async function fetchSupabase(tabela, metodo = 'GET', dados = null, filtros = '', _jaTentouRenovar = false, _paginaUnica = false) {
+    // _opcoes (opcional): { contar: true } → pede o total de linhas (sai em _opcoes.total);
+    //                     { silencioso: true } → não mostra o erro na tela; _opcoes.status recebe o HTTP.
+    async function fetchSupabase(tabela, metodo = 'GET', dados = null, filtros = '', _jaTentouRenovar = false, _paginaUnica = false, _opcoes = null) {
         // Listagens: busca todas as páginas (exceto quando a chamada já pede um limite)
         if (metodo === 'GET' && !_paginaUnica && !/(^|&)(limit|offset)=/.test(filtros || '')) {
             return _fetchTodasPaginas(tabela, filtros);
@@ -5392,6 +5790,9 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             if (metodo === 'POST' || metodo === 'PATCH') {
                 headers['Prefer'] = 'return=representation';
             }
+            if (metodo === 'GET' && _opcoes && _opcoes.contar) {
+                headers['Prefer'] = 'count=exact';
+            }
 
             const opcoes = { method: metodo, headers: headers };
             // Padrão de escrita: nomes e descrições saem sempre com Iniciais Maiúsculas
@@ -5402,11 +5803,20 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
 
             const resposta = await fetch(url, opcoes);
             const status = resposta.status;
+            if (_opcoes) {
+                _opcoes.status = status;
+                if (_opcoes.contar) {
+                    // "0-999/4321" ou "*/0"
+                    const cr = resposta.headers.get('Content-Range') || '';
+                    const mTot = cr.match(/\/(\d+)\s*$/);
+                    if (mTot) _opcoes.total = parseInt(mTot[1], 10);
+                }
+            }
 
             // Token expirado/inválido: tenta renovar uma vez e repete a chamada
             if (status === 401 && !_jaTentouRenovar) {
                 const ok = await renovarSessao();
-                if (ok) return fetchSupabase(tabela, metodo, dados, filtros, true, _paginaUnica);
+                if (ok) return fetchSupabase(tabela, metodo, dados, filtros, true, _paginaUnica, _opcoes);
                 return null;
             }
 
@@ -5418,7 +5828,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             if (!resposta.ok) {
                 _ultimoErroSupabase = { status: status, body: text };
                 console.error('Erro Supabase [' + metodo + ' ' + tabela + '] HTTP ' + status + ':', text);
-                mostrarErroBD(tabela, metodo, status, text);
+                if (!(_opcoes && _opcoes.silencioso)) mostrarErroBD(tabela, metodo, status, text);
                 return null;
             }
 
@@ -5493,6 +5903,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         await carregarContasPagar();
         await atualizarDashboard();
         inicializarFiltrosCalendario();
+        iniciarAgendadorBackup();
     }
 
     // Restaura os filtros salvos do Calendário (função ausente no arquivo original,
@@ -6607,7 +7018,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
 
     // Preenche todos os <select> de Empresa espalhados pelo sistema (lançamentos e filtros)
     function atualizarSelectEmpresas() {
-        const ids = ['empresaReceber', 'empresaPagar', 'filtroEmpresaReceber', 'filtroEmpresaPagar', 'filtroEmpresaRecebida', 'filtroEmpresaPaga', 'editLancEmpresa', 'lancDREEmpresa', 'filtroEmpresaRelReceber', 'filtroEmpresaRelPagar', 'filtroEmpresaDFC', 'filtroEmpresaDRE', 'filtroEmpresaFCP', 'filtroEmpresaAnaliseCat', 'filtroEmpresaFCD'];
+        const ids = ['empresaReceber', 'empresaPagar', 'filtroEmpresaReceber', 'filtroEmpresaPagar', 'filtroEmpresaRecebida', 'filtroEmpresaPaga', 'editLancEmpresa', 'lancDREEmpresa', 'filtroEmpresaRelReceber', 'filtroEmpresaRelPagar', 'filtroEmpresaDFC', 'filtroEmpresaDRE', 'filtroEmpresaFCP', 'filtroEmpresaAnaliseCat', 'filtroEmpresaFCD', 'filtroEmpresaAnaliseForn'];
         const itens = dadosCache.empresas.filter(e => e.ativo !== false);
         ids.forEach(id => {
             const select = document.getElementById(id);
@@ -6899,6 +7310,8 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         if (dados) {
             dadosCache.contasPagar = dados;
             atualizarTabelaPendentesPagar();
+            // Mantém a lista de descrições do banco em dia (em segundo plano)
+            sincronizarDescricoesPagar();
         }
     }
 
@@ -7239,6 +7652,275 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             showAlert('Erro ao salvar ' + erros + ' lançamento(s).', 'alertLancarPagar', 'error');
         }
     }
+
+
+    // ================================================================
+    // DESCRIÇÕES DE CONTAS A PAGAR — lista para escolher no lançamento
+    // ----------------------------------------------------------------
+    // Tabela "descricoes_pagar" no Supabase (script descricoes_pagar.sql).
+    // Toda descrição já usada em Contas a Pagar entra na lista UMA vez só:
+    // a comparação ignora maiúsculas/minúsculas, acentos, espaços extras e o
+    // sufixo de parcela — "Aluguel (1/3)", "aluguel (Fixo 2/12)" e "Aluguél"
+    // viram um único item "Aluguel". Descrições novas entram sozinhas ao
+    // salvar o lançamento. Itens ocultados (✕) ficam com ativo = false e não
+    // voltam para a lista.
+    // Enquanto a tabela não existir, a lista é montada direto dos lançamentos
+    // carregados (funciona, mas não fica gravada no banco).
+    // ================================================================
+    dadosCache.descricoesPagar = [];
+    let _descTabelaExiste = null;      // null = ainda não verificado
+    let _descSincEmAndamento = null;
+
+    // "Aluguel Sala (Fixo 3/12)" → "Aluguel Sala"
+    function _descBase(t) {
+        return String(t == null ? '' : t)
+            .replace(/\s*\((?:fixo\s+)?\d+\s*\/\s*\d+\)\s*$/i, '')
+            .replace(/\s+/g, ' ').trim();
+    }
+    // Chave de comparação: sem acento, minúscula, só letras e números
+    function _descChave(t) {
+        return _semAcento(_descBase(t)).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+
+    // Descrições distintas usadas nos lançamentos a pagar (grafia mais usada de cada uma)
+    function _descricoesDosLancamentos() {
+        const grupos = {};
+        (dadosCache.contasPagar || []).forEach(c => {
+            const base = _descBase(c.descricao);
+            const k = _descChave(base);
+            if (!k) return;
+            const g = grupos[k] || (grupos[k] = { grafias: {}, usos: 0 });
+            g.grafias[base] = (g.grafias[base] || 0) + 1;
+            g.usos++;
+        });
+        return Object.keys(grupos).map(k => {
+            const g = grupos[k];
+            // Grafia preferida: a acentuada ("Manutenção" e não "Manutencao"), depois a
+            // mais usada, depois a que não está toda em MAIÚSCULAS
+            const temAcento = t => t !== _semAcento(t) ? 0 : 1;
+            const tudoMaiusc = t => t === t.toUpperCase() ? 1 : 0;
+            const melhor = Object.entries(g.grafias).sort((a, b) => temAcento(a[0]) - temAcento(b[0]) || b[1] - a[1] || tudoMaiusc(a[0]) - tudoMaiusc(b[0]) || a[0].localeCompare(b[0]))[0][0];
+            return { chave: k, descricao: formatarNomeProprio(melhor), usos: g.usos };
+        });
+    }
+
+    // Lista exibida no campo Descrição (sem duplicatas, ordem alfabética)
+    function _listaDescricoesPagar() {
+        const usos = {};
+        _descricoesDosLancamentos().forEach(d => { usos[d.chave] = d.usos; });
+        let base;
+        if (_descTabelaExiste) {
+            const vistos = new Set();
+            base = [];
+            (dadosCache.descricoesPagar || []).forEach(d => {
+                const k = d.chave || _descChave(d.descricao);
+                if (!k || vistos.has(k)) return;
+                vistos.add(k);
+                if (d.ativo === false) return;
+                base.push({ id: d.id, chave: k, descricao: _descBase(d.descricao), usos: usos[k] || 0 });
+            });
+        } else {
+            base = _descricoesDosLancamentos();
+        }
+        return base.sort((a, b) => a.descricao.localeCompare(b.descricao, 'pt-BR'));
+    }
+
+    async function carregarDescricoesPagar() {
+        if (_descTabelaExiste === null || _descTabelaExiste === false) {
+            const op = { silencioso: true };
+            const teste = await fetchSupabase('descricoes_pagar', 'GET', null, 'select=id&limit=1', false, true, op);
+            if (teste === null) {
+                // 404 / PGRST205 = tabela ainda não criada
+                if (op.status === 404 || op.status === 400) _descTabelaExiste = false;
+                return dadosCache.descricoesPagar;
+            }
+            _descTabelaExiste = true;
+        }
+        const dados = await fetchSupabase('descricoes_pagar', 'GET', null, 'select=id,descricao,chave,ativo');
+        if (dados) dadosCache.descricoesPagar = dados;
+        return dadosCache.descricoesPagar;
+    }
+
+    // Grava no banco as descrições usadas nos lançamentos que ainda não estão na lista
+    async function sincronizarDescricoesPagar() {
+        if (_descSincEmAndamento) return _descSincEmAndamento;
+        _descSincEmAndamento = (async () => {
+            try {
+                await carregarDescricoesPagar();
+                if (!_descTabelaExiste) return 0;
+                const existentes = new Set((dadosCache.descricoesPagar || []).map(d => d.chave || _descChave(d.descricao)));
+                const novos = _descricoesDosLancamentos()
+                    .filter(d => !existentes.has(d.chave))
+                    .map(d => ({ descricao: d.descricao, chave: d.chave, ativo: true }));
+                if (!novos.length) return 0;
+                let gravados = 0;
+                for (let i = 0; i < novos.length; i += 500) {
+                    const lote = novos.slice(i, i + 500);
+                    const r = await fetchSupabase('descricoes_pagar', 'POST', lote, '', false, false, { silencioso: true });
+                    if (r !== null) { gravados += lote.length; continue; }
+                    // Algum item do lote já existia (outro usuário gravou ao mesmo tempo): um a um
+                    for (const item of lote) {
+                        const r1 = await fetchSupabase('descricoes_pagar', 'POST', item, '', false, false, { silencioso: true });
+                        if (r1 !== null) gravados++;
+                    }
+                }
+                if (gravados) await carregarDescricoesPagar();
+                return gravados;
+            } catch (e) {
+                console.warn('Sincronização de descrições:', e);
+                return 0;
+            } finally {
+                _descSincEmAndamento = null;
+            }
+        })();
+        return _descSincEmAndamento;
+    }
+
+    // Oculta uma descrição da lista (não altera nenhum lançamento)
+    async function ocultarDescricaoPagar(id, texto) {
+        if (!_descTabelaExiste || !id) return;
+        if (!confirm('Remover "' + texto + '" da lista de descrições?\n\nOs lançamentos que já usam essa descrição NÃO são alterados.')) return;
+        const r = await fetchSupabase('descricoes_pagar', 'PATCH', { ativo: false }, 'id=eq.' + id);
+        if (r !== null) {
+            const d = (dadosCache.descricoesPagar || []).find(x => x.id === id);
+            if (d) d.ativo = false;
+        }
+    }
+
+    // ── Campo "Descrição" com lista pesquisável (substitui o histórico do navegador)
+    function _instalarAutocompleteDescricao(inputId, cfg) {
+        const inp = document.getElementById(inputId);
+        if (!inp || inp.dataset.descAc) return;
+        cfg = cfg || {};
+        inp.dataset.descAc = '1';
+        inp.setAttribute('autocomplete', 'off');
+        inp.setAttribute('name', 'desc_' + inputId + '_' + Date.now());   // evita o preenchimento automático do navegador
+        inp.classList.add('desc-ac-input');
+
+        const wrap = document.createElement('div');
+        wrap.className = 'desc-ac-wrap';
+        inp.parentNode.insertBefore(wrap, inp);
+        wrap.appendChild(inp);
+        const seta = document.createElement('button');
+        seta.type = 'button';
+        seta.className = 'desc-ac-seta';
+        seta.tabIndex = -1;
+        seta.title = 'Ver descrições cadastradas';
+        seta.textContent = '▾';
+        wrap.appendChild(seta);
+
+        const dd = document.createElement('div');
+        dd.className = 'desc-ac-dd';
+        document.body.appendChild(dd);
+
+        let itensVis = [], ativo = -1, aberto = false;
+        const ativoPara = () => !cfg.ativo || cfg.ativo();
+
+        function posicionar() {
+            const r = inp.getBoundingClientRect();
+            dd.style.left = r.left + 'px';
+            dd.style.width = Math.max(r.width, 280) + 'px';
+            const altura = Math.min(320, window.innerHeight - r.bottom - 12);
+            if (altura < 160 && r.top > 200) {
+                dd.style.top = '';
+                dd.style.bottom = (window.innerHeight - r.top + 4) + 'px';
+                dd.style.maxHeight = Math.min(320, r.top - 12) + 'px';
+            } else {
+                dd.style.bottom = '';
+                dd.style.top = (r.bottom + 4) + 'px';
+                dd.style.maxHeight = Math.max(160, altura) + 'px';
+            }
+        }
+        function marcar(texto, termo) {
+            const t = _escHtml(texto);
+            if (!termo) return t;
+            const i = _semAcento(texto).toLowerCase().indexOf(termo);
+            if (i < 0) return t;
+            return _escHtml(texto.slice(0, i)) + '<b>' + _escHtml(texto.slice(i, i + termo.length)) + '</b>' + _escHtml(texto.slice(i + termo.length));
+        }
+        function render() {
+            const termo = _semAcento(_descBase(inp.value)).toLowerCase();
+            const lista = _listaDescricoesPagar();
+            let filtrados = termo ? lista.filter(d => _semAcento(d.descricao).toLowerCase().includes(termo)) : lista;
+            // Quem começa com o termo vem primeiro
+            if (termo) filtrados.sort((a, b) => (_semAcento(b.descricao).toLowerCase().startsWith(termo)) - (_semAcento(a.descricao).toLowerCase().startsWith(termo)));
+            const exato = termo && lista.some(d => d.chave === _descChave(inp.value));
+            itensVis = filtrados.slice(0, 200);
+            if (ativo >= itensVis.length) ativo = itensVis.length - 1;
+            let html = '<div class="desc-ac-cab">' + (lista.length
+                ? (termo ? filtrados.length + ' de ' + lista.length + ' descrições' : lista.length + ' descrições cadastradas')
+                : 'Nenhuma descrição cadastrada ainda') + '</div>';
+            html += itensVis.map((d, i) =>
+                '<div class="desc-ac-item' + (i === ativo ? ' ativo' : '') + '" data-i="' + i + '">' +
+                '<span class="desc-ac-txt">' + marcar(d.descricao, termo) + '</span>' +
+                (d.usos ? '<span class="desc-ac-usos" title="Lançamentos com esta descrição">' + d.usos + '×</span>' : '') +
+                (_descTabelaExiste && d.id ? '<button type="button" class="desc-ac-del" data-del="' + i + '" title="Remover da lista">✕</button>' : '') +
+                '</div>').join('');
+            if (termo && !filtrados.length) html += '<div class="desc-ac-vazio">Nenhuma igual — ao salvar, "' + _escHtml(formatarNomeProprio(_descBase(inp.value))) + '" entra na lista.</div>';
+            else if (termo && !exato) html += '<div class="desc-ac-vazio">Ou continue digitando: uma descrição nova entra na lista ao salvar.</div>';
+            if (filtrados.length > itensVis.length) html += '<div class="desc-ac-vazio">Mostrando 200 — digite para refinar.</div>';
+            if (_descTabelaExiste === false) html += '<div class="desc-ac-aviso">Lista montada a partir dos lançamentos. Para gravá-la no banco, rode o script <b>descricoes_pagar.sql</b> no Supabase.</div>';
+            dd.innerHTML = html;
+            const el = dd.querySelector('.desc-ac-item.ativo');
+            if (el) el.scrollIntoView({ block: 'nearest' });
+        }
+        function abrir() {
+            if (!ativoPara()) return;
+            aberto = true;
+            dd.classList.add('aberto');
+            posicionar();
+            render();
+        }
+        function fechar() { aberto = false; ativo = -1; dd.classList.remove('aberto'); }
+        function escolher(i) {
+            const d = itensVis[i];
+            if (!d) return;
+            // Na edição de uma parcela mantém o sufixo "(2/5)" / "(Fixo 2/12)"
+            const suf = cfg.manterSufixo ? (inp.value.match(/\s*\((?:fixo\s+)?\d+\s*\/\s*\d+\)\s*$/i) || [''])[0] : '';
+            inp.value = d.descricao + suf;
+            inp.dispatchEvent(new Event('change', { bubbles: true }));
+            fechar();
+        }
+
+        inp.addEventListener('focus', abrir);
+        inp.addEventListener('click', () => { if (!aberto) abrir(); });
+        inp.addEventListener('input', () => { ativo = -1; if (!aberto) abrir(); else render(); });
+        inp.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== inp) fechar(); }, 150));
+        inp.addEventListener('keydown', e => {
+            if (!aberto && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { abrir(); e.preventDefault(); return; }
+            if (!aberto) return;
+            if (e.key === 'ArrowDown') { ativo = Math.min(itensVis.length - 1, ativo + 1); render(); e.preventDefault(); }
+            else if (e.key === 'ArrowUp') { ativo = Math.max(0, ativo - 1); render(); e.preventDefault(); }
+            else if (e.key === 'Enter' && ativo >= 0) { escolher(ativo); e.preventDefault(); }
+            else if (e.key === 'Escape') { fechar(); e.preventDefault(); e.stopPropagation(); }
+            else if (e.key === 'Tab') fechar();
+        });
+        seta.addEventListener('mousedown', e => { e.preventDefault(); if (aberto) fechar(); else { inp.focus(); abrir(); } });
+        dd.addEventListener('mousedown', async e => {
+            e.preventDefault();   // não tira o foco do campo
+            const del = e.target.closest('[data-del]');
+            if (del) {
+                const d = itensVis[parseInt(del.dataset.del, 10)];
+                if (d) { await ocultarDescricaoPagar(d.id, d.descricao); inp.focus(); render(); }
+                return;
+            }
+            const it = e.target.closest('.desc-ac-item');
+            if (it) escolher(parseInt(it.dataset.i, 10));
+        });
+        const repos = () => { if (aberto) posicionar(); };
+        window.addEventListener('resize', repos);
+        document.addEventListener('scroll', repos, true);
+    }
+
+    function _iniciarCamposDescricaoPagar() {
+        _instalarAutocompleteDescricao('descricaoPagar');
+        _instalarAutocompleteDescricao('editLancDescricao', {
+            manterSufixo: true,
+            ativo: () => (document.getElementById('editLancTipo') || {}).value === 'contas_a_pagar'
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _iniciarCamposDescricaoPagar);
+    else setTimeout(_iniciarCamposDescricaoPagar, 0);
 
     // CONTAS RECEBIDAS
     async function carregarContasRecebidas() {
@@ -7927,23 +8609,9 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         window._dashAnoF = anoF;
         window._dashMesF = mesF;
 
-        // ── Cards de topo: sempre mostram totais globais (sem filtro de busca) ──
-        const recPend = contasReceber.filter(c => c.status === 'pendente');
-        const pagPend = contasPagar.filter(c => c.status === 'pendente');
-        document.getElementById('totalReceber').textContent = 'R$ ' + recPend.reduce((s,c)=>s+parseFloat(c.valor||0),0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-        document.getElementById('countReceber').textContent = recPend.length + ' pendentes';
-        document.getElementById('totalPagar').textContent   = 'R$ ' + pagPend.reduce((s,c)=>s+parseFloat(c.valor||0),0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-        document.getElementById('countPagar').textContent   = pagPend.length + ' pendentes';
-
-        const hoje    = new Date();
-        const mesAtual = String(hoje.getMonth()+1).padStart(2,'0');
-        const anoAtual = String(hoje.getFullYear());
-        const recMes  = contasReceber.filter(c => c.status==='recebido' && c.data_recebimento && c.data_recebimento.startsWith(anoAtual+'-'+mesAtual));
-        const pagMes  = contasPagar.filter(c => c.status==='pago' && c.data_pagamento && c.data_pagamento.startsWith(anoAtual+'-'+mesAtual));
-        document.getElementById('recebidoMes').textContent     = 'R$ ' + recMes.reduce((s,c)=>s+parseFloat(c.valor||0),0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-        document.getElementById('countRecebidoMes').textContent = recMes.length + ' transações';
-        document.getElementById('pagoMes').textContent          = 'R$ ' + pagMes.reduce((s,c)=>s+parseFloat(c.valor||0),0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-        document.getElementById('countPagoMes').textContent     = pagMes.length + ' transações';
+        // ── Painéis Contas a Pagar / Contas a Receber (seguem o filtro de ano/mês) ──
+        const hoje = new Date();
+        renderizarContasPRDash(contasReceber, contasPagar, anoF, mesF);
 
         // ── Aplicar filtros para tabelas e gauges ──
         function aplicarFiltrosConta(lista, tipoData, statusAlvo) {
@@ -8169,100 +8837,159 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             }
         }
 
-        // ── SVG Gauge: semicírculo de 180°, centro na base ─────────────────
-        // viewBox: 0 0 160 100  |  cx=80, cy=90, r=70, stroke=14
-        // O semicírculo vai de 180° (esquerda) até 0° (direita)
-        // angulo em radianos: 180°=PI → 0°=0  ⟹ varredura = progress × PI (da esquerda para a direita)
-        const R   = 68;   // raio do arco
-        const SW  = 13;   // stroke-width
-        const CX  = 80;   // centro X
-        const CY  = 90;   // centro Y — na base do viewBox para semicírculo visível
-        const VW  = 160;
-        const VH  = 100;
-
-        // Ponto no arco para um dado ângulo em graus (0°=direita, 180°=esquerda)
-        const ptArc = (deg) => {
-            const rad = deg * Math.PI / 180;
-            return { x: CX + R * Math.cos(rad), y: CY - R * Math.sin(rad) };
-        };
-
-        // Arco SVG de startDeg até endDeg (anti-horário, 0 a 180)
-        const arcPath = (startDeg, endDeg, r) => {
-            const s = ptArc(startDeg);
-            const e = ptArc(endDeg);
-            const span = endDeg - startDeg;
-            const large = span > 180 ? 1 : 0;
-            // sweep=0: sentido anti-horário quando y aumenta para baixo → usamos sweep=1 pois vamos de 0→180 (esquerda para direita vai de 180→0 em graus matemáticos)
-            return `M ${s.x.toFixed(2)} ${s.y.toFixed(2)} A ${r} ${r} 0 ${large} 0 ${e.x.toFixed(2)} ${e.y.toFixed(2)}`;
-        };
-
-        // Trilha: 0° a 180° (direita → esquerda = sentido CCW no padrão SVG)
-        const trackD = arcPath(0, 180, R);
+        const fPct = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+        const ajudas = { 'Receita Bruta': 'Base do período (sem meta)', 'CPV %': '% da receita líquida', 'Lucro Bruto %': 'Receita líquida − CPV',
+                         'Desp. Adm %': '% da receita líquida', 'EBITDA %': 'Antes do resultado financeiro', 'Lucro Líq. %': 'Resultado / receita líquida' };
+        const titulos = { 'Receita Bruta': 'Receita Bruta', 'CPV %': 'CPV', 'Lucro Bruto %': 'Margem Bruta', 'Desp. Adm %': 'Despesas ADM', 'EBITDA %': 'Margem EBITDA', 'Lucro Líq. %': 'Margem Líquida' };
 
         container.innerHTML = metricas.map(m => {
-            // valor ausente (sem base de cálculo) é diferente de valor zero
             const indefinido = m.unidade === '%' && (m.valor === null || isNaN(m.valor) || !isFinite(m.valor));
-            const val      = indefinido ? 0 : (isNaN(m.valor) || !isFinite(m.valor) ? 0 : m.valor);
-            const isOK     = (m.meta === null || indefinido) ? true : (m.positivo ? val >= m.meta : val <= m.meta);
-            const cor      = indefinido ? '#bbb' : (m.meta === null ? m.cor : (isOK ? '#28a745' : '#dc3545'));
-
-            // progress 0→1 mapeado para 0°→180° no gauge
-            let progress = 0;
-            if (m.unidade === '%') {
-                progress = indefinido ? 0 : Math.min(Math.max(val / 100, 0), 1);
+            const val = indefinido ? 0 : (isNaN(m.valor) || !isFinite(m.valor) ? 0 : m.valor);
+            const temMeta = m.meta !== null && m.meta !== undefined && !indefinido;
+            const meta = +m.meta;
+            let cor = 'var(--k-trilha)', status, svg, corSvg = '#c4c4c9';
+            if (m.unidade === 'R$') {
+                // Receita Bruta não tem meta: arco cheio na cor do indicador, só como referência
+                cor = m.cor; corSvg = m.cor;
+                status = `<span class="mg-status vazio">${rb > 0 ? 'Base dos percentuais' : 'Sem receita no período'}</span>`;
+                svg = _velocimetroDash(rb > 0 ? 1 : 0, 0, m.cor, 'piso', false);
+            } else if (indefinido) {
+                status = '<span class="mg-status vazio">Sem base de cálculo</span>';
+                svg = _velocimetroDash(0, 0, corSvg, m.positivo ? 'piso' : 'teto', false);
             } else {
-                // Receita Bruta: visual de 0 até 100% do valor atual (sempre cheio como referência)
-                progress = rb > 0 ? 1 : 0; // mostra cheio pois é valor absoluto, não %
+                const modo = m.positivo ? 'piso' : 'teto';
+                let cls;
+                if (modo === 'piso') cls = val >= meta ? 'ok' : (val >= meta * 0.8 ? 'warn' : 'bad');
+                else cls = val <= meta ? 'ok' : (val <= meta * 1.1 ? 'warn' : 'bad');
+                cor = cls === 'ok' ? '#16a34a' : (cls === 'warn' ? '#d97706' : '#dc2626');
+                const pp = Math.abs(val - meta).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' p.p.';
+                if (cls === 'ok') status = `<span class="mg-status ok">✓ ${modo === 'piso' ? 'Meta atingida' : 'Dentro do teto'}</span>`;
+                else if (modo === 'piso') status = `<span class="mg-status ${cls}">▼ ${pp} abaixo da meta</span>`;
+                else status = `<span class="mg-status ${cls}">▲ ${pp} acima do teto</span>`;
+                const max = modo === 'piso' ? Math.max(meta * 1.5, val * 1.15, 1) : Math.max(meta * 1.6, val * 1.15, 1);
+                svg = _velocimetroDash(val / max, meta / max, cor, modo, true);
             }
-
-            const fillDeg  = progress * 180;   // quantos graus preencher (de 0° até fillDeg)
-            const fillD    = fillDeg > 0.5 ? arcPath(0, fillDeg, R) : '';
-
-            // Exibição do valor
-            const exibVal = m.unidade === 'R$'
-                ? 'R$ ' + Math.abs(val).toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0})
-                : (indefinido ? '—' : val.toFixed(1) + '%');
-
-            const metaStr    = m.meta !== null ? `Meta: ${m.positivo?'≥':'≤'}${m.meta}%` : '';
-            const statusStr  = indefinido ? 'sem base de cálculo' : (m.meta !== null ? (isOK ? '✅ OK' : '⚠️ Fora da meta') : '');
-            const statusCor  = indefinido ? '#999' : (isOK ? '#28a745' : '#dc3545');
-
-            return `<div style="
-                    background:white;
-                    border-radius:16px;
-                    padding:14px 6px 12px;
-                    flex:1 1 0;
-                    min-width:0;
-                    text-align:center;
-                    box-shadow:0 2px 12px rgba(0,0,0,0.08);
-                    border-top:4px solid ${cor};
-                    transition:transform 0.15s,box-shadow 0.15s;
-                    cursor:${m.grupo ? 'pointer' : 'default'};
-                    overflow:hidden;
-                " ${m.grupo ? `onclick="abrirLancamentosDashGrupo('${m.grupo}')" title="Ver os lançamentos que formam este número"` : ''}
-                   onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,0.13)'"
-                   onmouseout="this.style.transform='';this.style.boxShadow='0 2px 12px rgba(0,0,0,0.08)'">
-                <div style="font-size:10.5px;font-weight:700;color:#555;margin-bottom:2px;text-transform:uppercase;letter-spacing:0.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${m.label}${m.grupo ? ' <span style="color:#bbb;">🔍</span>' : ''}</div>
-                <svg viewBox="0 0 ${VW} ${VH}" style="display:block;margin:0 auto;overflow:visible;width:100%;max-width:170px;">
-                    <!-- Trilha de fundo -->
-                    <path d="${trackD}" fill="none" stroke="#f0f0f0" stroke-width="${SW}" stroke-linecap="round"/>
-                    <!-- Halo colorido translúcido -->
-                    <path d="${trackD}" fill="none" stroke="${cor}" stroke-width="${SW}" stroke-linecap="round" opacity="0.12"/>
-                    <!-- Arco preenchido -->
-                    ${fillD ? `<path d="${fillD}" fill="none" stroke="${cor}" stroke-width="${SW}" stroke-linecap="round"/>` : ''}
-                    <!-- Valor principal -->
-                    <text x="${CX}" y="${CY - 20}" text-anchor="middle" font-size="17" font-weight="800" fill="${cor}" font-family="'Segoe UI',sans-serif">${exibVal}</text>
-                    <!-- Meta -->
-                    ${metaStr ? `<text x="${CX}" y="${CY - 4}" text-anchor="middle" font-size="9" fill="#bbb" font-family="'Segoe UI',sans-serif">${metaStr}</text>` : ''}
-                    <!-- Marcadores nas extremidades -->
-                    <circle cx="${ptArc(0).x.toFixed(1)}" cy="${ptArc(0).y.toFixed(1)}" r="4.5" fill="${cor}" opacity="0.3"/>
-                    <circle cx="${ptArc(180).x.toFixed(1)}" cy="${ptArc(180).y.toFixed(1)}" r="4.5" fill="${cor}" opacity="0.3"/>
-                </svg>
-                ${m.meta !== null
-                    ? `<div style="font-size:10px;font-weight:700;color:${statusCor};background:${statusCor}18;border-radius:20px;padding:2px 10px;display:inline-block;margin-top:1px;">${statusStr}</div>`
-                    : '<div style="min-height:20px;"></div>'}
+            const modoTxt = m.unidade === 'R$' ? '' : `<span class="mg-tipo" title="${m.positivo ? 'Meta é piso: quanto maior, melhor' : 'Meta é teto: quanto menor, melhor'}">${m.positivo ? '↑ Piso' : '↓ Teto'}</span>`;
+            const exibVal = m.unidade === 'R$' ? fmtBRL(val) : (indefinido ? '—' : fPct(val));
+            const clique = m.grupo ? ` onclick="abrirLancamentosDashGrupo('${m.grupo}')" title="Ver os lançamentos que formam este número"` : '';
+            return `<div class="mg-card${m.grupo ? ' clicavel' : ''}" style="--mg-cor:${cor}"${clique}>
+                <div class="mg-head"><div class="mg-titulo">${titulos[m.label] || m.label}${m.grupo ? ' <span style="font-size:10px;opacity:.6">🔍</span>' : ''}<span class="mg-ajuda">${ajudas[m.label] || ''}</span></div>${modoTxt}</div>
+                ${svg}
+                <div class="mg-valor"${(m.unidade === '%' && indefinido) ? ' style="color:var(--k-mut)"' : (val < 0 ? ' style="color:#dc2626"' : '')}>${exibVal}</div>
+                ${status}
+                <div class="mg-rodape">
+                    <div class="mg-linha"><span class="mg-rot">Realizado</span><span class="mg-num">${exibVal}</span></div>
+                    <div class="mg-linha"><span class="mg-rot">Meta</span><span class="mg-num">${m.meta === null || m.meta === undefined ? '—' : (m.positivo ? '≥ ' : '≤ ') + fPct(+m.meta)}</span></div>
+                </div>
             </div>`;
         }).join('');
+    }
+
+    // ── Velocímetro SVG: faixas de desempenho, marcador da meta e ponteiro animado ──
+    // valFrac e metaFrac em 0..1; modo 'piso' (maior é melhor) ou 'teto' (menor é melhor).
+    function _velocimetroDash(valFrac, metaFrac, cor, modo, temMeta) {
+        const R = 74, cx = 100, cy = 98, cl = x => Math.max(0, Math.min(1, x || 0));
+        const ang = f => Math.PI * (1 - cl(f)), pt = (f, rr) => [cx + rr * Math.cos(ang(f)), cy - rr * Math.sin(ang(f))];
+        const arc = (f0, f1, rr) => { const [x0, y0] = pt(f0, rr), [x1, y1] = pt(f1, rr); return 'M ' + x0.toFixed(2) + ' ' + y0.toFixed(2) + ' A ' + rr + ' ' + rr + ' 0 0 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2); };
+        let extra = '';
+        if (temMeta) {
+            const m = cl(metaFrac);
+            const zonas = modo === 'teto'
+                ? [[0, m, '#86efac'], [m, Math.min(1, m * 1.1), '#fcd34d'], [Math.min(1, m * 1.1), 1, '#fca5a5']]
+                : [[0, m * 0.8, '#fca5a5'], [m * 0.8, m, '#fcd34d'], [m, 1, '#86efac']];
+            extra += zonas.filter(z => z[1] - z[0] > 0.001).map(z => '<path d="' + arc(z[0], z[1], R + 11) + '" fill="none" stroke="' + z[2] + '" stroke-width="3.5"/>').join('');
+            const [t1x, t1y] = pt(m, R + 16), aM = ang(m), px = Math.cos(aM + Math.PI / 2) * 4.5, py = -Math.sin(aM + Math.PI / 2) * 4.5;
+            const [t2x, t2y] = pt(m, R + 23), [l1x, l1y] = pt(m, R + 7), [l2x, l2y] = pt(m, R - 7);
+            extra += '<line class="mg-tinta" x1="' + l1x.toFixed(1) + '" y1="' + l1y.toFixed(1) + '" x2="' + l2x.toFixed(1) + '" y2="' + l2y.toFixed(1) + '" stroke-width="2.2" stroke-linecap="round"/>'
+                + '<path class="mg-tinta" stroke-width="0" d="M ' + t1x.toFixed(1) + ' ' + t1y.toFixed(1) + ' L ' + (t2x + px).toFixed(1) + ' ' + (t2y + py).toFixed(1) + ' L ' + (t2x - px).toFixed(1) + ' ' + (t2y - py).toFixed(1) + ' Z"/>';
+        }
+        let ticks = '';
+        for (let k = 0; k <= 20; k++) {
+            const f = k / 20, maior = k % 5 === 0, [a1, b1] = pt(f, R - 11), [a2, b2] = pt(f, R - (maior ? 18 : 14));
+            ticks += '<line class="mg-tick' + (maior ? ' maior' : '') + '" x1="' + a1.toFixed(1) + '" y1="' + b1.toFixed(1) + '" x2="' + a2.toFixed(1) + '" y2="' + b2.toFixed(1) + '" stroke-width="' + (maior ? 1.4 : 1) + '"/>';
+        }
+        const prog = cl(valFrac) * 100, rot = (cl(valFrac) * 180 - 90).toFixed(1);
+        const progSvg = prog > 0.3 ? '<path class="mg-prog" d="' + arc(0, 1, R) + '" pathLength="100" fill="none" stroke="' + cor + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="100 100" style="stroke-dashoffset:' + (100 - prog).toFixed(2) + '"/>' : '';
+        const ponteiro = temMeta ? '<g class="mg-needle" style="transform:rotate(' + rot + 'deg)"><path class="mg-tinta" stroke-width="0" d="M -3.2 0 L 0 -' + (R - 8) + ' L 3.2 0 Z"/></g>' : '';
+        return '<svg class="mg-svg" viewBox="0 -2 200 108" aria-hidden="true">' + extra
+            + '<path class="mg-trilha" d="' + arc(0, 1, R) + '" fill="none" stroke-width="12" stroke-linecap="round"/>'
+            + progSvg + ticks
+            + '<g transform="translate(' + cx + ',' + cy + ')">' + ponteiro + '<circle class="mg-tinta" stroke-width="0" r="7"/><circle class="mg-miolo" r="2.6"/></g>'
+            + '</svg>';
+    }
+
+    // ── Painéis Contas a Pagar / Contas a Receber (filtro de ano/mês do dashboard) ──
+    // Total do período = contas com competência no período (sem competência → vencimento).
+    // A pagar/pago e a receber/recebido = contas com VENCIMENTO no período.
+    // Sem filtro de ano/mês = todo o período.
+    function _contasPRPeriodo(anoF, mesF) {
+        const casa = d => {
+            d = String(d || ''); if (d.length < 7) return false;
+            if (anoF && !d.startsWith(anoF)) return false;
+            if (mesF && d.substring(5, 7) !== String(mesF).padStart(2, '0')) return false;
+            return true;
+        };
+        const naComp = c => casa(c.data_competencia || c.data_vencimento);
+        const noVenc = c => casa(c.data_vencimento);
+        return { naComp, noVenc };
+    }
+    function renderizarContasPRDash(contasReceber, contasPagar, anoF, mesF) {
+        const el = document.getElementById('dashContasPR');
+        if (!el) return;
+        const { naComp, noVenc } = _contasPRPeriodo(anoF, mesF);
+        const d = new Date(), hojeISO = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        const soma = arr => arr.reduce((s, c) => s + parseFloat(c.valor || 0), 0);
+        const nomesM = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+        const periodo = mesF ? nomesM[parseInt(mesF, 10) - 1] + ' ' + (anoF || '') : (anoF ? 'Ano ' + anoF : 'Todo o período');
+        const icoPagar   = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>';
+        const icoReceber = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>';
+        const fmt = v => 'R$ ' + (v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const montar = (o) => {
+            const doPer = o.lista.filter(naComp), venc = o.lista.filter(noVenc);
+            const abertos = venc.filter(c => c.status === 'pendente'), quitados = venc.filter(c => c.status === o.statusQuitado);
+            const vencidos = abertos.filter(c => (c.data_vencimento || '') < hojeISO);
+            const aberto = soma(abertos), quitado = soma(quitados), vencido = soma(vencidos), base = aberto + quitado;
+            const pq = base > 0 ? quitado / base * 100 : 0, pa = base > 0 ? 100 - pq : 0;
+            const ir = parte => `abrirLancamentosContasPR('${o.tipo}','${parte}')`;
+            return `<div class="cpr-panel ${o.tipo}">
+                <div class="cpr-head"><div class="cpr-head-l"><div class="cpr-ico">${o.icone}</div>
+                    <div><div class="cpr-titulo">${o.titulo}</div><div class="cpr-sub">${o.sub}</div></div></div>
+                    <span class="cpr-per">${periodo}</span></div>
+                <div class="cpr-hero">
+                    <div class="cpr-hero-l" onclick="${ir('total')}" title="Ver os lançamentos"><div class="cpr-hero-rot">Total do período (competência)</div><div class="cpr-hero-val">${fmt(soma(doPer))}</div></div>
+                    <div class="cpr-qtd" onclick="${ir('total')}" title="Ver os lançamentos"><b>${doPer.length}</b><span>${doPer.length === 1 ? 'conta' : 'contas'}</span></div>
+                </div>
+                <div><div class="cpr-bar-top"><span>${o.rotQuitado}: <b style="color:${o.corQuitado}">${Math.round(pq)}%</b></span><span>${o.rotAberto}: <b style="color:${o.corAberto}">${Math.round(pa)}%</b></span></div>
+                    <div class="cpr-bar" title="${o.rotQuitado} ${fmt(quitado)} · ${o.rotAberto} ${fmt(aberto)}"><i style="width:${pq.toFixed(2)}%;background:${o.corQuitado}"></i><i style="width:${pa.toFixed(2)}%;background:${o.corAberto};opacity:.85"></i></div></div>
+                <div class="cpr-tiles">
+                    <div class="cpr-tile" onclick="${ir('aberto')}" title="Ver os lançamentos"><div class="cpr-tile-rot"><span class="cpr-dot" style="background:${o.corAberto}"></span>${o.rotAberto}</div>
+                        <div class="cpr-tile-val" style="color:${o.corAberto}">${fmt(aberto)}</div>
+                        <div class="cpr-tile-nota${vencido > 0 ? ' alerta' : ''}">${vencido > 0 ? '⚠ ' + fmt(vencido) + ' vencido (' + vencidos.length + ')' : abertos.length + ' conta(s) · nada vencido'}</div></div>
+                    <div class="cpr-tile" onclick="${ir('quitado')}" title="Ver os lançamentos"><div class="cpr-tile-rot"><span class="cpr-dot" style="background:${o.corQuitado}"></span>${o.rotQuitado}</div>
+                        <div class="cpr-tile-val" style="color:${o.corQuitado}">${fmt(quitado)}</div>
+                        <div class="cpr-tile-nota">${quitados.length} conta(s) · por vencimento</div></div>
+                    <div class="cpr-tile" onclick="${ir('soma')}" title="Ver os lançamentos"><div class="cpr-tile-rot"><span class="cpr-dot" style="background:#7e22ce"></span>${o.rotSoma}</div>
+                        <div class="cpr-tile-val" style="color:#7e22ce">${fmt(base)}</div>
+                        <div class="cpr-tile-nota">${o.rotAberto} + ${o.rotQuitado}</div></div>
+                </div>
+            </div>`;
+        };
+        el.innerHTML =
+            montar({ tipo: 'pagar', icone: icoPagar, titulo: 'Contas a Pagar', sub: 'Compras e despesas do período', lista: contasPagar || [], statusQuitado: 'pago',
+                     rotAberto: 'A Pagar', corAberto: '#dc2626', rotQuitado: 'Pago', corQuitado: '#16a34a', rotSoma: 'Falta a Pagar/Pago' }) +
+            montar({ tipo: 'receber', icone: icoReceber, titulo: 'Contas a Receber', sub: 'Vendas e recebimentos do período', lista: contasReceber || [], statusQuitado: 'recebido',
+                     rotAberto: 'A Receber', corAberto: '#d97706', rotQuitado: 'Recebido', corQuitado: '#16a34a', rotSoma: 'Falta a Receber/Recebido' });
+    }
+    // Clique nos painéis → abre a lista de lançamentos com o mesmo critério do número
+    function abrirLancamentosContasPR(tipo, parte) {
+        const { naComp, noVenc } = _contasPRPeriodo(window._dashAnoF || '', window._dashMesF || '');
+        const rec = tipo === 'receber', lista = (rec ? _dashContasRec : _dashContasPag) || [], quit = rec ? 'recebido' : 'pago';
+        let contas, titulo;
+        if (parte === 'total')       { contas = lista.filter(naComp); titulo = (rec ? 'Contas a receber' : 'Contas a pagar') + ' — competência no período'; }
+        else if (parte === 'aberto') { contas = lista.filter(c => noVenc(c) && c.status === 'pendente'); titulo = (rec ? 'A receber' : 'A pagar') + ' — vencimento no período'; }
+        else if (parte === 'quitado'){ contas = lista.filter(c => noVenc(c) && c.status === quit); titulo = (rec ? 'Recebido' : 'Pago') + ' — vencimento no período'; }
+        else                         { contas = lista.filter(c => noVenc(c) && (c.status === 'pendente' || c.status === quit)); titulo = (rec ? 'A receber + recebido' : 'A pagar + pago') + ' — vencimento no período'; }
+        abrirModalLancamentosGen(titulo, _rowsDeContas(contas, rec ? 'receber' : 'pagar'), { parteLabel: rec ? 'Cliente' : 'Despesas/Fornecedor' });
     }
 
     // Clique num indicador do dashboard → mostra os lançamentos que formam o número.
@@ -8846,8 +9573,10 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             else if (pageId === 'relatorio-receber') carregarRelatorioReceber();
             else if (pageId === 'relatorio-pagar') carregarRelatorioPagar();
             else if (pageId === 'dfc') carregarDFC();
-            else if (pageId === 'dre') carregarDRE();
+            else if (pageId === 'dre') { _aplicarFonteDRE(); carregarDRE(); }
             else if (pageId === 'analise-categorias') carregarAnaliseCategorias();
+            else if (pageId === 'analise-fornecedores') carregarAnaliseFornecedores();
+            else if (pageId === 'backup') renderizarTelaBackup();
             else if (pageId === 'fcp') carregarFCP();
             else if (pageId === 'fcd') carregarFCD();
             else if (pageId === 'bancos') carregarBancos();
@@ -11440,6 +12169,25 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             }
         }
 
+        // Teste 3: limite de 1000 linhas — confere se TODAS as linhas de cada
+        // tabela chegam à tela (total informado pelo banco x linhas recebidas)
+        resultados.push('');
+        resultados.push('\ud83d\udcca Limite de 1000 linhas por consulta (pagina\u00e7\u00e3o):');
+        for (const t of ['contas_a_pagar', 'contas_a_receber', 'lancamentos_dre', 'fornecedores', 'categorias']) {
+            try {
+                const op = { contar: true, silencioso: true };
+                await fetchSupabase(t, 'GET', null, 'select=id&limit=1', false, true, op);
+                if (typeof op.total !== 'number') { resultados.push('&nbsp;&nbsp;\u26a0\ufe0f "' + t + '": o banco n\u00e3o informou o total (HTTP ' + (op.status || '?') + ').'); continue; }
+                const todas = await fetchSupabase(t, 'GET', null, 'select=id');
+                const qtd = todas ? todas.length : 0;
+                resultados.push(qtd === op.total
+                    ? '&nbsp;&nbsp;\u2705 "' + t + '": ' + op.total + ' registro(s) no banco, ' + qtd + ' carregado(s) \u2014 nada oculto' + (op.total > 1000 ? ' (' + Math.ceil(op.total / 1000) + ' p\u00e1ginas)' : '')
+                    : '&nbsp;&nbsp;\u274c "' + t + '": ' + op.total + ' no banco, mas s\u00f3 ' + qtd + ' carregado(s)!');
+            } catch (e) {
+                resultados.push('&nbsp;&nbsp;\u274c "' + t + '": ' + e.message);
+            }
+        }
+
         if (_ultimoErroSupabase) {
             resultados.push('');
             resultados.push('\ud83d\udccb \u00daltimo erro registrado: HTTP ' + _ultimoErroSupabase.status);
@@ -13730,62 +14478,106 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                 : compacto(td.innerText)));
         });
 
-        // Fonte e largura da descrição conforme o nº de colunas e a orientação
+        // ── Colunas em blocos: cada mês = valor (+ coluna %). Se os números não
+        // couberem inteiros na letra escolhida, os meses são divididos em partes
+        // (ex.: Jan–Jun e Jul–Dez + Acumulado), uma abaixo da outra — nenhum
+        // valor fica cortado com "...".
         const nCols = head[0].length;
         const util = W - 2 * M;
-        const fonte = paisagem
+        const fonteBase = paisagem
             ? (nCols > 24 ? 5.0 : nCols > 18 ? 5.8 : nCols > 12 ? 6.8 : nCols > 6 ? 7.8 : 9)
             : (nCols > 24 ? 3.9 : nCols > 18 ? 4.5 : nCols > 12 ? 5.4 : nCols > 6 ? 6.8 : 8.5);
-        const larguraDesc = Math.min(70, Math.max(30, util * (nCols > 18 ? 0.16 : nCols > 10 ? 0.2 : 0.32)));
-        const restante = util - larguraDesc;
+        const fonteDesejada = fonteBase * _fatorFonteDRE();
+        const blocos = [];
+        for (let i = 1; i < nCols; i++) { if (!colPct[i] || !blocos.length) blocos.push([i]); else blocos[blocos.length - 1].push(i); }
         const pesoPct = 0.55;
-        const nPct = colPct.filter(Boolean).length, nVal = nCols - 1 - nPct;
-        const wVal = restante / (nVal + nPct * pesoPct), wPct = wVal * pesoPct;
-        const colStyles = { 0: { cellWidth: larguraDesc, halign: 'left' } };
-        for (let i = 1; i < nCols; i++) colStyles[i] = { cellWidth: colPct[i] ? wPct : wVal, halign: 'right' };
-
-        doc.autoTable({
-            head, body, startY: y0,
-            margin: { left: M, right: M, top: 14, bottom: 14 },
-            tableWidth: util,
-            theme: 'plain',
-            styles: { font: 'helvetica', fontSize: fonte, cellPadding: { top: 1.3, right: 1.2, bottom: 1.3, left: 1.2 }, overflow: 'ellipsize', valign: 'middle', textColor: C.grafite },
-            headStyles: { fillColor: C.grafite, textColor: 255, fontStyle: 'bold', halign: 'right', fontSize: fonte },
-            columnStyles: colStyles,
-            didParseCell: function (data) {
-                const st = data.cell.styles;
-                if (data.section === 'head') { if (data.column.index === 0) st.halign = 'left'; if (colPct[data.column.index]) st.fillColor = [80, 88, 100]; return; }
-                const m = meta[data.row.index];
-                if (m.tipo === 'sub') { st.fontSize = Math.max(fonte - 0.7, 3.6); st.textColor = C.cinzaTxt; if (data.column.index === 0) st.cellPadding = { top: 1, bottom: 1, left: 5, right: 1.2 }; }
-                if (m.tipo === 'subtotal') { st.fontStyle = 'bold'; st.fillColor = C.cinzaFundo; }
-                if (m.tipo === 'final') { st.fontStyle = 'bold'; st.fillColor = C.laranjaClaro; st.cellPadding = { top: 2, bottom: 2, left: 1.2, right: 1.2 }; }
-                if (data.column.index === 0) return;
-                const txt = String(data.cell.raw || '');
-                if (colPct[data.column.index]) { st.textColor = [150, 150, 150]; st.fontSize = Math.max(st.fontSize - 0.6, 3.5); st.fontStyle = 'normal'; return; }
-                if (txt === '-') { st.textColor = [185, 185, 185]; return; }
-                const neg = m.neg[data.column.index];
-                st.textColor = neg ? (m.tipo === 'sub' ? [205, 110, 118] : C.vermelho) : (m.tipo === 'sub' ? [96, 160, 110] : C.verde);
-                // coluna acumulada (última de valor) em negrito
-                if (data.column.index === nCols - 2 && colPct[nCols - 1]) st.fontStyle = 'bold';
-            },
-            didDrawCell: function (data) {
-                if (data.section !== 'body') return;
-                const m = meta[data.row.index], c = data.cell;
-                if (m.tipo === 'subtotal' || m.tipo === 'final') {
-                    doc.setLineWidth(m.tipo === 'final' ? 0.45 : 0.2);
-                    doc.setDrawColor.apply(doc, m.tipo === 'final' ? C.laranja : [190, 194, 200]);
-                    doc.line(c.x, c.y, c.x + c.width, c.y);
-                    if (m.tipo === 'final') doc.line(c.x, c.y + c.height, c.x + c.width, c.y + c.height);
-                } else {
-                    doc.setLineWidth(0.12); doc.setDrawColor(236, 238, 241);
-                    doc.line(c.x, c.y + c.height, c.x + c.width, c.y + c.height);
-                }
+        const layout = (cols, f) => {
+            const n = cols.length + 1;
+            const larguraDesc = Math.min(70, Math.max(30, util * (n > 18 ? 0.16 : n > 10 ? 0.2 : 0.32)));
+            const nP = cols.filter(i => colPct[i]).length, nV = cols.length - nP;
+            const wVal = (util - larguraDesc) / (nV + nP * pesoPct), wPct = wVal * pesoPct;
+            doc.setFont('helvetica', 'bold');
+            let cabe = true;
+            for (const i of cols) {
+                doc.setFontSize(colPct[i] ? Math.max(f - 0.6, 3.5) : f);
+                const larg = (colPct[i] ? wPct : wVal) - 2.5;
+                for (const t of [head[0][i]].concat(body.map(r => r[i]))) if (doc.getTextWidth(String(t || '')) > larg) { cabe = false; break; }
+                if (!cabe) break;
             }
+            return { cols, larguraDesc, wVal, wPct, cabe };
+        };
+        let partes = null;
+        const maxK = Math.min(6, blocos.length);
+        for (let k = 1; k <= maxK; k++) {
+            const tam = Math.ceil(blocos.length / k), ps = [];
+            for (let j = 0; j < blocos.length; j += tam) ps.push(layout([].concat(...blocos.slice(j, j + tam)), fonteDesejada));
+            if (ps.every(p => p.cabe) || k === maxK) { partes = ps; break; }
+        }
+        let fonte = fonteDesejada;
+        while (fonte > 3.5 && !partes.every(p => layout(p.cols, fonte).cabe)) fonte = Math.round((fonte - 0.1) * 10) / 10;
+
+        let yParte = y0;
+        partes.forEach((P, idx) => {
+            const cols = P.cols;
+            const orig = c => c === 0 ? 0 : cols[c - 1];
+            const colStyles = { 0: { cellWidth: P.larguraDesc, halign: 'left', overflow: 'linebreak' } };
+            cols.forEach((i, j) => { colStyles[j + 1] = { cellWidth: colPct[i] ? P.wPct : P.wVal, halign: 'right' }; });
+            if (partes.length > 1) {
+                const rotulos = cols.filter(i => !colPct[i]).map(i => head[0][i]);
+                if (yParte > doc.internal.pageSize.getHeight() - 40) { doc.addPage(); yParte = 16; }
+                doc.setFont('helvetica', 'bold'); doc.setFontSize(Math.min(11, 8.5 * Math.max(1, _fatorFonteDRE() * 0.85))); doc.setTextColor.apply(doc, C.laranja);
+                doc.text(_pdfTxt('Parte ' + (idx + 1) + ' de ' + partes.length + ' — ' + rotulos[0] + (rotulos.length > 1 ? ' a ' + rotulos[rotulos.length - 1] : '')), M, yParte + 1);
+                yParte += 3;
+            }
+            doc.autoTable({
+                head: [[head[0][0]].concat(cols.map(i => head[0][i]))],
+                body: body.map(r => [r[0]].concat(cols.map(i => r[i]))),
+                startY: yParte,
+                margin: { left: M, right: M, top: 14, bottom: 14 },
+                tableWidth: util,
+                theme: 'plain',
+                styles: { font: 'helvetica', fontSize: fonte, cellPadding: { top: 1.3, right: 1.2, bottom: 1.3, left: 1.2 }, overflow: 'ellipsize', valign: 'middle', textColor: C.grafite },
+                headStyles: { fillColor: C.grafite, textColor: 255, fontStyle: 'bold', halign: 'right', fontSize: fonte },
+                columnStyles: colStyles,
+                didParseCell: function (data) {
+                    const st = data.cell.styles, oc = orig(data.column.index);
+                    if (data.section === 'head') { if (oc === 0) st.halign = 'left'; if (colPct[oc]) st.fillColor = [80, 88, 100]; return; }
+                    const m = meta[data.row.index];
+                    if (m.tipo === 'sub') { st.fontSize = Math.max(fonte - 0.7, 3.6); st.textColor = C.cinzaTxt; if (oc === 0) st.cellPadding = { top: 1, bottom: 1, left: 5, right: 1.2 }; }
+                    if (m.tipo === 'subtotal') { st.fontStyle = 'bold'; st.fillColor = C.cinzaFundo; }
+                    if (m.tipo === 'final') { st.fontStyle = 'bold'; st.fillColor = C.laranjaClaro; st.cellPadding = { top: 2, bottom: 2, left: 1.2, right: 1.2 }; }
+                    if (oc === 0) return;
+                    const txt = String(data.cell.raw || '');
+                    if (colPct[oc]) { st.textColor = [150, 150, 150]; st.fontSize = Math.max(st.fontSize - 0.6, 3.5); st.fontStyle = 'normal'; return; }
+                    if (txt === '-') { st.textColor = [185, 185, 185]; return; }
+                    const neg = m.neg[oc];
+                    st.textColor = neg ? (m.tipo === 'sub' ? [205, 110, 118] : C.vermelho) : (m.tipo === 'sub' ? [96, 160, 110] : C.verde);
+                    // coluna acumulada (última de valor) em negrito
+                    if (oc === nCols - 2 && colPct[nCols - 1]) st.fontStyle = 'bold';
+                },
+                didDrawCell: function (data) {
+                    if (data.section !== 'body') return;
+                    const m = meta[data.row.index], c = data.cell;
+                    if (m.tipo === 'subtotal' || m.tipo === 'final') {
+                        doc.setLineWidth(m.tipo === 'final' ? 0.45 : 0.2);
+                        doc.setDrawColor.apply(doc, m.tipo === 'final' ? C.laranja : [190, 194, 200]);
+                        doc.line(c.x, c.y, c.x + c.width, c.y);
+                        if (m.tipo === 'final') doc.line(c.x, c.y + c.height, c.x + c.width, c.y + c.height);
+                    } else {
+                        doc.setLineWidth(0.12); doc.setDrawColor(236, 238, 241);
+                        doc.line(c.x, c.y + c.height, c.x + c.width, c.y + c.height);
+                    }
+                }
+            });
+            yParte = doc.lastAutoTable.finalY + 7;
         });
 
-        const yN = doc.lastAutoTable.finalY + 4;
+        let yN = doc.lastAutoTable.finalY + 4;
+        if (yN > doc.internal.pageSize.getHeight() - 16) { doc.addPage(); yN = 16; }
         doc.setFont('helvetica', 'italic'); doc.setFontSize(6.6); doc.setTextColor.apply(doc, C.cinzaTxt);
-        doc.text(_pdfTxt('Valores em R$. Entre parênteses: negativos. Colunas % sobre a Receita Bruta do mês.' + (paisagem ? '' : '  Dica: com muitos meses, a orientação Paisagem fica mais legível.')), M, Math.min(yN, doc.internal.pageSize.getHeight() - 12));
+        doc.text(doc.splitTextToSize(_pdfTxt('Valores em R$. Entre parênteses: negativos. Colunas % sobre a Receita Bruta do mês.' +
+            (partes.length > 1 ? '  Meses divididos em ' + partes.length + ' partes para os valores caberem inteiros na letra escolhida.' : '') +
+            (fonte < fonteDesejada - 0.05 ? '  Letra reduzida para caber — use Paisagem para letra maior.' : '')), util), M, yN);
 
         _pdfRodapeProf(doc, 'DRE Mensal — ' + (ano || 'todos') + '  ·  ' + empresaTxt);
         doc.save('DRE_Mensal_' + (ano || 'todos') + '_' + (paisagem ? 'paisagem' : 'retrato') + '.pdf');
@@ -15096,9 +15888,881 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
     }
 
 
+
+
+    // ================================================================
+    // BACKUP — pasta vinculada + horários
+    // ----------------------------------------------------------------
+    // • Pasta: escolhida com o seletor de pastas do navegador (Chrome/Edge,
+    //   File System Access API). A "chave" da pasta fica guardada no
+    //   IndexedDB deste navegador; a configuração, no localStorage.
+    // • Horários/dias: o agendador confere a cada 30 s. Se o sistema estava
+    //   fechado no horário, o backup sai assim que ele for aberto no mesmo dia.
+    // • Conteúdo: TODAS as tabelas (leitura sem padronização, como estão no
+    //   banco) + configurações de tela "cap_*" deste navegador.
+    // • Sem pasta (ou navegador sem suporte): o arquivo vai para Downloads.
+    // ================================================================
+    const _BK_TABELAS = ['contas_a_pagar', 'contas_a_receber', 'lancamentos_dre', 'categorias', 'subcategorias',
+        'produtos', 'fornecedores', 'clientes', 'bancos', 'empresas', 'descricoes_pagar'];
+    const _BK_OPCIONAIS = ['descricoes_pagar'];   // podem ainda não existir no banco
+    const _BK_DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    const _BK_PADRAO = { ativo: false, horarios: ['12:00', '18:00'], dias: [1, 2, 3, 4, 5, 6], formato: 'ambos', manter: 30 };
+    const _BK_ARQ_RE = /^kasatex_backup_\d{4}-\d{2}-\d{2}_\d{2}h\d{2}(?:_\d+)?\.(json|xlsx)$/;
+    let _bkPasta = null;            // FileSystemDirectoryHandle
+    let _bkEmAndamento = false;
+    let _bkTimer = null;
+    let _bkUltimaFalha = 0;
+
+    // ── Armazenamento ──────────────────────────────────────────────
+    function _bkCfg() {
+        try { return Object.assign({}, _BK_PADRAO, JSON.parse(localStorage.getItem('cap_backup_cfg') || '{}')); }
+        catch (e) { return Object.assign({}, _BK_PADRAO); }
+    }
+    function _bkSalvarCfg(c) { try { localStorage.setItem('cap_backup_cfg', JSON.stringify(c)); } catch (e) {} }
+    function _bkHist() { try { return JSON.parse(localStorage.getItem('cap_backup_hist') || '[]'); } catch (e) { return []; } }
+    function _bkAddHist(item) {
+        const h = _bkHist(); h.unshift(item);
+        try { localStorage.setItem('cap_backup_hist', JSON.stringify(h.slice(0, 40))); } catch (e) {}
+    }
+    function _bkFeitos() { try { return JSON.parse(localStorage.getItem('cap_backup_feitos') || '{}'); } catch (e) { return {}; } }
+    function _bkMarcarFeitos(chaves) {
+        const f = _bkFeitos();
+        chaves.forEach(k => f[k] = Date.now());
+        const limite = Date.now() - 8 * 86400000;
+        Object.keys(f).forEach(k => { if (f[k] < limite) delete f[k]; });
+        try { localStorage.setItem('cap_backup_feitos', JSON.stringify(f)); } catch (e) {}
+    }
+    function _bkIdb(modo, fn) {
+        return new Promise((res, rej) => {
+            if (!window.indexedDB) return res(null);
+            const r = indexedDB.open('kasatex_backup', 1);
+            r.onupgradeneeded = () => r.result.createObjectStore('cfg');
+            r.onerror = () => rej(r.error);
+            r.onsuccess = () => {
+                const tx = r.result.transaction('cfg', modo), st = tx.objectStore('cfg');
+                const q = fn(st);
+                tx.oncomplete = () => res(q && 'result' in q ? q.result : null);
+                tx.onerror = () => rej(tx.error);
+            };
+        });
+    }
+    async function _bkCarregarPasta() {
+        try { _bkPasta = await _bkIdb('readonly', st => st.get('pasta')) || null; } catch (e) { _bkPasta = null; }
+        return _bkPasta;
+    }
+    async function _bkPermissao(pedir) {
+        if (!_bkPasta || !_bkPasta.queryPermission) return 'sem-pasta';
+        try {
+            let p = await _bkPasta.queryPermission({ mode: 'readwrite' });
+            if (p !== 'granted' && pedir) p = await _bkPasta.requestPermission({ mode: 'readwrite' });
+            return p;
+        } catch (e) { return 'erro'; }
+    }
+
+    // ── Pasta ─────────────────────────────────────────────────────
+    async function vincularPastaBackup() {
+        if (!window.showDirectoryPicker) {
+            alert('Este navegador não permite escolher uma pasta.\n\nAbra o sistema no Google Chrome ou no Microsoft Edge para vincular a pasta de backup.\nEnquanto isso, os backups são baixados para a pasta Downloads.');
+            return;
+        }
+        try {
+            const h = await window.showDirectoryPicker({ id: 'kasatex-backup', mode: 'readwrite', startIn: 'documents' });
+            const p = await h.requestPermission({ mode: 'readwrite' });
+            if (p !== 'granted') { alert('Sem permissão para gravar nessa pasta.'); return; }
+            _bkPasta = h;
+            await _bkIdb('readwrite', st => st.put(h, 'pasta'));
+            showAlert('Pasta "' + h.name + '" vinculada ao backup.', 'alertBackup', 'success');
+            _bkOcultarBanner();
+            renderizarTelaBackup();
+        } catch (e) {
+            if (e && e.name === 'AbortError') return;   // usuário cancelou
+            alert('Não foi possível vincular a pasta: ' + (e && e.message ? e.message : e));
+        }
+    }
+    async function desvincularPastaBackup() {
+        if (!confirm('Desvincular a pasta de backup?\n\nOs arquivos já gravados nela NÃO são apagados. Os próximos backups irão para a pasta Downloads.')) return;
+        _bkPasta = null;
+        try { await _bkIdb('readwrite', st => st.delete('pasta')); } catch (e) {}
+        renderizarTelaBackup();
+    }
+
+    // ── Geração do backup ─────────────────────────────────────────
+    async function _bkColetar() {
+        const tabelas = {}, contagem = {};
+        for (const t of _BK_TABELAS) {
+            if (_BK_OPCIONAIS.includes(t)) {
+                const op = { silencioso: true };
+                const teste = await fetchSupabase(t, 'GET', null, 'select=id&limit=1', false, true, op);
+                if (teste === null) continue;
+            }
+            const rows = await _buscarBruto(t);
+            if (rows === null) throw new Error('não foi possível ler a tabela "' + t + '"');
+            tabelas[t] = rows;
+            contagem[t] = rows.length;
+        }
+        const configuracoes = {};
+        try {
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.indexOf('cap_') === 0 && k.indexOf('cap_backup_') !== 0) configuracoes[k] = localStorage.getItem(k);
+            }
+        } catch (e) {}
+        return { tabelas, contagem, configuracoes };
+    }
+
+    function _bkNomeBase(d) {
+        const p = n => String(n).padStart(2, '0');
+        return 'kasatex_backup_' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '_' + p(d.getHours()) + 'h' + p(d.getMinutes());
+    }
+
+    async function _bkMontarArquivos(dados, tipo, agora) {
+        const cfg = _bkCfg();
+        const base = _bkNomeBase(agora);
+        const arquivos = [];
+        if (cfg.formato !== 'xlsx') {
+            const payload = {
+                sistema: 'Kasatex — CAP Gestão Financeira', formato_backup: 1,
+                gerado_em: agora.toISOString(), gerado_em_local: agora.toLocaleString('pt-BR'),
+                usuario: usuarioAtual ? usuarioAtual.email : null, tipo: tipo,
+                contagem: dados.contagem, tabelas: dados.tabelas, configuracoes: dados.configuracoes
+            };
+            arquivos.push({ nome: base + '.json', blob: new Blob([JSON.stringify(payload)], { type: 'application/json' }) });
+        }
+        if (cfg.formato !== 'json') {
+            try { if (!window.XLSX && typeof garantirXLSX === 'function') await garantirXLSX(); } catch (e) {}
+            if (window.XLSX) {
+                const wb = XLSX.utils.book_new();
+                const resumo = [['Backup Kasatex — CAP Gestão Financeira'], ['Gerado em', agora.toLocaleString('pt-BR')],
+                    ['Usuário', usuarioAtual ? usuarioAtual.email : '-'], ['Tipo', tipo], [], ['Tabela', 'Registros']]
+                    .concat(Object.keys(dados.contagem).map(t => [t, dados.contagem[t]]));
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(resumo), 'Resumo');
+                Object.keys(dados.tabelas).forEach(t => {
+                    const rows = dados.tabelas[t];
+                    const ws = rows.length ? XLSX.utils.json_to_sheet(rows) : XLSX.utils.aoa_to_sheet([['(sem registros)']]);
+                    XLSX.utils.book_append_sheet(wb, ws, t.slice(0, 31));
+                });
+                const buf = XLSX.write(wb, { type: 'array', bookType: 'xlsx', compression: true });
+                arquivos.push({ nome: base + '.xlsx', blob: new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }) });
+            } else if (cfg.formato === 'xlsx') {
+                throw new Error('biblioteca de Excel não carregada');
+            }
+        }
+        return arquivos;
+    }
+
+    async function _bkGravarNaPasta(arquivos) {
+        for (const a of arquivos) {
+            let nome = a.nome, n = 1;
+            // não sobrescreve um backup do mesmo minuto
+            while (true) {
+                try { await _bkPasta.getFileHandle(nome); nome = a.nome.replace(/\.(json|xlsx)$/, '_' + (++n) + '.$1'); }
+                catch (e) { break; }
+            }
+            const fh = await _bkPasta.getFileHandle(nome, { create: true });
+            const w = await fh.createWritable();
+            await w.write(a.blob);
+            await w.close();
+            a.nome = nome;
+        }
+    }
+
+    function _bkBaixar(arquivos) {
+        arquivos.forEach((a, i) => setTimeout(() => {
+            const url = URL.createObjectURL(a.blob);
+            const link = document.createElement('a');
+            link.href = url; link.download = a.nome;
+            document.body.appendChild(link); link.click(); link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+        }, i * 400));
+    }
+
+    // Mantém só os N backups mais recentes na pasta (0 = todos)
+    async function _bkLimparAntigos() {
+        const manter = parseInt(_bkCfg().manter, 10) || 0;
+        if (!manter || !_bkPasta || !_bkPasta.entries) return 0;
+        const porBase = {};
+        for await (const [nome, h] of _bkPasta.entries()) {
+            if (h.kind !== 'file' || !_BK_ARQ_RE.test(nome)) continue;
+            const base = nome.replace(/(_\d+)?\.(json|xlsx)$/, '');
+            (porBase[base] = porBase[base] || []).push(nome);
+        }
+        const bases = Object.keys(porBase).sort().reverse();
+        let apagados = 0;
+        for (const b of bases.slice(manter)) {
+            for (const nome of porBase[b]) { try { await _bkPasta.removeEntry(nome); apagados++; } catch (e) {} }
+        }
+        return apagados;
+    }
+
+    // tipo: 'manual' | 'automático'. Retorna true se gravou/baixou.
+    async function executarBackup(tipo) {
+        if (_bkEmAndamento) { showAlert('Já existe um backup em andamento…', 'alertBackup', 'error'); return false; }
+        if (!tokenAtual()) { alert('Faça login para fazer o backup.'); return false; }
+        // Mais de uma aba aberta: só uma faz o backup automático
+        if (tipo !== 'manual') {
+            try {
+                const trava = parseInt(localStorage.getItem('cap_backup_trava') || '0', 10);
+                if (Date.now() - trava < 120000) return false;
+                localStorage.setItem('cap_backup_trava', String(Date.now()));
+            } catch (e) {}
+        }
+        _bkEmAndamento = true;
+        const btn = document.getElementById('btnBackupAgora');
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ Gerando backup…'; }
+        const agora = new Date();
+        const reg = { quando: agora.toISOString(), tipo, destino: '', arquivos: [], registros: 0, tamanho: 0, ok: false, erro: '' };
+        try {
+            // Pasta vinculada: confere a permissão ANTES de ler o banco
+            let usarPasta = false;
+            if (_bkPasta) {
+                const perm = await _bkPermissao(tipo === 'manual');
+                if (perm === 'granted') usarPasta = true;
+                else if (tipo !== 'manual') {
+                    _bkMostrarBanner();
+                    return false;       // o horário fica pendente até autorizar
+                }
+            }
+            const dados = await _bkColetar();
+            const arquivos = await _bkMontarArquivos(dados, tipo, agora);
+            reg.registros = Object.values(dados.contagem).reduce((s, n) => s + n, 0);
+            reg.tamanho = arquivos.reduce((s, a) => s + a.blob.size, 0);
+            if (usarPasta) {
+                await _bkGravarNaPasta(arquivos);
+                reg.destino = 'Pasta: ' + _bkPasta.name;
+                const apagados = await _bkLimparAntigos();
+                if (apagados) reg.obs = apagados + ' arquivo(s) antigo(s) removido(s)';
+            } else {
+                _bkBaixar(arquivos);
+                reg.destino = 'Downloads';
+            }
+            reg.arquivos = arquivos.map(a => a.nome);
+            reg.ok = true;
+            _bkOcultarBanner();
+            showAlert('✅ Backup concluído: ' + reg.registros.toLocaleString('pt-BR') + ' registros → ' + reg.destino, 'alertBackup', 'success');
+            return true;
+        } catch (e) {
+            reg.erro = (e && e.message) ? e.message : String(e);
+            _bkUltimaFalha = Date.now();
+            console.error('Backup:', e);
+            if (tipo === 'manual') alert('❌ O backup falhou: ' + reg.erro);
+            return false;
+        } finally {
+            if (reg.ok || reg.erro) _bkAddHist(reg);
+            _bkEmAndamento = false;
+            try { localStorage.removeItem('cap_backup_trava'); } catch (e) {}
+            if (btn) { btn.disabled = false; btn.textContent = '💾 Fazer backup agora'; }
+            if (document.getElementById('backup') && document.getElementById('backup').classList.contains('active')) renderizarTelaBackup();
+        }
+    }
+
+    // ── Agendador ─────────────────────────────────────────────────
+    function _bkHojeStr(d) { const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+    function _bkPendentesHoje() {
+        const cfg = _bkCfg(), agora = new Date();
+        if (!cfg.ativo || !cfg.horarios.length || !cfg.dias.includes(agora.getDay())) return [];
+        const feitos = _bkFeitos(), hoje = _bkHojeStr(agora), hm = agora.getHours() * 60 + agora.getMinutes();
+        return cfg.horarios.filter(h => {
+            const [H, M] = h.split(':').map(Number);
+            return H * 60 + M <= hm && !feitos[hoje + ' ' + h];
+        }).map(h => hoje + ' ' + h);
+    }
+    async function _bkVerificarAgenda() {
+        if (!tokenAtual() || _bkEmAndamento) return;
+        if (Date.now() - _bkUltimaFalha < 10 * 60000) return;   // falhou há pouco: tenta de novo em 10 min
+        const pend = _bkPendentesHoje();
+        if (!pend.length) return;
+        const ok = await executarBackup('automático');
+        if (ok) _bkMarcarFeitos(pend);   // vários horários perdidos no dia = um backup só
+    }
+    async function iniciarAgendadorBackup() {
+        if (_bkTimer) return;
+        await _bkCarregarPasta();
+        _bkTimer = setInterval(_bkVerificarAgenda, 30000);
+        setTimeout(_bkVerificarAgenda, 8000);   // horário perdido com o sistema fechado
+    }
+    function _bkProximo() {
+        const cfg = _bkCfg();
+        if (!cfg.ativo || !cfg.horarios.length || !cfg.dias.length) return null;
+        const agora = new Date(), feitos = _bkFeitos();
+        for (let d = 0; d < 8; d++) {
+            const dia = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + d);
+            if (!cfg.dias.includes(dia.getDay())) continue;
+            for (const h of cfg.horarios.slice().sort()) {
+                const [H, M] = h.split(':').map(Number);
+                const t = new Date(dia.getFullYear(), dia.getMonth(), dia.getDate(), H, M);
+                if (d === 0 && feitos[_bkHojeStr(dia) + ' ' + h]) continue;
+                if (t > agora || (d === 0 && !feitos[_bkHojeStr(dia) + ' ' + h])) return t;
+            }
+        }
+        return null;
+    }
+
+    // Aviso quando o navegador pede nova autorização da pasta (comum após reabrir o Chrome)
+    function _bkMostrarBanner() {
+        const txt = '💾 Está na hora do backup, mas o navegador precisa que você autorize de novo a pasta "' + (_bkPasta ? _bkPasta.name : '') + '".';
+        const av = document.getElementById('bkAvisoPermissao');
+        if (av) { av.style.display = 'flex'; av.innerHTML = '<span>' + _escHtml(txt) + '</span><button type="button" class="btn btn-primary btn-small" onclick="autorizarPastaEExecutar()">Autorizar e fazer backup</button>'; }
+        if (document.getElementById('bkBanner')) return;
+        const b = document.createElement('div');
+        b.id = 'bkBanner'; b.className = 'bk-banner';
+        b.innerHTML = '<span>' + _escHtml(txt) + '</span><button type="button" class="btn btn-primary btn-small" onclick="autorizarPastaEExecutar()">Autorizar e fazer backup</button>' +
+            '<button type="button" onclick="this.parentNode.remove()" style="border:none;background:none;font-size:18px;cursor:pointer;color:#664d03;">&times;</button>';
+        document.body.appendChild(b);
+    }
+    function _bkOcultarBanner() {
+        const b = document.getElementById('bkBanner'); if (b) b.remove();
+        const av = document.getElementById('bkAvisoPermissao'); if (av) av.style.display = 'none';
+    }
+    async function autorizarPastaEExecutar() {
+        const p = await _bkPermissao(true);
+        if (p !== 'granted') { alert('A pasta não foi autorizada. O backup continua pendente.'); return; }
+        _bkOcultarBanner();
+        const pend = _bkPendentesHoje();
+        const ok = await executarBackup('automático');
+        if (ok && pend.length) _bkMarcarFeitos(pend);
+    }
+
+    // ── Tela ──────────────────────────────────────────────────────
+    function salvarConfigBackup() {
+        const c = _bkCfg();
+        const estavaAtivo = !!c.ativo;
+        const at = document.getElementById('bkAtivo'); if (at) c.ativo = at.checked;
+        const fm = document.getElementById('bkFormato'); if (fm) c.formato = fm.value;
+        const mt = document.getElementById('bkManter'); if (mt) c.manter = parseInt(mt.value, 10) || 0;
+        _bkSalvarCfg(c);
+        // Ao ligar, os horários que já passaram hoje não disparam um backup imediato
+        if (c.ativo && !estavaAtivo) _bkMarcarFeitos(_bkPendentesHoje());
+        renderizarTelaBackup();
+    }
+    function adicionarHorarioBackup() {
+        const v = (document.getElementById('bkNovoHorario') || {}).value;
+        if (!/^\d{2}:\d{2}$/.test(v || '')) return;
+        const c = _bkCfg();
+        if (!c.horarios.includes(v)) c.horarios.push(v);
+        c.horarios.sort();
+        _bkSalvarCfg(c);
+        // Horário novo que já passou hoje não dispara backup agora
+        const agora = new Date(), [H, M] = v.split(':').map(Number);
+        if (H * 60 + M <= agora.getHours() * 60 + agora.getMinutes()) _bkMarcarFeitos([_bkHojeStr(agora) + ' ' + v]);
+        renderizarTelaBackup();
+    }
+    function removerHorarioBackup(h) {
+        const c = _bkCfg(); c.horarios = c.horarios.filter(x => x !== h); _bkSalvarCfg(c); renderizarTelaBackup();
+    }
+    function alternarDiaBackup(d) {
+        const c = _bkCfg();
+        c.dias = c.dias.includes(d) ? c.dias.filter(x => x !== d) : c.dias.concat([d]).sort();
+        _bkSalvarCfg(c); renderizarTelaBackup();
+    }
+
+    async function renderizarTelaBackup() {
+        if (!_bkPasta) await _bkCarregarPasta();
+        const cfg = _bkCfg();
+        const info = document.getElementById('bkPastaInfo');
+        if (info) {
+            const btnD = document.getElementById('btnDesvincularBk');
+            if (!window.showDirectoryPicker) {
+                info.className = 'bk-pasta pendente';
+                info.innerHTML = 'Este navegador não permite vincular pasta (use <b>Chrome</b> ou <b>Edge</b>). Os backups vão para a pasta <b>Downloads</b>.';
+                if (btnD) btnD.style.display = 'none';
+            } else if (!_bkPasta) {
+                info.className = 'bk-pasta';
+                info.innerHTML = 'Nenhuma pasta vinculada — os backups vão para a pasta <b>Downloads</b>.';
+                if (btnD) btnD.style.display = 'none';
+            } else {
+                const perm = await _bkPermissao(false);
+                info.className = 'bk-pasta ' + (perm === 'granted' ? 'ok' : 'pendente');
+                info.innerHTML = '📁 <b>' + _escHtml(_bkPasta.name) + '</b><br>' + (perm === 'granted'
+                    ? '✅ Autorizada — os backups são gravados nesta pasta.'
+                    : '⚠️ O navegador pede nova autorização a cada vez que é reaberto. <a href="#" onclick="_bkPermissao(true).then(renderizarTelaBackup);return false;">Autorizar agora</a> (marque "Permitir sempre", se o Chrome oferecer).');
+                if (btnD) btnD.style.display = '';
+            }
+        }
+        const at = document.getElementById('bkAtivo'); if (at) at.checked = !!cfg.ativo;
+        const fm = document.getElementById('bkFormato'); if (fm) fm.value = cfg.formato;
+        const mt = document.getElementById('bkManter'); if (mt) mt.value = String(cfg.manter);
+        const hs = document.getElementById('bkHorarios');
+        if (hs) hs.innerHTML = cfg.horarios.length
+            ? cfg.horarios.map(h => '<span class="bk-hora">🕒 ' + h + '<button type="button" title="Remover" onclick="removerHorarioBackup(\'' + h + '\')">✕</button></span>').join('')
+            : '<span class="bk-dica">Nenhum horário — adicione pelo menos um.</span>';
+        const ds = document.getElementById('bkDias');
+        if (ds) ds.innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => '<label class="' + (cfg.dias.includes(d) ? 'on' : '') + '" onclick="alternarDiaBackup(' + d + ')">' + _BK_DIAS[d] + '</label>').join('');
+        const px = document.getElementById('bkProximo');
+        if (px) {
+            const p = _bkProximo();
+            px.innerHTML = !cfg.ativo ? '⏸️ Backup automático <b>desligado</b>.'
+                : !p ? 'Escolha ao menos um horário e um dia.'
+                : '⏭️ Próximo backup: <b>' + p.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' }) + ' às ' + p.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + '</b>' + (p <= new Date() ? ' (pendente — sai em instantes)' : '');
+        }
+        const tb = document.querySelector('#tabelaHistoricoBackup tbody');
+        if (tb) {
+            const h = _bkHist();
+            const tam = b => b > 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+            tb.innerHTML = h.length ? h.map(r => '<tr><td>' + new Date(r.quando).toLocaleString('pt-BR') + '</td><td>' + _escHtml(r.tipo) + '</td><td>' + _escHtml(r.destino || '-') + '</td>' +
+                '<td style="font-size:12px;">' + (r.arquivos || []).map(_escHtml).join('<br>') + (r.obs ? '<div style="color:#999;">' + _escHtml(r.obs) + '</div>' : '') + '</td>' +
+                '<td style="text-align:right;">' + (r.registros || 0).toLocaleString('pt-BR') + '</td><td style="text-align:right;">' + (r.tamanho ? tam(r.tamanho) : '-') + '</td>' +
+                '<td>' + (r.ok ? '<span class="bk-st-ok">✅ OK</span>' : '<span class="bk-st-erro" title="' + _escHtml(r.erro) + '">❌ ' + _escHtml(r.erro || 'Falhou') + '</span>') + '</td></tr>').join('')
+                : '<tr><td colspan="7" style="text-align:center;color:#999;padding:18px;">Nenhum backup feito neste computador ainda.</td></tr>';
+        }
+    }
+
+    // ================================================================
+    // ANÁLISE DE FORNECEDORES — quanto foi para cada fornecedor, mês a mês
+    // (Jan a Dez), com filtros de ano, mês(es), categoria(s), empresa(s),
+    // situação e base de data. Clique num valor para ver os lançamentos.
+    // PDF em Retrato ou Paisagem, com o mesmo tamanho de letra da tela.
+    // ================================================================
+    const _AF_MESES = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+    const _AF_CAMPO_DATA = { competencia: 'data_competencia', vencimento: 'data_vencimento', pagamento: 'data_pagamento' };
+    const _AF_ROTULO_DATA = { competencia: 'Competência', vencimento: 'Vencimento', pagamento: 'Data do pagamento' };
+
+    function _chaveAnaliseForn(suf) { return 'cap_analise_forn_' + suf + '_' + (usuarioAtual ? usuarioAtual.email : 'guest'); }
+    function _fonteAnaliseForn() {
+        try { const v = parseInt(localStorage.getItem(_chaveAnaliseForn('fonte')), 10); return v >= 80 && v <= 200 ? v : 100; } catch (e) { return 100; }
+    }
+    function _aplicarFonteAnaliseForn() {
+        const f = _fonteAnaliseForn();
+        const t = document.getElementById('tabelaAnaliseFornecedores');
+        if (t) t.style.fontSize = (12.5 * f / 100).toFixed(2) + 'px';
+        const lbl = document.getElementById('fonteAnaliseFornLabel');
+        if (lbl) lbl.textContent = f + '%';
+    }
+    function ajustarFonteAnaliseForn(passo) {
+        const f = Math.min(200, Math.max(80, _fonteAnaliseForn() + passo * 10));
+        try { localStorage.setItem(_chaveAnaliseForn('fonte'), String(f)); } catch (e) {}
+        _aplicarFonteAnaliseForn();
+    }
+
+    // "Jan a Dez", "Mar a Jun", "Jan, Mar, Jul"
+    function _rotuloMesesAF(meses) {
+        if (!meses.length) return '-';
+        if (meses.length === 12) return 'Jan a Dez';
+        if (meses.length === 1) return ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'][meses[0] - 1];
+        const seguidos = meses.every((m, i) => i === 0 || m === meses[i - 1] + 1);
+        return seguidos ? _AF_MESES[meses[0] - 1] + ' a ' + _AF_MESES[meses[meses.length - 1] - 1] : meses.map(m => _AF_MESES[m - 1]).join(', ');
+    }
+
+    function _prepararFiltrosAnaliseForn() {
+        // Categorias (todas, em ordem alfabética; inativas identificadas)
+        const selCat = document.getElementById('filtroCategoriaAnaliseForn');
+        if (selCat) {
+            const cats = (dadosCache.categorias || []).slice().sort((a, b) => (a.nome || '').localeCompare(b.nome || '', 'pt-BR'));
+            _repovoarSelect(selCat, cats, c => c.id, c => (c.nome || '') + (c.ativo === false ? ' (inativa)' : ''));
+        }
+        // Anos com movimento + ano atual
+        const selAno = document.getElementById('filtroAnoAnaliseForn');
+        if (selAno) {
+            const anoAtual = String(new Date().getFullYear());
+            const anos = new Set([anoAtual]);
+            (dadosCache.contasPagar || []).forEach(c => {
+                ['data_competencia', 'data_vencimento', 'data_pagamento'].forEach(k => { if (c[k] && /^\d{4}/.test(c[k])) anos.add(c[k].slice(0, 4)); });
+            });
+            const lista = Array.from(anos).sort((a, b) => b.localeCompare(a));
+            const atual = selAno.value || anoAtual;
+            if (selAno.options.length !== lista.length || Array.from(selAno.options).some((o, i) => o.value !== lista[i])) {
+                selAno.innerHTML = lista.map(a => '<option value="' + a + '">' + a + '</option>').join('');
+            }
+            selAno.value = lista.includes(atual) ? atual : anoAtual;
+        }
+    }
+
+    async function carregarAnaliseFornecedores() {
+        _prepararFiltrosAnaliseForn();
+        renderizarAnaliseFornecedores();               // mostra já com o que está em memória
+        const contas = await fetchSupabase('contas_a_pagar', 'GET');
+        if (contas) dadosCache.contasPagar = contas;
+        _prepararFiltrosAnaliseForn();
+        renderizarAnaliseFornecedores();
+    }
+
+    // Calcula a tabela conforme os filtros da tela
+    function _dadosAnaliseForn() {
+        const selAno = document.getElementById('filtroAnoAnaliseForn');
+        const ano = (selAno && selAno.value) ? selAno.value : String(new Date().getFullYear());
+        let meses = _valoresSelectMulti('filtroMesAnaliseForn').map(Number).filter(m => m >= 1 && m <= 12).sort((a, b) => a - b);
+        if (!meses.length) meses = [1,2,3,4,5,6,7,8,9,10,11,12];
+        const selTipo = document.getElementById('filtroTipoDataAnaliseForn');
+        const tipo = (selTipo && _AF_CAMPO_DATA[selTipo.value]) ? selTipo.value : 'competencia';
+        const campo = _AF_CAMPO_DATA[tipo];
+        const selStatus = document.getElementById('filtroStatusAnaliseForn');
+        const status = selStatus ? selStatus.value : '';
+        const cats = _valoresSelectMulti('filtroCategoriaAnaliseForn');
+        const inpBusca = document.getElementById('buscaAnaliseForn');
+        const busca = inpBusca ? _normTxtBusca(inpBusca.value.trim()) : '';
+
+        let contas = (dadosCache.contasPagar || []).filter(c => {
+            const d = c[campo];
+            if (!d || d.slice(0, 4) !== ano) return false;
+            if (!meses.includes(parseInt(d.slice(5, 7), 10))) return false;
+            if (status && c.status !== status) return false;
+            if (cats.length && !cats.includes(String(c.categoria_id))) return false;
+            return true;
+        });
+        contas = _filtrarPorEmpresasSel(contas, 'filtroEmpresaAnaliseForn');
+
+        const porForn = {};
+        contas.forEach(c => {
+            const id = c.fornecedor_id || 0;
+            let l = porForn[id];
+            if (!l) {
+                const f = id ? (dadosCache.fornecedores || []).find(x => x.id === id) : null;
+                l = porForn[id] = { id, nome: f ? f.nome : (id ? 'Fornecedor #' + id : '(Sem fornecedor)'), porMes: {}, total: 0, qtd: 0, contas: [] };
+            }
+            const m = parseInt(c[campo].slice(5, 7), 10);
+            const v = parseFloat(c.valor || 0);
+            l.porMes[m] = (l.porMes[m] || 0) + v;
+            l.total += v;
+            l.qtd++;
+            l.contas.push(c);
+        });
+        let linhas = Object.values(porForn).filter(l => l.qtd > 0);
+        if (busca) linhas = linhas.filter(l => _normTxtBusca(l.nome).includes(busca));
+
+        const est = _estadoOrdenacaoTabelas.tabelaAnaliseFornecedores || { campo: 'total', dir: 'desc' };
+        const dir = est.dir === 'asc' ? 1 : -1;
+        const val = l => est.campo === 'fornecedor' ? (l.nome || '').toLocaleLowerCase('pt-BR')
+            : est.campo === 'qtd' ? l.qtd
+            : (est.campo && est.campo.charAt(0) === 'm') ? (l.porMes[parseInt(est.campo.slice(1), 10)] || 0)
+            : l.total;
+        linhas.sort((a, b) => { const va = val(a), vb = val(b); return va < vb ? -dir : va > vb ? dir : (a.nome || '').localeCompare(b.nome || '', 'pt-BR'); });
+
+        const totalPorMes = {};
+        meses.forEach(m => totalPorMes[m] = 0);
+        let totalGeral = 0, qtdGeral = 0;
+        linhas.forEach(l => { meses.forEach(m => totalPorMes[m] += (l.porMes[m] || 0)); totalGeral += l.total; qtdGeral += l.qtd; });
+
+        return { ano, meses, tipo, status, cats, busca: inpBusca ? inpBusca.value.trim() : '', linhas, totalPorMes, totalGeral, qtdGeral, ordem: est };
+    }
+
+    function ordenarAnaliseFornPor(campo) {
+        const est = _estadoOrdenacaoTabelas.tabelaAnaliseFornecedores || { campo: 'total', dir: 'desc' };
+        if (est.campo === campo) est.dir = est.dir === 'asc' ? 'desc' : 'asc';
+        else { est.campo = campo; est.dir = campo === 'fornecedor' ? 'asc' : 'desc'; }
+        _estadoOrdenacaoTabelas.tabelaAnaliseFornecedores = est;
+        renderizarAnaliseFornecedores();
+    }
+
+    function renderizarAnaliseFornecedores() {
+        const cab = document.getElementById('analiseFornCabecalho');
+        const corpo = document.getElementById('analiseFornCorpo');
+        const rodape = document.getElementById('analiseFornRodape');
+        if (!cab || !corpo) return;
+        _aplicarFonteAnaliseForn();
+        const R = _dadosAnaliseForn();
+        const fmt = v => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const pctFmt = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+        const comMedia = R.meses.length > 1;
+        const aa = R.ano.slice(2);
+
+        const th = (campo, txt, cls, tit) => '<th class="th-ordenavel ' + (cls || '') + '" data-campo-ordenar="' + campo + '" onclick="ordenarAnaliseFornPor(\'' + campo + '\')"' + (tit ? ' title="' + tit + '"' : '') + '>' + txt + '</th>';
+        let h = '<th class="af-rank">#</th>' + th('fornecedor', 'Fornecedor', '', '') + th('qtd', 'Lanç.', 'af-qtd', 'Quantidade de lançamentos');
+        R.meses.forEach(m => h += th('m' + m, _AF_MESES[m - 1] + '/' + aa, 'ac-num'));
+        h += th('total', 'Total', 'ac-num ac-tot', 'Total de ' + _rotuloMesesAF(R.meses));
+        if (comMedia) h += th('total', 'Média/mês', 'ac-num', 'Total ÷ ' + R.meses.length + ' meses');
+        h += th('total', '%', 'ac-pct', 'Participação no total do período');
+        cab.innerHTML = h;
+        _atualizarIconesOrdenacao('tabelaAnaliseFornecedores');
+
+        let html = '';
+        R.linhas.forEach((l, i) => {
+            const pct = R.totalGeral ? l.total / R.totalGeral * 100 : 0;
+            html += '<tr data-f="' + l.id + '">' +
+                '<td class="af-rank">' + (i + 1) + '</td>' +
+                '<td class="ac-cat af-cel" data-m="" title="' + _escHtml(l.nome) + ' — clique para ver os lançamentos">' + _escHtml(l.nome) + ' <span class="ac-lupa">🔍</span></td>' +
+                '<td class="af-qtd">' + l.qtd + '</td>';
+            R.meses.forEach(m => {
+                const v = l.porMes[m] || 0;
+                html += v ? '<td class="ac-num af-cel" data-m="' + m + '" title="' + _AF_MESES[m - 1] + '/' + aa + ' — ver lançamentos">' + fmt(v) + '</td>'
+                          : '<td class="ac-num"><span class="ac-zero">-</span></td>';
+            });
+            html += '<td class="ac-num ac-tot af-cel" data-m="">' + fmt(l.total) + '</td>' +
+                (comMedia ? '<td class="ac-num">' + fmt(l.total / R.meses.length) + '</td>' : '') +
+                '<td class="ac-pct">' + pctFmt(pct) + '</td></tr>';
+        });
+        const nCols = 3 + R.meses.length + (comMedia ? 3 : 2);
+        corpo.innerHTML = html || '<tr><td colspan="' + nCols + '" style="text-align:center;color:#999;padding:24px;min-width:420px;">Nenhum lançamento encontrado para os filtros selecionados.</td></tr>';
+
+        let f = '<tr><td></td><td>Total (' + R.linhas.length + ' fornecedor' + (R.linhas.length === 1 ? '' : 'es') + ')</td><td class="af-qtd">' + R.qtdGeral + '</td>';
+        R.meses.forEach(m => f += '<td class="ac-num">' + fmt(R.totalPorMes[m]) + '</td>');
+        f += '<td class="ac-num ac-tot">' + fmt(R.totalGeral) + '</td>' + (comMedia ? '<td class="ac-num">' + fmt(R.totalGeral / R.meses.length) + '</td>' : '') + '<td class="ac-pct">' + (R.totalGeral ? '100%' : '-') + '</td></tr>';
+        rodape.innerHTML = R.linhas.length ? f : '';
+
+        // Título, descrição e resumo
+        const tit = document.getElementById('analiseFornTitulo');
+        if (tit) tit.textContent = 'Valores por Fornecedor — ' + _rotuloMesesAF(R.meses) + ' de ' + R.ano + ' (' + _AF_ROTULO_DATA[R.tipo].toLowerCase() + ')';
+        const desc = document.getElementById('analiseFornDescricao');
+        if (desc) {
+            const escopo = R.tipo === 'pagamento' ? 'Somente lançamentos já pagos, pela data do pagamento.'
+                : R.status === 'pendente' ? 'Somente lançamentos PENDENTES.'
+                : R.status === 'pago' ? 'Somente lançamentos já PAGOS.'
+                : 'Todos os lançamentos (pendentes + pagos).';
+            desc.textContent = 'Somatório de contas a pagar por fornecedor e mês, pela Data de ' + _AF_ROTULO_DATA[R.tipo] + '. ' + escopo +
+                ' Clique no nome ou num valor para ver os lançamentos; clique no cabeçalho para ordenar.';
+        }
+        const res = document.getElementById('resumoAnaliseForn');
+        if (res) {
+            const top = R.linhas.slice().sort((a, b) => b.total - a.total);
+            const top5 = top.slice(0, 5).reduce((s, l) => s + l.total, 0);
+            res.innerHTML = !R.linhas.length ? '<span style="color:#999;font-size:12px;">Sem movimento no período.</span>' :
+                '<div class="af-kpi">Total no período<b>' + fmt(R.totalGeral) + '</b></div>' +
+                '<div class="af-kpi">Fornecedores<b>' + R.linhas.length + '</b></div>' +
+                '<div class="af-kpi">Lançamentos<b>' + R.qtdGeral + '</b></div>' +
+                '<div class="af-kpi" title="' + _escHtml(top[0].nome) + '">Maior fornecedor<b>' + _escHtml(top[0].nome.length > 26 ? top[0].nome.slice(0, 25) + '…' : top[0].nome) + ' · ' + pctFmt(R.totalGeral ? top[0].total / R.totalGeral * 100 : 0) + '</b></div>' +
+                (R.linhas.length > 5 ? '<div class="af-kpi">5 maiores concentram<b>' + pctFmt(R.totalGeral ? top5 / R.totalGeral * 100 : 0) + '</b></div>' : '');
+        }
+    }
+
+    // Clique num valor/nome → lançamentos do fornecedor (no mês clicado ou no período)
+    document.addEventListener('click', function (e) {
+        const td = e.target.closest && e.target.closest('#tabelaAnaliseFornecedores tbody td.af-cel');
+        if (!td) return;
+        const tr = td.closest('tr');
+        const fid = parseInt(tr.dataset.f, 10) || 0;
+        const R = _dadosAnaliseForn();
+        const l = R.linhas.find(x => x.id === fid);
+        if (!l) return;
+        const campo = _AF_CAMPO_DATA[R.tipo];
+        const m = parseInt(td.dataset.m, 10);
+        const contas = m ? l.contas.filter(c => parseInt(c[campo].slice(5, 7), 10) === m) : l.contas;
+        const periodo = (m ? _AF_MESES[m - 1] + '/' + R.ano : _rotuloMesesAF(R.meses) + ' ' + R.ano);
+        abrirModalLancamentosGen('Fornecedor: ' + l.nome + ' · ' + periodo, _rowsDeContas(contas, 'pagar'), { parteLabel: 'Despesas/Fornecedor' });
+    });
+
+    // Texto dos filtros (usado no PDF e no Excel)
+    function _filtrosTextoAnaliseForn(R) {
+        const catsNomes = R.cats.map(id => { const c = (dadosCache.categorias || []).find(x => String(x.id) === id); return c ? c.nome : null; }).filter(Boolean);
+        const emp = _nomesSelectMulti('filtroEmpresaAnaliseForn');
+        const selStatus = document.getElementById('filtroStatusAnaliseForn');
+        return {
+            categorias: catsNomes.length ? (catsNomes.length === 1 ? catsNomes[0] : catsNomes.length + ' selecionadas') : 'Todas',
+            categoriasLista: catsNomes,
+            empresa: emp.length ? emp.join(', ') : 'Todas',
+            situacao: R.tipo === 'pagamento' ? 'Pagas' : (selStatus && selStatus.selectedOptions[0] ? selStatus.selectedOptions[0].textContent.trim() : 'Todas'),
+            base: _AF_ROTULO_DATA[R.tipo]
+        };
+    }
+
+    function gerarPDFAnaliseFornecedores() {
+        if (!window.jspdf) { alert('Biblioteca de PDF não carregada. Recarregue a página.'); return; }
+        const R = _dadosAnaliseForn();
+        if (!R.linhas.length) { alert('Nenhum fornecedor com movimento para os filtros selecionados.'); return; }
+        const { jsPDF } = window.jspdf;
+        const selOr = document.getElementById('orientPDFAnaliseForn');
+        const paisagem = !(selOr && selOr.value === 'portrait');
+        const doc = new jsPDF({ orientation: paisagem ? 'landscape' : 'portrait', unit: 'mm', format: 'a4' });
+        const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 10, C = _PDF_COR;
+        const fator = _fonteAnaliseForn() / 100;
+        const F = _filtrosTextoAnaliseForn(R);
+        const rotMeses = _rotuloMesesAF(R.meses);
+        const comMedia = R.meses.length > 1;
+        const num = v => v ? v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-';
+        const fmtR = v => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const pctFmt = v => v.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+
+        let y = _pdfCabecalhoProf(doc, 'Análise de Fornecedores',
+            'Contas a pagar por fornecedor · ' + rotMeses + ' de ' + R.ano,
+            [['Ano', R.ano], ['Meses', rotMeses], ['Base', F.base], ['Situação', F.situacao], ['Categorias', F.categorias], ['Empresa', F.empresa]]);
+
+        // Filtros longos (lista de categorias, busca) numa linha à parte
+        const extras = [];
+        if (F.categoriasLista.length > 1) extras.push('Categorias: ' + F.categoriasLista.join(', '));
+        if (R.busca) extras.push('Busca por fornecedor: "' + R.busca + '"');
+        if (extras.length) {
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(Math.min(10, 7.5 * fator)); doc.setTextColor.apply(doc, C.cinzaTxt);
+            const ls = doc.splitTextToSize(_pdfTxt(extras.join('   ·   ')), W - 2 * M);
+            doc.text(ls, M, y);
+            y += ls.length * Math.min(10, 7.5 * fator) * 0.42 + 2;
+        }
+
+        const ord = R.linhas.slice().sort((a, b) => b.total - a.total);
+        const maxNome = paisagem ? 30 : 17;
+        const topNome = ord[0].nome.length > maxNome ? ord[0].nome.slice(0, maxNome - 1).trim() + '...' : ord[0].nome;
+        y = _pdfCardsKPI(doc, M, y, W - 2 * M, [
+            { rot: 'Total no período', valor: fmtR(R.totalGeral), sub: R.qtdGeral + ' lançamento(s)', cor: C.laranja },
+            { rot: 'Fornecedores', valor: String(R.linhas.length), sub: 'com movimento no período', cor: C.grafite },
+            { rot: 'Média mensal', valor: fmtR(R.totalGeral / R.meses.length), sub: R.meses.length + ' mês(es) considerados', cor: C.grafite },
+            { rot: 'Maior fornecedor', valor: fmtR(ord[0].total), sub: topNome + ' · ' + pctFmt(ord[0].total / R.totalGeral * 100), cor: C.vermelho }
+        ], 17) + 5;
+
+        // ── Tabela ───────────────────────────────────────────────────
+        // Com letra grande (ou Retrato com 12 meses) a tabela não cabe numa
+        // largura de página: em vez de encolher a letra, os meses são
+        // divididos em partes (ex.: Jan–Jun e Jul–Dez), uma abaixo da outra.
+        // Total, Média e % ficam na última parte.
+        const aa = R.ano.slice(2);
+        const util = W - 2 * M;
+        const pad = 1.2;
+        const minForn = Math.min(42, util * 0.18);
+        const montar = (ms, ultimo) => {
+            const fim = ultimo ? ['Total'].concat(comMedia ? ['Média'] : [], ['%']) : [];
+            const head = [['#', 'Fornecedor', 'Lanç.'].concat(ms.map(m => _AF_MESES[m - 1] + '/' + aa), fim)];
+            const body = R.linhas.map((l, i) => [String(i + 1), _pdfTxt(l.nome), String(l.qtd)]
+                .concat(ms.map(m => num(l.porMes[m] || 0)),
+                        ultimo ? [num(l.total)].concat(comMedia ? [num(l.total / R.meses.length)] : [], [pctFmt(R.totalGeral ? l.total / R.totalGeral * 100 : 0)]) : []));
+            const foot = [['', 'Total (' + R.linhas.length + ' fornecedores)', String(R.qtdGeral)]
+                .concat(ms.map(m => num(R.totalPorMes[m])),
+                        ultimo ? [num(R.totalGeral)].concat(comMedia ? [num(R.totalGeral / R.meses.length)] : [], ['100%']) : [])];
+            const n = head[0].length;
+            return { ms, head, body, foot, n, iTotal: ultimo ? 3 + ms.length : -1, iPct: ultimo ? n - 1 : -1, nNum: ms.length + (ultimo ? 1 + (comMedia ? 1 : 0) : 0) };
+        };
+        const larguras = (T, fs) => {
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(fs);
+            return T.head[0].map((h, c) => {
+                if (c === 1) return 0;
+                let mx = 0;
+                [h].concat(T.body.map(r => r[c]), [T.foot[0][c]]).forEach(t => { mx = Math.max(mx, doc.getTextWidth(String(t))); });
+                return mx + 2 * pad + 0.8;
+            });
+        };
+        // Letra-base conforme nº de colunas e orientação × "Tamanho da letra"
+        const letraBase = n => paisagem
+            ? (n <= 8 ? 10 : n <= 12 ? 8.8 : n <= 16 ? 7.6 : 6.8)
+            : (n <= 8 ? 9 : n <= 12 ? 8 : n <= 16 ? 7.2 : 6.8);
+        // A letra desejada é a da tabela inteira (todas as colunas) × "Tamanho da letra",
+        // igual para todas as partes
+        const nCheio = 3 + R.meses.length + (comMedia ? 3 : 2);
+        const ajustar = T => {
+            const desejada = Math.max(4, letraBase(nCheio) * fator);
+            let fs = desejada, ws = larguras(T, fs);
+            while (fs > 4 && util - ws.reduce((s, x) => s + x, 0) < minForn) { fs = Math.round((fs - 0.2) * 10) / 10; ws = larguras(T, fs); }
+            return { T, fs, ws, desejada };
+        };
+        const dividir = k => {
+            const tam = Math.ceil(R.meses.length / k), partes = [];
+            for (let i = 0; i < R.meses.length; i += tam) partes.push(R.meses.slice(i, i + tam));
+            return partes.map((ms, i) => ajustar(montar(ms, i === partes.length - 1)));
+        };
+        let partes = null;
+        for (let k = 1; k <= Math.min(4, R.meses.length); k++) {
+            const tent = dividir(k);
+            // Em Paisagem com letra 100% (ou menor) o ano inteiro fica numa tabela só, como visão geral
+            const minimo = P => (paisagem && fator <= 1) ? Math.min(P.desejada * 0.88, 5.2) : P.desejada * 0.88;
+            if (tent.every(P => P.fs >= minimo(P))) { partes = tent; break; }
+            if (k === Math.min(4, R.meses.length)) partes = tent;
+        }
+        const letraReduzida = partes.some(p => p.fs < p.desejada - 0.05);
+
+        partes.forEach((P, idx) => {
+            const T = P.T, ws = P.ws.slice();
+            let wForn = util - ws.reduce((s, x) => s + x, 0);
+            // Sobra de espaço: o nome ganha até 85 mm, o resto vai para as colunas de valor
+            if (wForn > 85) {
+                const sobra = wForn - 85;
+                for (let c = 3; c < 3 + T.nNum; c++) ws[c] += sobra / T.nNum;
+                wForn = 85;
+            }
+            ws[1] = wForn;
+            const colStyles = {};
+            ws.forEach((w, c) => { colStyles[c] = { cellWidth: w, halign: c === 1 ? 'left' : (c === 0 || c === 2 ? 'center' : 'right') }; });
+
+            if (partes.length > 1) {
+                if (y > H - 40) { doc.addPage(); y = 16; }
+                doc.setFont('helvetica', 'bold'); doc.setFontSize(Math.min(11, 8.5 * Math.max(1, fator * 0.85))); doc.setTextColor.apply(doc, C.laranja);
+                doc.text(_pdfTxt('Parte ' + (idx + 1) + ' de ' + partes.length + ' — ' + _rotuloMesesAF(T.ms) + '/' + R.ano + (T.iTotal >= 0 ? ' + Total do período' : '')), M, y + 1);
+                y += 3;
+            }
+
+            doc.autoTable({
+                head: T.head, body: T.body, foot: T.foot, startY: y,
+                margin: { left: M, right: M, top: 14, bottom: 14 },
+                tableWidth: util,
+                theme: 'plain',
+                showHead: 'everyPage', showFoot: 'lastPage',
+                styles: { font: 'helvetica', fontSize: P.fs, cellPadding: { top: pad * 0.9, bottom: pad * 0.9, left: pad, right: pad }, textColor: C.grafite, valign: 'middle', overflow: 'linebreak' },
+                headStyles: { fillColor: C.laranja, textColor: 255, fontStyle: 'bold' },
+                footStyles: { fillColor: [253, 230, 214], textColor: C.grafite, fontStyle: 'bold' },
+                columnStyles: colStyles,
+                didParseCell: function (data) {
+                    const st = data.cell.styles, c = data.column.index;
+                    if (data.section === 'head') { st.halign = colStyles[c].halign; return; }
+                    if (data.section === 'body') {
+                        st.fillColor = data.row.index % 2 ? [253, 242, 234] : [255, 255, 255];
+                        if (c === 1 || c === T.iTotal) st.fontStyle = 'bold';
+                        if (c === 0 || c === 2 || c === T.iPct) st.textColor = C.cinzaTxt;
+                        if (data.cell.raw === '-') st.textColor = [190, 190, 190];
+                    }
+                },
+                didDrawCell: function (data) {
+                    const cl = data.cell;
+                    if (data.section === 'body') {
+                        doc.setLineWidth(0.12); doc.setDrawColor(240, 226, 216);
+                        doc.line(cl.x, cl.y + cl.height, cl.x + cl.width, cl.y + cl.height);
+                    }
+                    if (data.section === 'foot') {
+                        doc.setLineWidth(0.45); doc.setDrawColor.apply(doc, C.laranja);
+                        doc.line(cl.x, cl.y, cl.x + cl.width, cl.y);
+                    }
+                    if (data.column.index === T.iTotal && data.section !== 'head') {
+                        doc.setLineWidth(0.35); doc.setDrawColor(246, 211, 189);
+                        doc.line(cl.x, cl.y, cl.x, cl.y + cl.height);
+                    }
+                }
+            });
+            y = doc.lastAutoTable.finalY + 7;
+        });
+
+        let yN = doc.lastAutoTable.finalY + 4;
+        if (yN > H - 16) { doc.addPage(); yN = 16; }
+        doc.setFont('helvetica', 'italic'); doc.setFontSize(6.8); doc.setTextColor.apply(doc, C.cinzaTxt);
+        const nota = doc.splitTextToSize(_pdfTxt('Valores em R$ · Base: ' + F.base + ' · % = participação no total do período' + (comMedia ? ' · Média = total ÷ ' + R.meses.length + ' meses' : '') +
+            (partes.length > 1 ? ' · Meses divididos em ' + partes.length + ' partes para manter a letra no tamanho escolhido' : '') +
+            (letraReduzida ? (paisagem ? ' · Letra reduzida para o ano caber numa tabela só (use A+ para letra maior, com os meses em partes)' : ' · Letra reduzida para caber na página (use Paisagem para letra maior)') : '')), util);
+        doc.text(nota, M, yN);
+
+        _pdfRodapeProf(doc, 'Análise de Fornecedores — ' + rotMeses + ' ' + R.ano);
+        const nomeArq = ('Analise_Fornecedores_' + R.ano + '_' + rotMeses + '_' + (paisagem ? 'paisagem' : 'retrato'))
+            .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9_\-]/g, '_').replace(/_+/g, '_');
+        doc.save(nomeArq + '.pdf');
+    }
+
+    async function exportarExcelAnaliseFornecedores() {
+        try { if (!window.XLSX && typeof garantirXLSX === 'function') await garantirXLSX(); } catch (e) {}
+        if (!window.XLSX) { alert('Biblioteca de Excel (XLSX) não carregada. Recarregue a página e tente novamente.'); return; }
+        const R = _dadosAnaliseForn();
+        if (!R.linhas.length) { alert('Nenhum fornecedor com movimento para os filtros selecionados.'); return; }
+        const F = _filtrosTextoAnaliseForn(R);
+        const comMedia = R.meses.length > 1;
+        const r2 = v => Math.round(v * 100) / 100;
+        const aoa = [
+            ['Análise de Fornecedores — ' + _rotuloMesesAF(R.meses) + ' de ' + R.ano],
+            ['Base: ' + F.base + ' · Situação: ' + F.situacao + ' · Categorias: ' + (F.categoriasLista.join(', ') || 'Todas') + ' · Empresa: ' + F.empresa],
+            [],
+            ['Fornecedor', 'Lançamentos'].concat(R.meses.map(m => _AF_MESES[m - 1] + '/' + R.ano.slice(2)), ['Total'], comMedia ? ['Média/mês'] : [], ['%'])
+        ];
+        R.linhas.forEach(l => aoa.push([l.nome, l.qtd].concat(R.meses.map(m => r2(l.porMes[m] || 0)), [r2(l.total)], comMedia ? [r2(l.total / R.meses.length)] : [], [R.totalGeral ? r2(l.total / R.totalGeral * 100) : 0])));
+        aoa.push(['Total', R.qtdGeral].concat(R.meses.map(m => r2(R.totalPorMes[m])), [r2(R.totalGeral)], comMedia ? [r2(R.totalGeral / R.meses.length)] : [], [100]));
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        ws['!cols'] = [{ wch: 38 }, { wch: 12 }].concat(R.meses.map(() => ({ wch: 13 })), [{ wch: 15 }], comMedia ? [{ wch: 13 }] : [], [{ wch: 8 }]);
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Fornecedores');
+        XLSX.writeFile(wb, 'Analise_Fornecedores_' + R.ano + '.xlsx');
+    }
+
+
     // ================================================================
     // PDF — DRE (layout profissional, Retrato ou Paisagem)
     // ================================================================
+    // Tamanho da letra da DRE (80% a 200%) — tabelas da tela e os dois PDFs
+    function _chaveFonteDRE() { return 'cap_dre_fonte_' + (usuarioAtual ? usuarioAtual.email : 'guest'); }
+    function _fonteDRE() {
+        try { const v = parseInt(localStorage.getItem(_chaveFonteDRE()), 10); return v >= 80 && v <= 200 ? v : 100; } catch (e) { return 100; }
+    }
+    function _fatorFonteDRE() { return _fonteDRE() / 100; }
+    function _aplicarFonteDRE() {
+        const f = _fonteDRE();
+        ['tabelaDRE', 'tabelaDREMensal'].forEach(id => {
+            const t = document.getElementById(id);
+            if (t) t.style.zoom = f === 100 ? '' : String(f / 100);
+        });
+        const lbl = document.getElementById('fonteDRELabel');
+        if (lbl) lbl.textContent = f + '%';
+    }
+    function ajustarFonteDRE(passo) {
+        const f = Math.min(200, Math.max(80, _fonteDRE() + passo * 10));
+        try { localStorage.setItem(_chaveFonteDRE(), String(f)); } catch (e) {}
+        _aplicarFonteDRE();
+    }
+
     // Orientação escolhida no seletor "PDF" da tela DRE (vale para os dois relatórios)
     function _orientPDFDRE() {
         const el = document.getElementById('orientPDFDRE');
@@ -15280,8 +16944,24 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         // ── Tabela ────────────────────────────────────────────────────
         // Paisagem: tabela à esquerda e painel (gráfico + margens) à direita.
         const larguraTabela = paisagem ? (W - 2 * M) * 0.60 : (W - 2 * M);
-        const colValor = paisagem ? 34 : 38, colAV = paisagem ? 17 : 18, colBarra = paisagem ? 26 : 34;
-        const colDesc = larguraTabela - colValor - colAV - colBarra;
+        // "Tamanho da letra" da tela DRE: aumenta a tabela; as colunas de valor
+        // crescem para caber o número inteiro e a letra só é reduzida se não couber.
+        let kF = _fatorFonteDRE();
+        let colValor, colAV, colBarra, colDesc;
+        const _medirColsDRE = k => {
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9.2 * k);
+            let mv = doc.getTextWidth('Valor (R$)'), ma = doc.getTextWidth('AV %');
+            linhas.forEach(l => { if (l.tipo === 'secao') return; mv = Math.max(mv, doc.getTextWidth(fmtSinal(l.valor))); ma = Math.max(ma, doc.getTextWidth(l.av || '-')); });
+            colValor = Math.max(paisagem ? 34 : 38, mv + 5);
+            colAV = Math.max(paisagem ? 17 : 18, ma + 5);
+            colBarra = Math.max(12, Math.min(paisagem ? 26 : 34, larguraTabela - colValor - colAV - 60));
+            colDesc = larguraTabela - colValor - colAV - colBarra;
+        };
+        _medirColsDRE(kF);
+        while (kF > 0.8 && colDesc < 50) { kF = Math.round((kF - 0.05) * 100) / 100; _medirColsDRE(kF); }
+        const fs = v => Math.round(v * kF * 10) / 10;
+        const pd = v => Math.round(v * Math.max(1, kF * 0.85) * 10) / 10;
         const yTabela = y;
 
         doc.autoTable({
@@ -15293,10 +16973,10 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                 ? [{ content: _pdfTxt(l.desc).toUpperCase(), colSpan: 4 }]
                 : [_pdfTxt(l.desc), fmtSinal(l.valor), l.av || '-', '']),
             theme: 'plain',
-            styles: { font: 'helvetica', fontSize: 8.2, cellPadding: { top: 1.7, bottom: 1.7, left: 2.2, right: 2.2 }, textColor: C.grafite, valign: 'middle', overflow: 'ellipsize' },
-            headStyles: { fillColor: C.grafite, textColor: 255, fontStyle: 'bold', fontSize: 7.6 },
+            styles: { font: 'helvetica', fontSize: fs(8.2), cellPadding: { top: pd(1.7), bottom: pd(1.7), left: 2.2, right: 2.2 }, textColor: C.grafite, valign: 'middle', overflow: 'ellipsize' },
+            headStyles: { fillColor: C.grafite, textColor: 255, fontStyle: 'bold', fontSize: fs(7.6) },
             columnStyles: {
-                0: { cellWidth: colDesc },
+                0: { cellWidth: colDesc, overflow: 'linebreak' },
                 1: { cellWidth: colValor, halign: 'right' },
                 2: { cellWidth: colAV, halign: 'right' },
                 3: { cellWidth: colBarra }
@@ -15309,21 +16989,21 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                 const l = linhas[data.row.index];
                 const st = data.cell.styles;
                 if (l.tipo === 'secao') {
-                    st.fontStyle = 'bold'; st.fontSize = 6.8; st.textColor = C.laranja;
-                    st.cellPadding = { top: 3.2, bottom: 1.2, left: 2.2, right: 2.2 };
+                    st.fontStyle = 'bold'; st.fontSize = fs(6.8); st.textColor = C.laranja;
+                    st.cellPadding = { top: pd(3.2), bottom: pd(1.2), left: 2.2, right: 2.2 };
                     return;
                 }
                 if (l.tipo === 'sub') {
-                    st.fontSize = 7.2; st.textColor = C.cinzaTxt;
-                    if (data.column.index === 0) st.cellPadding = { top: 1.1, bottom: 1.1, left: 8, right: 2.2 };
-                    else st.cellPadding = { top: 1.1, bottom: 1.1, left: 2.2, right: 2.2 };
+                    st.fontSize = fs(7.2); st.textColor = C.cinzaTxt;
+                    if (data.column.index === 0) st.cellPadding = { top: pd(1.1), bottom: pd(1.1), left: 8, right: 2.2 };
+                    else st.cellPadding = { top: pd(1.1), bottom: pd(1.1), left: 2.2, right: 2.2 };
                 } else if (l.tipo === 'grupo') {
-                    if (data.column.index === 0) st.cellPadding = { top: 1.7, bottom: 1.7, left: 4, right: 2.2 };
+                    if (data.column.index === 0) st.cellPadding = { top: pd(1.7), bottom: pd(1.7), left: 4, right: 2.2 };
                 } else if (l.tipo === 'subtotal') {
                     st.fontStyle = 'bold'; st.fillColor = C.cinzaFundo;
                 } else if (l.tipo === 'final') {
-                    st.fontStyle = 'bold'; st.fontSize = 9.2; st.fillColor = C.laranjaClaro;
-                    st.cellPadding = { top: 2.6, bottom: 2.6, left: 2.2, right: 2.2 };
+                    st.fontStyle = 'bold'; st.fontSize = fs(9.2); st.fillColor = C.laranjaClaro;
+                    st.cellPadding = { top: pd(2.6), bottom: pd(2.6), left: 2.2, right: 2.2 };
                 }
                 if (data.column.index === 1) {
                     st.textColor = l.valor === 0 ? [175, 175, 175] : (l.valor < 0 ? C.vermelho : C.verde);
@@ -15349,7 +17029,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                 if (data.column.index === 3 && l.tipo !== 'secao' && rb > 0 && l.valor) {
                     const base = (l.desc.indexOf('LAJIR') >= 0 && rl > 0) ? rl : rb;
                     const frac = Math.min(1, Math.abs(l.valor) / base);
-                    const bw = (cell.width - 4) * frac, bh = l.tipo === 'sub' ? 1.8 : 2.6;
+                    const bw = (cell.width - 4) * frac, bh = (l.tipo === 'sub' ? 1.8 : 2.6) * Math.max(1, kF * 0.85);
                     const by = cell.y + (cell.height - bh) / 2;
                     doc.setFillColor(238, 240, 243); doc.rect(cell.x + 2, by, cell.width - 4, bh, 'F');
                     const cor = l.valor < 0 ? (l.tipo === 'sub' ? [236, 160, 166] : C.vermelho) : (l.tipo === 'sub' ? [150, 205, 162] : C.verde);
