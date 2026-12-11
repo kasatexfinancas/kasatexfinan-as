@@ -9607,6 +9607,105 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         return null;
     }
 
+    // ── Base da DRE de todas as parcelas de um lançamento (edição) ──────────
+    // As parcelas são linhas separadas; as "irmãs" são as que têm a mesma
+    // descrição (sem o "(1/3)"), fornecedor/cliente, categoria, subcategoria,
+    // empresa, NF e total de parcelas. Se houver mais de uma linha com o mesmo
+    // nº de parcela, fica a de vencimento mais próximo do esperado.
+    // "Pelo vencimento" segue o padrão do lançamento novo: competência = dia 1
+    // do mês de vencimento de cada parcela.
+    let _editLancDre = null; // { tabela, irmas: [...] }
+    function _baseDescParcela(d) { return String(d || '').replace(/\s*\(\d+\/\d+\)\s*$/, '').trim(); }
+    function _diasEntre(a, b) { return Math.abs((new Date(a + 'T12:00:00') - new Date(b + 'T12:00:00')) / 86400000); }
+    function _compDoVenc(venc) { return venc ? venc.slice(0, 7) + '-01' : ''; }
+    async function _buscarParcelasIrmas(tabela, conta) {
+        const n = parseInt(conta.total_parcelas) || 1;
+        if (n <= 1) return [conta];
+        const pessoa = tabela === 'contas_a_pagar' ? 'fornecedor_id' : 'cliente_id';
+        let f = 'total_parcelas=eq.' + n;
+        f += conta[pessoa] != null ? '&' + pessoa + '=eq.' + conta[pessoa] : '&' + pessoa + '=is.null';
+        f += conta.categoria_id != null ? '&categoria_id=eq.' + conta.categoria_id : '&categoria_id=is.null';
+        const linhas = (await fetchSupabase(tabela, 'GET', null, f)) || [];
+        const base = _baseDescParcela(conta.descricao), nf = conta.nota_fiscal || '';
+        const igual = (a, b) => (a == null ? '' : String(a)) === (b == null ? '' : String(b));
+        const cand = linhas.filter(x => !x.custo_fixo && _baseDescParcela(x.descricao) === base && (x.nota_fiscal || '') === nf
+            && igual(x.subcategoria_id, conta.subcategoria_id) && igual(x.empresa_id, conta.empresa_id));
+        if (!cand.some(x => x.id === conta.id)) cand.push(conta);
+        const atual = parseInt(conta.parcela_atual) || 1;
+        const porParc = {};
+        cand.forEach(x => {
+            const k = parseInt(x.parcela_atual) || 1;
+            if (x.id === conta.id) { porParc[k] = x; porParc[k]._fixa = true; return; }
+            const esperado = conta.data_vencimento ? addMonths(conta.data_vencimento, k - atual) : '';
+            const d = (esperado && x.data_vencimento) ? _diasEntre(x.data_vencimento, esperado) : 0;
+            const ja = porParc[k];
+            if (!ja || (!ja._fixa && d < ja._dist)) { x._dist = d; porParc[k] = x; }
+        });
+        return Object.keys(porParc).map(k => porParc[k]).sort((a, b) => (a.parcela_atual || 0) - (b.parcela_atual || 0));
+    }
+    function _fmtDataBR(d) { return d ? d.split('-').reverse().join('/') : '—'; }
+    async function _editLancPrepararDre(conta, tabela) {
+        _editLancDre = null;
+        const wrap = document.getElementById('editLancDreWrap');
+        const sel = document.getElementById('editLancDreBase');
+        const info = document.getElementById('editLancDreInfo');
+        const comp = document.getElementById('editLancCompetencia');
+        if (!wrap) return;
+        sel.value = ''; comp.disabled = false;
+        document.getElementById('editLancDreDataWrap').style.display = 'none';
+        const n = parseInt(conta.total_parcelas) || 1;
+        if (n <= 1 || conta.custo_fixo) { wrap.style.display = 'none'; return; }
+        wrap.style.display = '';
+        document.getElementById('editLancDreN').textContent = 'as ' + n + ' parcelas';
+        info.textContent = 'Procurando as parcelas deste lançamento…';
+        sel.disabled = true;
+        let irmas;
+        try { irmas = await _buscarParcelasIrmas(tabela, conta); } catch (e) { irmas = [conta]; }
+        if (document.getElementById('editLancId').value !== String(conta.id)) return; // abriu outro lançamento
+        _editLancDre = { tabela, irmas };
+        sel.disabled = false;
+        const todasVenc = irmas.every(x => x.data_competencia && x.data_vencimento && x.data_competencia.slice(0, 7) === x.data_vencimento.slice(0, 7));
+        const comps = [...new Set(irmas.map(x => x.data_competencia || ''))];
+        let hoje = 'misto (cada parcela com sua própria competência)';
+        if (todasVenc) hoje = 'vencimento';
+        else if (comps.length === 1) hoje = 'competência (' + _fmtDataBR(comps[0]) + ')';
+        const pagas = irmas.filter(x => x.status === 'pago' || x.status === 'recebido').length;
+        info.innerHTML = 'Hoje: <b>' + hoje + '</b>. Encontradas <b>' + irmas.length + ' de ' + n + '</b> parcelas' +
+            (pagas ? ' (' + pagas + ' já quitada' + (pagas > 1 ? 's' : '') + ')' : '') + '.' +
+            (irmas.length < n ? ' As demais não foram achadas (descrição, categoria, empresa ou NF diferentes) e não serão alteradas.' : '');
+        const menor = irmas.map(x => x.data_competencia).filter(Boolean).sort()[0] || conta.data_competencia || '';
+        document.getElementById('editLancDreData').value = comps.length === 1 && !todasVenc ? comps[0] : menor;
+    }
+    function editLancDreMudou() {
+        const v = document.getElementById('editLancDreBase').value;
+        document.getElementById('editLancDreDataWrap').style.display = v === 'competencia' ? '' : 'none';
+        // A competência desta parcela passa a ser definida pela opção acima
+        document.getElementById('editLancCompetencia').disabled = v !== '';
+    }
+    // Retorna a mensagem de sucesso (ou null se nada mudou)
+    async function _editLancAplicarDre(id, dadosEditados) {
+        const sel = document.getElementById('editLancDreBase');
+        const v = sel ? sel.value : '';
+        if (!v || !_editLancDre) return null;
+        const { tabela, irmas } = _editLancDre;
+        let dataComp = '';
+        if (v === 'competencia') {
+            dataComp = document.getElementById('editLancDreData').value;
+            if (!dataComp) { alert('Informe a data de competência para todas as parcelas.'); return null; }
+        }
+        let erros = 0;
+        for (const x of irmas) {
+            const venc = x.id === id ? dadosEditados.data_vencimento : x.data_vencimento;
+            const nova = v === 'vencimento' ? _compDoVenc(venc) : dataComp;
+            if (!nova || nova === x.data_competencia) continue;
+            const r = await fetchSupabase(tabela, 'PATCH', { data_competencia: nova }, 'id=eq.' + x.id);
+            if (r === null) erros++;
+        }
+        document.getElementById('editLancCompetencia').disabled = false;
+        if (erros) { alert('Não foi possível mudar a competência de ' + erros + ' parcela(s). Tente de novo.'); return null; }
+        return 'Lançamento atualizado! ' + irmas.length + ' parcela(s) agora na DRE por ' + (v === 'vencimento' ? 'vencimento.' : 'competência (' + _fmtDataBR(dataComp) + ').');
+    }
+
     function editarLancamento(id, tipo) {
         toggleNovaCategoriaLanc(false);
         const infoCat = document.getElementById('editLancCatInfo');
@@ -9634,6 +9733,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             document.getElementById('editLancObs').value        = conta.observacoes || '';
             document.getElementById('editLancNotaWrap').style.display = 'none';
             _prepararCampoRealizadoEdicao(conta.status === 'recebido', conta.data_recebimento, 'Data do Recebimento');
+            _editLancPrepararDre(conta, 'contas_a_receber');
             document.getElementById('modalEditarLancamento').classList.add('active');
         } else {
             const conta = _acharContaParaEditar(id, 'pagar');
@@ -9655,6 +9755,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             document.getElementById('editLancNota').value       = conta.nota_fiscal || '';
             document.getElementById('editLancNotaWrap').style.display = '';
             _prepararCampoRealizadoEdicao(conta.status === 'pago', conta.data_pagamento, 'Data do Pagamento');
+            _editLancPrepararDre(conta, 'contas_a_pagar');
             document.getElementById('modalEditarLancamento').classList.add('active');
         }
     }
@@ -9700,8 +9801,10 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         }
         const r = await fetchSupabase(tipo, 'PATCH', dados, 'id=eq.' + id);
         if (r !== null) {
+            // Mudança da base da DRE para todas as parcelas do lançamento
+            const _resDre = await _editLancAplicarDre(id, dados);
             closeModal('modalEditarLancamento');
-            showAlert('Lançamento atualizado!', tipo === 'contas_a_receber' ? 'alertLancarReceber' : 'alertLancarPagar', 'success');
+            showAlert(_resDre ? _resDre : 'Lançamento atualizado!', tipo === 'contas_a_receber' ? 'alertLancarReceber' : 'alertLancarPagar', 'success');
             // Se a edição veio da lista de lançamentos (clique num indicador/célula),
             // reabre a mesma lista já com o valor corrigido.
             const modalGen = document.getElementById('modalLancamentosGen');
@@ -19593,6 +19696,19 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                     <label id="editLancRealizadoLabel">Data do Recebimento</label>
                     <input type="date" id="editLancRealizado" title="Data em que o dinheiro efetivamente entrou/saiu — é a data usada no Fluxo de Caixa Diário (Realizado) e na DFC">
                 </div>
+            </div>
+            <div class="form-group" id="editLancDreWrap" style="display:none;padding:10px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+                <label>Na DRE, <span id="editLancDreN">as parcelas</span> deste lançamento entram por</label>
+                <select id="editLancDreBase" onchange="editLancDreMudou()">
+                    <option value="">Manter como está</option>
+                    <option value="vencimento">Vencimento — cada parcela no mês em que vence</option>
+                    <option value="competencia">Competência — todas numa mesma data</option>
+                </select>
+                <div id="editLancDreDataWrap" style="display:none;margin-top:8px;">
+                    <label style="font-weight:400;">Data de competência de todas as parcelas</label>
+                    <input type="date" id="editLancDreData">
+                </div>
+                <div id="editLancDreInfo" style="font-size:12px;color:#64748b;margin-top:6px;line-height:1.4;"></div>
             </div>
             <div class="form-row">
                 <div class="form-group" id="editLancNotaWrap">
