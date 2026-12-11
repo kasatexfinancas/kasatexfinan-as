@@ -1011,8 +1011,53 @@
         .nl-info input { margin-top: 2px; width: 16px; height: 16px; accent-color: #2f6fd6; flex-shrink: 0; }
         .nl-preview { border: 1px dashed #e3d3c8; background: #fffaf6; border-radius: 10px; padding: 10px 12px; }
         .nl-preview-tit { font-size: 12px; font-weight: 700; color: var(--cor-primaria); margin-bottom: 6px; }
-        .nl-preview-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 18px; max-height: 190px; overflow-y: auto; font-size: 12px; }
-        .nl-preview-lista input { height: auto !important; }
+        .nl-preview-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 18px; max-height: 340px; overflow-y: auto; font-size: 12px; padding-right: 4px; }
+        /* Editor de parcelas */
+        .nl-lbl-dica { font-weight: 500; color: #9aa0a8; }
+        .nl-qtd { display: flex; align-items: stretch; }
+        .nl-qtd button { width: 38px; flex-shrink: 0; border: 1px solid #d9dce1; background: #f6f7f9; font-size: 18px; line-height: 1; color: #4a4f57; cursor: pointer; }
+        .nl-qtd button:hover { background: #fff1e6; color: var(--cor-primaria); }
+        .nl-qtd button:first-child { border-radius: 8px 0 0 8px; border-right: none; }
+        .nl-qtd button:last-child { border-radius: 0 8px 8px 0; border-left: none; }
+        .nl-modal .form-group .nl-qtd input { border-radius: 0; text-align: center; font-weight: 700; min-width: 0; -moz-appearance: textfield; }
+        .nl-qtd input::-webkit-inner-spin-button, .nl-qtd input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        .nl-preview-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+        .nl-preview-cab .nl-preview-tit { margin: 0; font-size: 13px; }
+        .nl-preview-acoes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        .nl-chk { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: #5a5f67; cursor: pointer; margin-right: 4px; user-select: none; }
+        .nl-chk input { width: 14px; height: 14px; accent-color: var(--cor-primaria); }
+        .nl-btn-mini { border: 1px solid #e3d3c8; background: #fff; border-radius: 7px; padding: 5px 10px; font-size: 11.5px; font-weight: 600; color: #5a5f67; cursor: pointer; }
+        .nl-btn-mini:hover { border-color: var(--cor-primaria); color: var(--cor-primaria); }
+        .nl-preview-dica { font-size: 11.5px; color: #8a8f97; margin-bottom: 8px; }
+        .nl-parc { display: grid; grid-template-columns: 50px minmax(0, 1fr) 128px 22px; align-items: center; gap: 6px; padding: 4px; border-bottom: 1px solid #f1e8e1; border-radius: 6px; }
+        .nl-parc.editada { background: #fff0e3; }
+        .nl-parc-n { color: #6b7078; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .nl-parc-data { display: flex; align-items: center; gap: 4px; min-width: 0; }
+        .nl-parc input { height: 30px; padding: 3px 7px; border: 1px solid #dcdfe3; border-radius: 6px; font-size: 12.5px; background: #fff; color: #22252a; width: 100%; min-width: 0; font-family: inherit; }
+        .nl-parc input:focus { outline: none; border-color: var(--cor-primaria); box-shadow: 0 0 0 2px rgba(255,122,66,.18); }
+        .nl-parc input.alterado { border-color: #f0b48d; }
+        .nl-parc-dia { font-size: 10.5px; color: #9aa0a8; width: 22px; flex-shrink: 0; text-align: center; }
+        .nl-parc-dia.fds { color: #c26a00; font-weight: 700; }
+        .nl-parc-valor { position: relative; }
+        .nl-parc-valor span { position: absolute; left: 7px; top: 50%; transform: translateY(-50%); font-size: 10.5px; color: #9aa0a8; pointer-events: none; }
+        .nl-parc .nl-parc-valor input { padding-left: 25px; text-align: right; font-weight: 600; color: var(--nl-cor); font-variant-numeric: tabular-nums; }
+        .nl-parc-v::-webkit-inner-spin-button, .nl-parc-v::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        .nl-parc-v { -moz-appearance: textfield; }
+        .nl-parc-valor input.negativo { color: #c82333; border-color: #e8a1a8; }
+        .nl-parc-reset { visibility: hidden; border: none; background: none; cursor: pointer; color: #8a8f97; font-size: 14px; padding: 0; line-height: 1; }
+        .nl-parc-reset:hover { color: var(--cor-primaria); }
+        .nl-parc.editada .nl-parc-reset { visibility: visible; }
+        .nl-preview-status { margin-top: 8px; font-size: 12px; padding: 7px 10px; border-radius: 8px; background: #e6f6ec; color: #1e7e34; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+        .nl-preview-status.erro { background: #fdecec; color: #b02a37; }
+        .nl-preview-status.aviso { background: #fff4e5; color: #8a5300; }
+        .nl-preview-status .nl-btn-mini { margin-left: auto; }
+        @media (max-width: 600px) {
+            .nl-preview-lista { grid-template-columns: 1fr; }
+            .nl-parc { grid-template-columns: 34px minmax(0, 1fr) 92px 16px; gap: 4px; padding: 4px 2px; }
+            .nl-parc input { padding: 3px 4px; font-size: 12px; }
+            .nl-parc .nl-parc-valor input { padding-left: 22px; }
+            .nl-parc-dia { width: 18px; font-size: 9.5px; }
+        }
         .nl-seg { display: inline-flex; background: #f1f2f4; border-radius: 10px; padding: 4px; gap: 4px; }
         .nl-seg-btn { border: none; background: transparent; padding: 8px 18px; border-radius: 7px; font: inherit; font-size: 13px; font-weight: 600; color: #666b73; cursor: pointer; }
         .nl-seg-btn:hover { color: #2b2f36; }
@@ -1056,6 +1101,14 @@
         html[data-tema="escuro"] .nl-seg-btn.ativo { background: #2a2e35; color: #e2e4e8; }
         html[data-tema="escuro"] .nl-baixa { background: #17261c; border-color: #2f5a39; }
         html[data-tema="escuro"] .nl-preview { background: #221d19; border-color: #4a3a30; }
+        html[data-tema="escuro"] .nl-parc { border-color: #3a302a; }
+        html[data-tema="escuro"] .nl-parc.editada { background: #33261d; }
+        html[data-tema="escuro"] .nl-parc input { background: #15171b; border-color: #3a3f47; color: #e2e4e8; }
+        html[data-tema="escuro"] .nl-btn-mini, html[data-tema="escuro"] .nl-qtd button { background: #1f2228; border-color: #3a3f47; color: #ccc; }
+        html[data-tema="escuro"] .nl-chk { color: #b3b8c0; }
+        html[data-tema="escuro"] .nl-preview-status { background: #17261c; color: #7fd49a; }
+        html[data-tema="escuro"] .nl-preview-status.erro { background: #3a1d20; color: #f2a0a8; }
+        html[data-tema="escuro"] .nl-preview-status.aviso { background: #33281a; color: #f0c98a; }
         html[data-tema="escuro"] .nl-info { background: #18233a; border-color: #2c4470; color: #b9cdf0; }
         html[data-tema="escuro"] .nl-res-total { background: #2a2420; }
         html[data-tema="escuro"] .nl-modal.nl-receber .nl-res-total { background: #17261c; }
@@ -5001,6 +5054,8 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
     </div>
 </div>
 
+<datalist id="nlListaParcelas"><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option><option value="6"></option><option value="10"></option><option value="12"></option><option value="18"></option><option value="24"></option><option value="36"></option><option value="48"></option><option value="60"></option><option value="72"></option><option value="84"></option><option value="96"></option><option value="108"></option><option value="120"></option></datalist>
+
 <!-- MODAL LANÇAR RECEBER -->
 <div class="modal" id="modalLancarReceber">
     <div class="modal-content nl-modal nl-receber">
@@ -5008,7 +5063,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             <div class="nl-head-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6"/><path d="M14 15H9v-5"/></svg></div>
             <div>
                 <div class="nl-titulo">Novo Lançamento a Receber</div>
-                <div class="nl-sub">Registre uma receita — à vista, parcelada, recorrente ou já recebida</div>
+                <div class="nl-sub">Registre uma receita — à vista, parcelada (até 120x), recorrente ou já recebida</div>
             </div>
             <button type="button" class="nl-close" onclick="closeModal('modalLancarReceber')" title="Fechar">&times;</button>
         </div>
@@ -5057,10 +5112,12 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                                 <input type="date" id="vencimentoReceber" required oninput="calcularParcelasReceber()">
                             </div>
                             <div class="form-group nl-4" id="parcelasReceberWrap">
-                                <label>Parcelas</label>
-                                <select id="parcelasReceber" onchange="calcularParcelasReceber()">
-                                    <option value="1">À vista (1x)</option>
-                                </select>
+                                <label>Parcelas <small class="nl-lbl-dica">(1 a 120)</small></label>
+                                <div class="nl-qtd">
+                                    <button type="button" onclick="_nlParcStep('receber',-1)" title="Menos uma parcela" aria-label="Menos uma parcela">−</button>
+                                    <input type="number" id="parcelasReceber" value="1" min="1" max="120" step="1" inputmode="numeric" list="nlListaParcelas" oninput="calcularParcelasReceber()" onchange="_nlParcClamp('receber')" aria-label="Quantidade de parcelas">
+                                    <button type="button" onclick="_nlParcStep('receber',1)" title="Mais uma parcela" aria-label="Mais uma parcela">+</button>
+                                </div>
                             </div>
                             <div class="form-group nl-4" id="vigenciaReceberWrap" style="display:none;">
                                 <label>Vigente até (mês/ano) <span class="nl-req">*</span></label>
@@ -5074,8 +5131,17 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                                 </label>
                             </div>
                             <div id="previewParcelasReceber" class="nl-12 nl-preview" style="display:none;">
-                                <div class="nl-preview-tit" id="previewParcelasReceberTitulo">Parcelas geradas:</div>
+                                <div class="nl-preview-cab">
+                                    <div class="nl-preview-tit" id="previewParcelasReceberTitulo">Parcelas</div>
+                                    <div class="nl-preview-acoes">
+                                        <label class="nl-chk" title="Ao mudar a data de uma parcela, as próximas passam a vencer no mesmo dia, mês a mês"><input type="checkbox" id="parcCascataReceber"> Datas seguintes acompanham</label>
+                                        <button type="button" class="nl-btn-mini" onclick="_nlParcAcao('receber','valores')" title="Desfaz os valores alterados e divide o total igualmente">⇄ Igualar valores</button>
+                                        <button type="button" class="nl-btn-mini" onclick="_nlParcAcao('receber','datas')" title="Desfaz as datas alteradas e volta para mês a mês">↺ Datas mês a mês</button>
+                                    </div>
+                                </div>
+                                <div class="nl-preview-dica" id="parcDicaReceber"></div>
                                 <div id="listaParcelasReceber" class="nl-preview-lista"></div>
+                                <div class="nl-preview-status" id="parcStatusReceber"></div>
                             </div>
                         </div>
                     </section>
@@ -5211,10 +5277,12 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                                 <input type="date" id="vencimentoPagar" required oninput="calcularParcelasPagar()">
                             </div>
                             <div class="form-group nl-4" id="parcelasPagarWrap">
-                                <label>Parcelas</label>
-                                <select id="parcelasPagar" onchange="calcularParcelasPagar()">
-                                    <option value="1">À vista (1x)</option>
-                                </select>
+                                <label>Parcelas <small class="nl-lbl-dica">(1 a 120)</small></label>
+                                <div class="nl-qtd">
+                                    <button type="button" onclick="_nlParcStep('pagar',-1)" title="Menos uma parcela" aria-label="Menos uma parcela">−</button>
+                                    <input type="number" id="parcelasPagar" value="1" min="1" max="120" step="1" inputmode="numeric" list="nlListaParcelas" oninput="calcularParcelasPagar()" onchange="_nlParcClamp('pagar')" aria-label="Quantidade de parcelas">
+                                    <button type="button" onclick="_nlParcStep('pagar',1)" title="Mais uma parcela" aria-label="Mais uma parcela">+</button>
+                                </div>
                             </div>
                             <div class="form-group nl-4" id="vigenciaPagarWrap" style="display:none;">
                                 <label>Vigente até (mês/ano) <span class="nl-req">*</span></label>
@@ -5234,8 +5302,17 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
                                 </label>
                             </div>
                             <div id="previewParcelasPagar" class="nl-12 nl-preview" style="display:none;">
-                                <div class="nl-preview-tit" id="previewParcelasPagarTitulo">Parcelas geradas:</div>
+                                <div class="nl-preview-cab">
+                                    <div class="nl-preview-tit" id="previewParcelasPagarTitulo">Parcelas</div>
+                                    <div class="nl-preview-acoes">
+                                        <label class="nl-chk" title="Ao mudar a data de uma parcela, as próximas passam a vencer no mesmo dia, mês a mês"><input type="checkbox" id="parcCascataPagar"> Datas seguintes acompanham</label>
+                                        <button type="button" class="nl-btn-mini" onclick="_nlParcAcao('pagar','valores')" title="Desfaz os valores alterados e divide o total igualmente">⇄ Igualar valores</button>
+                                        <button type="button" class="nl-btn-mini" onclick="_nlParcAcao('pagar','datas')" title="Desfaz as datas alteradas e volta para mês a mês">↺ Datas mês a mês</button>
+                                    </div>
+                                </div>
+                                <div class="nl-preview-dica" id="parcDicaPagar"></div>
                                 <div id="listaParcelasPagar" class="nl-preview-lista"></div>
+                                <div class="nl-preview-status" id="parcStatusPagar"></div>
                             </div>
                         </div>
                     </section>
@@ -8336,10 +8413,11 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             if (!vigencia) { _nlMarcarInvalidos(['vigenciaReceber']); _nlErro('receber', 'Informe até quando o lançamento fixo é vigente.'); return; }
             numLancamentos = contarMesesAteVigencia(dataBase, vigencia);
             if (numLancamentos <= 0) { _nlMarcarInvalidos(['vigenciaReceber']); _nlErro('receber', 'A vigência deve ser igual ou posterior à data de recebimento.'); return; }
+            if (numLancamentos > _NL_MAX_PARCELAS) { _nlMarcarInvalidos(['vigenciaReceber']); _nlErro('receber', 'O lançamento fixo pode ter no máximo ' + _NL_MAX_PARCELAS + ' meses (10 anos). Escolha uma vigência menor.'); return; }
             valorLancamento = valorTotal;
             vigenciaData = vigencia + '-01';
         } else {
-            numLancamentos = parseInt(document.getElementById('parcelasReceber').value) || 1;
+            numLancamentos = Math.min(_NL_MAX_PARCELAS, Math.max(1, parseInt(document.getElementById('parcelasReceber').value) || 1));
             valorLancamento = Math.round((valorTotal / numLancamentos) * 100) / 100;
         }
 
@@ -8347,18 +8425,16 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         const baixa = _nlLerBaixa('receber');
         if (baixa === false) return;
 
-        // Campos de data/valor editados manualmente na prévia de parcelas (quando não é lançamento fixo)
-        const camposDataManual = document.querySelectorAll('#listaParcelasReceber .parcela-receber-data');
-        const camposValorManual = document.querySelectorAll('#listaParcelasReceber .parcela-receber-valor');
-        const temEdicaoManual = !custoFixo && camposDataManual.length === numLancamentos;
+        // Datas e valores de cada parcela, como estão no editor de parcelas (podem ter sido alterados)
+        const linhasEd = _nlParcLinhasParaSalvar('receber', numLancamentos, valorTotal);
+        if (linhasEd === false) return;
 
         const registros = [];
         for (let i = 0; i < numLancamentos; i++) {
             let dataVenc, valorLinha;
-            if (temEdicaoManual) {
-                dataVenc = camposDataManual[i].value || addMonths(dataBase, i);
-                valorLinha = parseFloat(camposValorManual[i].value);
-                if (isNaN(valorLinha)) valorLinha = valorLancamento;
+            if (linhasEd) {
+                dataVenc = linhasEd[i].data;
+                valorLinha = linhasEd[i].valor;
             } else {
                 dataVenc = addMonths(dataBase, i);
                 // A última parcela absorve a diferença de arredondamento
@@ -8708,10 +8784,11 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             if (!vigencia) { _nlMarcarInvalidos(['vigenciaPagar']); _nlErro('pagar', 'Informe até quando o lançamento fixo é vigente.'); return; }
             numLancamentos = contarMesesAteVigencia(dataBase, vigencia);
             if (numLancamentos <= 0) { _nlMarcarInvalidos(['vigenciaPagar']); _nlErro('pagar', 'A vigência deve ser igual ou posterior à data de pagamento.'); return; }
+            if (numLancamentos > _NL_MAX_PARCELAS) { _nlMarcarInvalidos(['vigenciaPagar']); _nlErro('pagar', 'O lançamento fixo pode ter no máximo ' + _NL_MAX_PARCELAS + ' meses (10 anos). Escolha uma vigência menor.'); return; }
             valorLancamento = valorTotal;
             vigenciaData = vigencia + '-01';
         } else {
-            numLancamentos = parseInt(document.getElementById('parcelasPagar').value) || 1;
+            numLancamentos = Math.min(_NL_MAX_PARCELAS, Math.max(1, parseInt(document.getElementById('parcelasPagar').value) || 1));
             valorLancamento = Math.round((valorTotal / numLancamentos) * 100) / 100;
         }
 
@@ -8723,18 +8800,16 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         const elDreVenc = document.getElementById('dreVencPagar');
         const dreVenc = !custoFixo && numLancamentos > 1 && !!(elDreVenc && elDreVenc.checked);
 
-        // Campos de data/valor editados manualmente na prévia de parcelas (quando não é lançamento fixo)
-        const camposDataManual = document.querySelectorAll('#listaParcelasPagar .parcela-pagar-data');
-        const camposValorManual = document.querySelectorAll('#listaParcelasPagar .parcela-pagar-valor');
-        const temEdicaoManual = !custoFixo && camposDataManual.length === numLancamentos;
+        // Datas e valores de cada parcela, como estão no editor de parcelas (podem ter sido alterados)
+        const linhasEd = _nlParcLinhasParaSalvar('pagar', numLancamentos, valorTotal);
+        if (linhasEd === false) return;
 
         const registros = [];
         for (let i = 0; i < numLancamentos; i++) {
             let dataVenc, valorLinha;
-            if (temEdicaoManual) {
-                dataVenc = camposDataManual[i].value || addMonths(dataBase, i);
-                valorLinha = parseFloat(camposValorManual[i].value);
-                if (isNaN(valorLinha)) valorLinha = valorLancamento;
+            if (linhasEd) {
+                dataVenc = linhasEd[i].data;
+                valorLinha = linhasEd[i].valor;
             } else {
                 dataVenc = addMonths(dataBase, i);
                 // A última parcela absorve a diferença de arredondamento
@@ -8821,7 +8896,7 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
     }
     function _nlPopularParcelas(id) {
         const sel = document.getElementById(id);
-        if (!sel || sel.options.length === _NL_MAX_PARCELAS) return;
+        if (!sel || sel.tagName !== 'SELECT' || sel.options.length === _NL_MAX_PARCELAS) return;
         let html = '<option value="1">À vista (1x)</option>';
         for (let n = 2; n <= _NL_MAX_PARCELAS; n++) {
             html += '<option value="' + n + '">' + n + 'x' + (n % 12 === 0 ? ' (' + (n / 12) + (n === 12 ? ' ano' : ' anos') + ')' : '') + '</option>';
@@ -8832,6 +8907,8 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         const I = _nlIds(tipo);
         _nlPopularParcelas(I.parc);
         const el = id => document.getElementById(id);
+        _nlParc[tipo] = null;
+        const cascata = el(_nlParcIds(tipo).cascata); if (cascata) cascata.checked = false;
         el(I.sit).value = 'pendente';
         el(I.tipo).value = '';
         el(I.data).value = _hojeLocalISO();
@@ -8955,12 +9032,15 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
         const dw = g('dreVencPagarWrap');
         if (I.P && dw) dw.style.display = (!fixo && n > 1) ? '' : 'none';
 
+        const linhasEd = _nlParcLinhasAtivas(tipo);
+        const personalizado = !!(linhasEd && linhasEd.some(l => l.vEd));
         let linhaParc;
-        if (fixo) linhaParc = n ? n + ' meses de ' + fmt(valor) : 'Informe a vigência';
-        else if (n > 1) linhaParc = n + 'x de ' + fmt(Math.round(valor / n * 100) / 100);
+        if (fixo && n > _NL_MAX_PARCELAS) linhaParc = n + ' meses — acima do limite de ' + _NL_MAX_PARCELAS;
+        else if (fixo) linhaParc = n ? (personalizado ? n + ' meses (valores alterados)' : n + ' meses de ' + fmt(valor)) : 'Informe a vigência';
+        else if (n > 1) linhaParc = personalizado ? n + 'x (valores alterados)' : n + 'x de ' + fmt(Math.round(valor / n * 100) / 100);
         else linhaParc = 'À vista (1x)';
-        const total = fixo ? valor * n : valor;
-        const ultimo = venc && n > 1 ? addMonths(venc, n - 1) : '';
+        const total = linhasEd && fixo ? linhasEd.reduce((s, l) => s + (l.valor || 0), 0) : (fixo ? valor * n : valor);
+        const ultimo = linhasEd && n > 1 ? linhasEd[n - 1].data : (venc && n > 1 ? addMonths(venc, n - 1) : '');
         const dreVenc = I.P && !fixo && n > 1 && g('dreVencPagar') && g('dreVencPagar').checked;
         const compTxt = fixo ? 'Mês a mês, a partir de ' + fMes(comp) : (dreVenc ? 'No mês de vencimento de cada parcela' : fMes(comp));
         let sitTxt = 'Em aberto';
@@ -8988,6 +9068,310 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
             '</dd></dl>';
     }
 
+
+    // ================================================================
+    // EDITOR DE PARCELAS (A PAGAR / A RECEBER)
+    // ----------------------------------------------------------------
+    // Até 120 parcelas (ou 120 meses no lançamento fixo). Cada parcela tem
+    // data e valor editáveis:
+    //  • valor alterado fica "travado" e as demais parcelas se ajustam para
+    //    manter o valor total; se todas forem alteradas, a soma é conferida;
+    //  • data alterada fica travada; com "Datas seguintes acompanham" as
+    //    próximas passam a vencer mês a mês a partir dela;
+    //  • mudar valor total, 1º vencimento ou nº de parcelas recalcula só o
+    //    que não foi alterado à mão (as edições são mantidas);
+    //  • ↺ na linha desfaz a edição daquela parcela.
+    // ================================================================
+    const _nlParc = { pagar: null, receber: null };
+    function _nlParcIds(tipo) {
+        const T = tipo === 'pagar' ? 'Pagar' : 'Receber';
+        return { prev: 'previewParcelas' + T, lista: 'listaParcelas' + T, tit: 'previewParcelas' + T + 'Titulo',
+                 status: 'parcStatus' + T, dica: 'parcDica' + T, cascata: 'parcCascata' + T, cls: 'parcela-' + tipo };
+    }
+    function _nlR2(v) { return Math.round((Number(v) + Number.EPSILON) * 100) / 100; }
+    function _nlMoeda(v) { return 'R$ ' + (Number(v) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function _nlDiaSemana(d) {
+        if (!d) return { txt: '', fds: false };
+        const w = new Date(d + 'T12:00:00').getDay();
+        return { txt: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'][w] || '', fds: w === 0 || w === 6 };
+    }
+    // Quantidade de parcelas (ou meses, no fixo) informada no formulário
+    function _nlQtdParcelas(tipo) {
+        const I = _nlIds(tipo), g = id => document.getElementById(id);
+        if (g(I.fixo).checked) return contarMesesAteVigencia(g(I.venc).value, g(I.vig).value);
+        const n = parseInt(g(I.parc).value, 10);
+        return Math.min(_NL_MAX_PARCELAS, Math.max(1, n || 1));
+    }
+    function _nlParcStep(tipo, d) {
+        const el = document.getElementById(_nlIds(tipo).parc);
+        el.value = Math.min(_NL_MAX_PARCELAS, Math.max(1, (parseInt(el.value, 10) || 1) + d));
+        _nlParcSincronizar(tipo);
+        _nlResumo(tipo);
+    }
+    function _nlParcUsarHoje(tipo) {
+        const el = document.getElementById(_nlIds(tipo).venc);
+        el.value = _hojeLocalISO();
+        _nlParcSincronizar(tipo);
+        _nlResumo(tipo);
+    }
+    function _nlParcClamp(tipo) {
+        const el = document.getElementById(_nlIds(tipo).parc);
+        const n = parseInt(el.value, 10);
+        const ok = Math.min(_NL_MAX_PARCELAS, Math.max(1, n || 1));
+        if (String(ok) !== el.value) { el.value = ok; _nlParcSincronizar(tipo); _nlResumo(tipo); }
+    }
+    // Datas não alteradas seguem o 1º vencimento, mês a mês
+    function _nlParcRecalcDatas(st) {
+        st.linhas.forEach((l, i) => { if (!l.dEd || !l.data) { l.dEd = false; l.data = addMonths(st.base, i); } });
+    }
+    // Valores não alterados dividem o que sobra do total (a última absorve o arredondamento)
+    function _nlParcRecalcValores(st) {
+        if (st.fixo) { st.linhas.forEach(l => { if (!l.vEd) l.valor = st.total; }); return; }
+        const livres = st.linhas.filter(l => !l.vEd);
+        if (!livres.length) return;
+        const travado = st.linhas.reduce((s, l) => s + (l.vEd ? (l.valor || 0) : 0), 0);
+        const resto = _nlR2(st.total - travado);
+        const cada = _nlR2(resto / livres.length);
+        livres.forEach((l, k) => { l.valor = k === livres.length - 1 ? _nlR2(resto - cada * (livres.length - 1)) : cada; });
+    }
+    // Chamado sempre que valor total, 1º vencimento, nº de parcelas, fixo ou vigência mudam
+    function _nlParcSincronizar(tipo) {
+        const I = _nlIds(tipo), P = _nlParcIds(tipo), g = id => document.getElementById(id);
+        const prev = g(P.prev);
+        if (!prev) return;
+        _nlParcPrepararLista(tipo);
+        const valor = _nlR2(parseFloat(g(I.valor).value) || 0);
+        const base = g(I.venc).value;
+        const fixo = g(I.fixo).checked;
+        const n = _nlQtdParcelas(tipo);
+        const lista = g(P.lista), status = g(P.status);
+
+        if (fixo && n > _NL_MAX_PARCELAS) {
+            g(P.tit).textContent = '🔁 Lançamento fixo';
+            g(P.dica).textContent = '';
+            lista.innerHTML = '';
+            status.className = 'nl-preview-status erro';
+            status.innerHTML = '⚠ A vigência dá ' + n + ' meses. O limite é ' + _NL_MAX_PARCELAS + ' meses (10 anos) — escolha uma vigência menor.';
+            prev.style.display = 'block';
+            prev.querySelector('.nl-preview-acoes').style.display = 'none';
+            return;
+        }
+        // À vista: não há parcelas para editar
+        if (!fixo && n < 2) { prev.style.display = 'none'; return; }
+        // Falta algum dado: abre o painel dizendo o que preencher (em vez de ficar escondido)
+        const vigencia = g(I.vig).value;
+        const faltam = [];
+        if (!(valor > 0)) faltam.push('o <b>valor total</b>');
+        if (!base) faltam.push(fixo ? 'a <b>data do 1º lançamento</b>' : 'o <b>vencimento da 1ª parcela</b>');
+        if (fixo && !vigencia) faltam.push('até quando é <b>vigente</b>');
+        if (!faltam.length && fixo && n < 1) faltam.push('uma <b>vigência</b> igual ou posterior à 1ª data');
+        if (faltam.length) {
+            g(P.tit).textContent = fixo ? '🔁 Lançamentos fixos' : 'Parcelas (' + n + 'x)';
+            g(P.dica).textContent = '';
+            lista.innerHTML = '';
+            prev.querySelector('.nl-preview-acoes').style.display = 'none';
+            status.className = 'nl-preview-status aviso';
+            status.innerHTML = '<span>Para montar e editar as parcelas, informe ' + faltam.join(', ').replace(/, ([^,]*)$/, ' e $1') + '.</span>' +
+                (!base ? '<button type="button" class="nl-btn-mini" onclick="_nlParcUsarHoje(\'' + tipo + '\')">Usar hoje como 1º vencimento</button>' : '');
+            prev.style.display = 'block';
+            return;
+        }
+
+        let st = _nlParc[tipo];
+        if (!st || st.fixo !== fixo) st = _nlParc[tipo] = { fixo: fixo, linhas: [] };
+        const antigas = st.linhas;
+        st.linhas = Array.from({ length: n }, (_, i) => antigas[i] || { data: '', valor: 0, dEd: false, vEd: false });
+        st.total = valor;
+        st.base = base;
+        _nlParcRecalcDatas(st);
+        _nlParcRecalcValores(st);
+
+        g(P.tit).textContent = fixo ? '🔁 Lançamentos fixos (' + n + (n === 1 ? ' mês)' : ' meses)') : 'Parcelas (' + n + 'x)';
+        g(P.dica).textContent = fixo
+            ? 'Clique na data ou no valor de qualquer mês para alterar (ex.: reajuste). Os demais meses continuam com o valor informado.'
+            : 'Clique na data ou no valor de qualquer parcela para alterar. Ao mudar um valor, as parcelas não alteradas se ajustam para manter o total.';
+        prev.querySelector('.nl-preview-acoes').style.display = '';
+        prev.querySelector('[onclick*="valores"]').textContent = fixo ? '⇄ Mesmo valor em todos' : '⇄ Igualar valores';
+        _nlParcRender(tipo);
+        prev.style.display = 'block';
+    }
+    function _nlParcRender(tipo) {
+        const st = _nlParc[tipo], P = _nlParcIds(tipo);
+        const lista = document.getElementById(P.lista);
+        const n = st.linhas.length;
+        let html = '';
+        st.linhas.forEach((l, i) => {
+            const ds = _nlDiaSemana(l.data);
+            html += '<div class="nl-parc' + (l.dEd || l.vEd ? ' editada' : '') + '" data-idx="' + i + '">' +
+                '<span class="nl-parc-n">' + (i + 1) + '/' + n + '</span>' +
+                '<span class="nl-parc-data"><input type="date" class="nl-parc-d ' + P.cls + '-data' + (l.dEd ? ' alterado' : '') + '" data-idx="' + i + '" value="' + l.data + '" aria-label="Vencimento da parcela ' + (i + 1) + '">' +
+                '<small class="nl-parc-dia' + (ds.fds ? ' fds' : '') + '" title="' + (ds.fds ? 'Cai no fim de semana' : '') + '">' + ds.txt + '</small></span>' +
+                '<span class="nl-parc-valor"><span>R$</span><input type="number" step="0.01" min="0" class="nl-parc-v ' + P.cls + '-valor' + (l.vEd ? ' alterado' : '') + (l.valor <= 0 ? ' negativo' : '') + '" data-idx="' + i + '" value="' + l.valor.toFixed(2) + '" aria-label="Valor da parcela ' + (i + 1) + '"></span>' +
+                '<button type="button" class="nl-parc-reset" data-idx="' + i + '" title="Desfazer a alteração desta parcela" aria-label="Desfazer a alteração da parcela ' + (i + 1) + '">↺</button>' +
+                '</div>';
+        });
+        lista.innerHTML = html;
+        _nlParcStatus(tipo);
+    }
+    // Atualiza os campos já desenhados sem redesenhar (não perde o foco de quem está digitando)
+    function _nlParcAtualizarCampos(tipo, ativo) {
+        const st = _nlParc[tipo], P = _nlParcIds(tipo);
+        const lista = document.getElementById(P.lista);
+        lista.querySelectorAll('.nl-parc').forEach(row => {
+            const i = +row.dataset.idx, l = st.linhas[i];
+            if (!l) return;
+            const d = row.querySelector('.nl-parc-d'), v = row.querySelector('.nl-parc-v'), dia = row.querySelector('.nl-parc-dia');
+            if (d !== ativo && d.value !== l.data) d.value = l.data;
+            if (v !== ativo) v.value = l.valor.toFixed(2);
+            d.classList.toggle('alterado', l.dEd);
+            v.classList.toggle('alterado', l.vEd);
+            v.classList.toggle('negativo', !(l.valor > 0));
+            const ds = _nlDiaSemana(l.data);
+            dia.textContent = ds.txt; dia.classList.toggle('fds', ds.fds); dia.title = ds.fds ? 'Cai no fim de semana' : '';
+            row.classList.toggle('editada', l.dEd || l.vEd);
+        });
+        _nlParcStatus(tipo);
+    }
+    function _nlParcStatus(tipo) {
+        const st = _nlParc[tipo], P = _nlParcIds(tipo);
+        const el = document.getElementById(P.status);
+        if (!st || !el) return;
+        const soma = _nlR2(st.linhas.reduce((s, l) => s + (l.valor || 0), 0));
+        const ruins = st.linhas.filter(l => !(l.valor > 0)).length;
+        const semData = st.linhas.filter(l => !l.data).length;
+        const fds = st.linhas.filter(l => _nlDiaSemana(l.data).fds).length;
+        const alteradas = st.linhas.filter(l => l.dEd || l.vEd).length;
+        const extra = (alteradas ? '<span>✎ ' + alteradas + (alteradas === 1 ? ' alterada' : ' alteradas') + '</span>' : '') +
+                      (fds ? '<span title="Vencimentos em sábado ou domingo">📅 ' + fds + ' no fim de semana</span>' : '');
+        let erro = '';
+        if (semData) erro = '⚠ ' + semData + (semData === 1 ? ' parcela sem data' : ' parcelas sem data') + '.';
+        else if (ruins) erro = '⚠ ' + ruins + (ruins === 1 ? ' parcela ficou' : ' parcelas ficaram') + ' com valor zero ou negativo — reduza as parcelas alteradas.';
+        if (st.fixo) {
+            el.className = 'nl-preview-status' + (erro ? ' erro' : '');
+            el.innerHTML = '<span>' + (erro || ('✓ ' + st.linhas.length + (st.linhas.length === 1 ? ' lançamento' : ' lançamentos') + ' · total no período <b>' + _nlMoeda(soma) + '</b>')) + '</span>' + extra;
+            return;
+        }
+        const dif = _nlR2(soma - st.total);
+        if (!erro && Math.abs(dif) >= 0.01) {
+            erro = '<span>⚠ Soma das parcelas <b>' + _nlMoeda(soma) + '</b> ≠ valor total <b>' + _nlMoeda(st.total) + '</b> (diferença ' + _nlMoeda(dif) + ')</span>' +
+                   '<button type="button" class="nl-btn-mini" onclick="_nlParcAcao(\'' + tipo + '\',\'usarSoma\')">Usar ' + _nlMoeda(soma) + ' como valor total</button>';
+        }
+        el.className = 'nl-preview-status' + (erro ? ' erro' : '');
+        if (erro && erro.indexOf('<span>') !== 0) erro = '<span>' + erro + '</span>';
+        el.innerHTML = (erro || ('<span>✓ Soma das parcelas confere com o valor total: <b>' + _nlMoeda(soma) + '</b></span>')) + (erro && erro.indexOf('<button') >= 0 ? '' : extra);
+    }
+    function _nlParcAcao(tipo, acao) {
+        const st = _nlParc[tipo];
+        if (!st) return;
+        if (acao === 'valores') st.linhas.forEach(l => { l.vEd = false; });
+        else if (acao === 'datas') st.linhas.forEach(l => { l.dEd = false; });
+        else if (acao === 'usarSoma') {
+            const soma = _nlR2(st.linhas.reduce((s, l) => s + (l.valor || 0), 0));
+            document.getElementById(_nlIds(tipo).valor).value = soma.toFixed(2);
+            st.total = soma;
+        }
+        _nlParcRecalcDatas(st);
+        _nlParcRecalcValores(st);
+        _nlParcAtualizarCampos(tipo, null);
+        _nlResumo(tipo);
+    }
+    // Eventos da lista (um só ouvinte por modal)
+    function _nlParcPrepararLista(tipo) {
+        const P = _nlParcIds(tipo), I = _nlIds(tipo);
+        const lista = document.getElementById(P.lista);
+        if (!lista || lista.dataset.nlParc) return;
+        lista.dataset.nlParc = '1';
+        const linha = el => { const st = _nlParc[tipo]; const i = el && el.dataset ? +el.dataset.idx : -1; return st && st.linhas[i] ? { st: st, i: i, l: st.linhas[i] } : null; };
+
+        lista.addEventListener('input', e => {
+            if (!e.target.classList.contains('nl-parc-v')) return;
+            const x = linha(e.target); if (!x) return;
+            const v = parseFloat(e.target.value);
+            if (isNaN(v)) return;              // campo vazio: decide no "change"
+            x.l.valor = _nlR2(v);
+            x.l.vEd = true;
+            _nlParcRecalcValores(x.st);
+            _nlParcAtualizarCampos(tipo, e.target);
+        });
+        lista.addEventListener('change', e => {
+            const x = linha(e.target); if (!x) return;
+            const { st, i, l } = x;
+            if (e.target.classList.contains('nl-parc-v')) {
+                const v = parseFloat(e.target.value);
+                if (isNaN(v)) l.vEd = false; else { l.valor = _nlR2(v); l.vEd = true; }
+                _nlParcRecalcValores(st);
+                _nlParcAtualizarCampos(tipo, null);
+                return;
+            }
+            if (!e.target.classList.contains('nl-parc-d')) return;
+            const d = e.target.value;
+            const cascata = document.getElementById(P.cascata).checked;
+            if (!d) { l.dEd = false; }
+            else if (i === 0) {
+                // A 1ª parcela é o próprio "1º vencimento" do formulário
+                document.getElementById(I.venc).value = d;
+                l.dEd = false;
+                if (cascata) st.linhas.forEach(o => { o.dEd = false; });
+                _nlParcSincronizar(tipo);   // no fixo, a quantidade de meses depende do 1º vencimento
+                return;
+            } else {
+                l.data = d; l.dEd = true;
+                if (cascata) for (let j = i + 1; j < st.linhas.length; j++) { st.linhas[j].data = addMonths(d, j - i); st.linhas[j].dEd = true; }
+            }
+            _nlParcRecalcDatas(st);
+            _nlParcAtualizarCampos(tipo, null);
+        });
+        lista.addEventListener('click', e => {
+            const b = e.target.closest('.nl-parc-reset'); if (!b) return;
+            const x = linha(b); if (!x) return;
+            x.l.dEd = false; x.l.vEd = false;
+            _nlParcRecalcDatas(x.st);
+            _nlParcRecalcValores(x.st);
+            _nlParcAtualizarCampos(tipo, null);
+            _nlResumo(tipo);
+        });
+        // Enter não envia o formulário: vai para o mesmo campo da próxima parcela
+        lista.addEventListener('keydown', e => {
+            if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+            e.preventDefault();
+            e.target.dispatchEvent(new Event('change', { bubbles: true }));
+            const cls = e.target.classList.contains('nl-parc-v') ? '.nl-parc-v' : '.nl-parc-d';
+            const prox = lista.querySelector(cls + '[data-idx="' + (+e.target.dataset.idx + (e.shiftKey ? -1 : 1)) + '"]');
+            if (prox) { prox.focus(); if (prox.select) try { prox.select(); } catch (er) {} }
+        });
+    }
+    // Parcelas visíveis no editor (ou null quando não há editor ativo)
+    function _nlParcLinhasAtivas(tipo) {
+        const st = _nlParc[tipo], P = _nlParcIds(tipo);
+        const prev = document.getElementById(P.prev);
+        if (!st || !prev || prev.style.display === 'none' || !st.linhas.length) return null;
+        const lista = document.getElementById(P.lista);
+        if (!lista || !lista.children.length) return null;   // painel mostrando só o aviso do que falta
+        if (st.fixo !== document.getElementById(_nlIds(tipo).fixo).checked) return null;
+        if (st.linhas.length !== _nlQtdParcelas(tipo)) return null;
+        return st.linhas;
+    }
+    // Lê e confere as parcelas para gravar. null = usar o cálculo padrão; false = erro (já mostrado)
+    function _nlParcLinhasParaSalvar(tipo, n, valorTotal) {
+        if (n <= 1 && !document.getElementById(_nlIds(tipo).fixo).checked) return null;
+        const linhas = _nlParcLinhasAtivas(tipo);
+        if (!linhas || linhas.length !== n) return null;
+        const P = _nlParcIds(tipo);
+        const foco = (i, cls) => { const el = document.querySelector('#' + P.lista + ' ' + cls + '[data-idx="' + i + '"]'); if (el) { el.scrollIntoView({ block: 'nearest' }); el.focus(); } };
+        const iSemData = linhas.findIndex(l => !l.data);
+        if (iSemData >= 0) { foco(iSemData, '.nl-parc-d'); _nlErro(tipo, 'Informe a data da parcela ' + (iSemData + 1) + '.'); return false; }
+        const iRuim = linhas.findIndex(l => !(l.valor > 0));
+        if (iRuim >= 0) { foco(iRuim, '.nl-parc-v'); _nlErro(tipo, 'A parcela ' + (iRuim + 1) + ' está com valor zero ou negativo. Ajuste os valores das parcelas.'); return false; }
+        if (!_nlParc[tipo].fixo) {
+            const soma = _nlR2(linhas.reduce((s, l) => s + l.valor, 0));
+            if (Math.abs(soma - _nlR2(valorTotal)) >= 0.01) {
+                document.getElementById(P.status).scrollIntoView({ block: 'nearest' });
+                _nlErro(tipo, 'A soma das parcelas (' + _nlMoeda(soma) + ') não confere com o valor total (' + _nlMoeda(valorTotal) + '). Ajuste as parcelas ou use a soma como valor total.');
+                return false;
+            }
+        }
+        return linhas.map(l => ({ data: l.data, valor: _nlR2(l.valor) }));
+    }
 
     // ================================================================
     // DESCRIÇÕES DE CONTAS A PAGAR — lista para escolher no lançamento
@@ -13944,99 +14328,19 @@ html[data-tema="escuro"] [style*=";color:#aaa"], html[data-tema="escuro"] [style
     // ================================================================
     // PREVIEW DE PARCELAS / RECORRÊNCIA
     // ================================================================
+    // Soma meses mantendo o dia do vencimento. Se o mês não tiver esse dia
+    // (ex.: 31 em fevereiro), usa o último dia do mês — 31/01 + 1 mês = 28/02.
     function addMonths(dateStr, months) {
-        const d = new Date(dateStr + 'T12:00:00');
-        d.setMonth(d.getMonth() + months);
-        return d.toISOString().split('T')[0];
+        const p = String(dateStr).slice(0, 10).split('-').map(Number);
+        const alvo = new Date(Date.UTC(p[0], p[1] - 1 + months, 1));
+        const ultimoDia = new Date(Date.UTC(alvo.getUTCFullYear(), alvo.getUTCMonth() + 1, 0)).getUTCDate();
+        alvo.setUTCDate(Math.min(p[2], ultimoDia));
+        return alvo.toISOString().slice(0, 10);
     }
 
-    function calcularParcelasReceber() {
-        const valor = parseFloat(document.getElementById('valorReceber').value);
-        const dataBase = document.getElementById('vencimentoReceber').value;
-        const preview = document.getElementById('previewParcelasReceber');
-        const lista = document.getElementById('listaParcelasReceber');
-        const titulo = document.getElementById('previewParcelasReceberTitulo');
-        const fixo = document.getElementById('custoFixoReceber').checked;
-
-        if (fixo) {
-            const vigencia = document.getElementById('vigenciaReceber').value;
-            const n = contarMesesAteVigencia(dataBase, vigencia);
-            if (!valor || !dataBase || !vigencia || n <= 0) { preview.style.display = 'none'; return; }
-            titulo.textContent = '🔁 Lançamentos fixos gerados (' + n + ' meses):';
-            let html = '';
-            for (let i = 0; i < n; i++) {
-                const dt = new Date(addMonths(dataBase, i) + 'T12:00:00');
-                html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid #f0f0f0;">' +
-                    '<span class="badge-fixo">🔁 Fixo</span>' +
-                    '<span>' + dt.toLocaleDateString('pt-BR') + '</span>' +
-                    '<span style="color:#28a745;font-weight:600;">R$ ' + valor.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) + '</span>' +
-                    '</div>';
-            }
-            lista.innerHTML = html;
-            preview.style.display = 'block';
-            return;
-        }
-
-        const n = parseInt(document.getElementById('parcelasReceber').value) || 1;
-        if (!valor || !dataBase || n <= 1) { preview.style.display = 'none'; return; }
-        titulo.textContent = 'Parcelas geradas (edite data e valor se precisar):';
-        const parc = Math.round((valor / n) * 100) / 100;
-        let html = '';
-        for (let i = 0; i < n; i++) {
-            const dt = addMonths(dataBase, i);
-            html += '<div style="display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid #f0f0f0;">' +
-                '<span style="width:52px;color:#666;">' + (i+1) + '/' + n + '</span>' +
-                '<input type="date" class="parcela-receber-data" data-idx="' + i + '" value="' + dt + '" style="flex:1;padding:4px 6px;border:1px solid #ddd;border-radius:4px;font-size:12px;">' +
-                '<input type="number" class="parcela-receber-valor" data-idx="' + i + '" value="' + (i === n - 1 ? Math.round((valor - parc * (n - 1)) * 100) / 100 : parc) + '" step="0.01" style="width:110px;padding:4px 6px;border:1px solid #ddd;border-radius:4px;font-size:12px;text-align:right;color:#28a745;font-weight:600;">' +
-                '</div>';
-        }
-        lista.innerHTML = html;
-        preview.style.display = 'block';
-    }
-
-    function calcularParcelasPagar() {
-        const valor = parseFloat(document.getElementById('valorPagar').value);
-        const dataBase = document.getElementById('vencimentoPagar').value;
-        const preview = document.getElementById('previewParcelasPagar');
-        const lista = document.getElementById('listaParcelasPagar');
-        const titulo = document.getElementById('previewParcelasPagarTitulo');
-        const fixo = document.getElementById('custoFixoPagar').checked;
-
-        if (fixo) {
-            const vigencia = document.getElementById('vigenciaPagar').value;
-            const n = contarMesesAteVigencia(dataBase, vigencia);
-            if (!valor || !dataBase || !vigencia || n <= 0) { preview.style.display = 'none'; return; }
-            titulo.textContent = '🔁 Lançamentos fixos gerados (' + n + ' meses):';
-            let html = '';
-            for (let i = 0; i < n; i++) {
-                const dt = new Date(addMonths(dataBase, i) + 'T12:00:00');
-                html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid #f0f0f0;">' +
-                    '<span class="badge-fixo">🔁 Fixo</span>' +
-                    '<span>' + dt.toLocaleDateString('pt-BR') + '</span>' +
-                    '<span style="color:#dc3545;font-weight:600;">R$ ' + valor.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) + '</span>' +
-                    '</div>';
-            }
-            lista.innerHTML = html;
-            preview.style.display = 'block';
-            return;
-        }
-
-        const n = parseInt(document.getElementById('parcelasPagar').value) || 1;
-        if (!valor || !dataBase || n <= 1) { preview.style.display = 'none'; return; }
-        titulo.textContent = 'Parcelas geradas (edite data e valor se precisar):';
-        const parc = Math.round((valor / n) * 100) / 100;
-        let html = '';
-        for (let i = 0; i < n; i++) {
-            const dt = addMonths(dataBase, i);
-            html += '<div style="display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid #f0f0f0;">' +
-                '<span style="width:52px;color:#666;">' + (i+1) + '/' + n + '</span>' +
-                '<input type="date" class="parcela-pagar-data" data-idx="' + i + '" value="' + dt + '" style="flex:1;padding:4px 6px;border:1px solid #ddd;border-radius:4px;font-size:12px;">' +
-                '<input type="number" class="parcela-pagar-valor" data-idx="' + i + '" value="' + (i === n - 1 ? Math.round((valor - parc * (n - 1)) * 100) / 100 : parc) + '" step="0.01" style="width:110px;padding:4px 6px;border:1px solid #ddd;border-radius:4px;font-size:12px;text-align:right;color:#dc3545;font-weight:600;">' +
-                '</div>';
-        }
-        lista.innerHTML = html;
-        preview.style.display = 'block';
-    }
+    // A prévia/edição das parcelas fica no editor de parcelas (_nlParcSincronizar)
+    function calcularParcelasReceber() { _nlParcSincronizar('receber'); }
+    function calcularParcelasPagar() { _nlParcSincronizar('pagar'); }
 
     // ================================================================
     // DIAGNÓSTICO
